@@ -1,0 +1,10 @@
+id: agentphilosophy/spec-feature-domain
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/references/spec/features/README.md
+  target: references/spec/features/README.md
+  kind: reference

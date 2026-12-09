@@ -78,6 +78,20 @@ jobs:
       - name: Validate central source
         run: uv run --locked sync.py validate
 
+      - name: Build and verify immutable package registry
+        shell: bash
+        run: |
+          set -euo pipefail
+          registry_dir="$(mktemp -d)"
+          uv run --locked sync.py package-registry publish . --output "$registry_dir"
+          REGISTRY_DIR="$registry_dir" uv run --locked python - <<'PY'
+          import os
+          from pathlib import Path
+          from agentphilosophy.package_resolver import PackageRegistry
+
+          PackageRegistry(Path(os.environ["REGISTRY_DIR"]))
+          PY
+
       - name: Build package
         run: uv build
 

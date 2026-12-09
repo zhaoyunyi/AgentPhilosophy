@@ -1,0 +1,13 @@
+id: agentphilosophy/spec-ios-sdk
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/references/spec/iOSSDKAPISpec.md
+  target: references/spec/iOSSDKAPISpec.md
+  kind: reference
+- source: generated/references/spec/iOSSDKArchitectureSpec.md
+  target: references/spec/iOSSDKArchitectureSpec.md
+  kind: reference

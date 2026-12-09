@@ -1,0 +1,15 @@
+id: agentphilosophy/spec-product-copy
+version: 1.3.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies:
+- id: agentphilosophy/doc-templates
+  range: ^1.3.0
+exports:
+- source: generated/references/spec/ProductCopySpec.md
+  target: references/spec/ProductCopySpec.md
+  kind: reference
+- source: generated/rules/spec-product-copy/product-copy-fragment.md
+  target: rules/spec-product-copy/product-copy-fragment.md
+  kind: rule

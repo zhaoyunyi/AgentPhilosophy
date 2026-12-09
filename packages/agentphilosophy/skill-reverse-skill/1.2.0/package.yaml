@@ -1,0 +1,16 @@
+id: agentphilosophy/skill-reverse-skill
+version: 1.2.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/reverse-skill/REVERSE-SKILL-LICENSE.txt
+  target: reverse-skill/REVERSE-SKILL-LICENSE.txt
+  kind: skill
+- source: generated/reverse-skill/SKILL.md
+  target: reverse-skill/SKILL.md
+  kind: skill
+- source: generated/reverse-skill/agents/openai.yaml
+  target: reverse-skill/agents/openai.yaml
+  kind: skill

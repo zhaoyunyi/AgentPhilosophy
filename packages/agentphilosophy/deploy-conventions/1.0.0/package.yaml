@@ -1,0 +1,12 @@
+id: agentphilosophy/deploy-conventions
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies:
+- id: agentphilosophy/doc-templates
+  range: ^1.3.0
+exports:
+- source: generated/rules/deploy-conventions/deploy-rules.md
+  target: rules/deploy-conventions/deploy-rules.md
+  kind: rule

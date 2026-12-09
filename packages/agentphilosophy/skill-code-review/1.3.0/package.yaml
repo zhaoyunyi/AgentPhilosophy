@@ -1,0 +1,16 @@
+id: agentphilosophy/skill-code-review
+version: 1.3.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/code-review/MATTPOCOCK-SKILLS-LICENSE.txt
+  target: code-review/MATTPOCOCK-SKILLS-LICENSE.txt
+  kind: skill
+- source: generated/code-review/SKILL.md
+  target: code-review/SKILL.md
+  kind: skill
+- source: generated/code-review/agents/openai.yaml
+  target: code-review/agents/openai.yaml
+  kind: skill

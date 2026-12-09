@@ -1,0 +1,10 @@
+id: agentphilosophy/spec-architecture
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/references/spec/ArchitectureSpec.md
+  target: references/spec/ArchitectureSpec.md
+  kind: reference

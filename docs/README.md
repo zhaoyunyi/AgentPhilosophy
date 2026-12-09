@@ -16,6 +16,8 @@
 ## CLI 与同步说明
 
 - [docs/cli/upgrade.md](cli/upgrade.md)：外部项目的默认 Agent 请求、固定版本、手动 CLI、冲突和中断恢复。
+- [docs/cli/package-resolver.md](cli/package-resolver.md)：跨项目包引用、vendor 快照、Lockfile、派生投影与严格校验。
+- [packages/README.md](../packages/README.md)：中央包注册源、构建、不可变发布和摘要索引。
 
 - [docs/cli-usage-for-llm.md](cli-usage-for-llm.md)：给 LLM 或自动化 agent 的完整 CLI 操作说明，覆盖接入、迁移、同步、可选模块和写入前校验。
 - [docs/llm-usage-auto-config.md](llm-usage-auto-config.md)：用户授权 agent 自动判断接入方案时使用的精简协议。

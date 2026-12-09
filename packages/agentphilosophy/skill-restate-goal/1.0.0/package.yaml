@@ -1,0 +1,13 @@
+id: agentphilosophy/skill-restate-goal
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/restate-goal/SKILL.md
+  target: restate-goal/SKILL.md
+  kind: skill
+- source: generated/restate-goal/agents/openai.yaml
+  target: restate-goal/agents/openai.yaml
+  kind: skill

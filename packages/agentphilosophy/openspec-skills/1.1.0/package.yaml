@@ -1,0 +1,19 @@
+id: agentphilosophy/openspec-skills
+version: 1.1.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/openspec-skills/openspec-apply/SKILL.md
+  target: openspec-skills/openspec-apply/SKILL.md
+  kind: skill
+- source: generated/openspec-skills/openspec-archive/SKILL.md
+  target: openspec-skills/openspec-archive/SKILL.md
+  kind: skill
+- source: generated/openspec-skills/openspec-explore/SKILL.md
+  target: openspec-skills/openspec-explore/SKILL.md
+  kind: skill
+- source: generated/openspec-skills/openspec-propose/SKILL.md
+  target: openspec-skills/openspec-propose/SKILL.md
+  kind: skill

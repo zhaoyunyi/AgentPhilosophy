@@ -1,0 +1,28 @@
+id: agentphilosophy/aphilosophy
+version: 1.7.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/references/aphilosophy/architecture-conflict-resolution.md
+  target: references/aphilosophy/architecture-conflict-resolution.md
+  kind: reference
+- source: generated/references/aphilosophy/authority-conflict-resolution.md
+  target: references/aphilosophy/authority-conflict-resolution.md
+  kind: reference
+- source: generated/references/aphilosophy/cognitive-conflict-resolution.md
+  target: references/aphilosophy/cognitive-conflict-resolution.md
+  kind: reference
+- source: generated/references/aphilosophy/governance-conflict-resolution.md
+  target: references/aphilosophy/governance-conflict-resolution.md
+  kind: reference
+- source: generated/references/aphilosophy/meta-decision-principles.md
+  target: references/aphilosophy/meta-decision-principles.md
+  kind: reference
+- source: generated/references/aphilosophy/operational-conflict-resolution.md
+  target: references/aphilosophy/operational-conflict-resolution.md
+  kind: reference
+- source: generated/references/aphilosophy/security-conflict-resolution.md
+  target: references/aphilosophy/security-conflict-resolution.md
+  kind: reference

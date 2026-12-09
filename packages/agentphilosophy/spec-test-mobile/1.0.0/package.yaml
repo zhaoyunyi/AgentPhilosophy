@@ -1,0 +1,15 @@
+id: agentphilosophy/spec-test-mobile
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies:
+- id: agentphilosophy/doc-templates
+  range: ^1.3.0
+exports:
+- source: generated/references/spec/MobileTestSpec.md
+  target: references/spec/MobileTestSpec.md
+  kind: reference
+- source: generated/rules/spec-test-mobile/mobile-test-fragment.md
+  target: rules/spec-test-mobile/mobile-test-fragment.md
+  kind: rule

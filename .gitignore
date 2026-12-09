@@ -15,6 +15,15 @@ htmlcov/
 .omc/state/
 registry.yaml
 
+# package resolver 派生缓存与事务目录；vendor 是项目真值，必须入库。
+.agents/package-cache/
+.agents/package-index.yaml
+.agents/package-transactions/
+# 包解析器运行态技能投影；迁移项目时先从历史托管状态移出再启用。
+/.agents/skills/
+/.agents/references/
+/.agents/rules/
+
 # 本地凭据；示例配置保持可提交。
 .env
 .env.*

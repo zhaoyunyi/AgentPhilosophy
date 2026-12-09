@@ -1,0 +1,10 @@
+id: agentphilosophy/skill-coding-standards
+version: 1.1.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/coding-standards/SKILL.md
+  target: coding-standards/SKILL.md
+  kind: skill

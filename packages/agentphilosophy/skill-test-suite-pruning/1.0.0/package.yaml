@@ -1,0 +1,19 @@
+id: agentphilosophy/skill-test-suite-pruning
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/test-suite-pruning/SKILL.md
+  target: test-suite-pruning/SKILL.md
+  kind: skill
+- source: generated/test-suite-pruning/agents/openai.yaml
+  target: test-suite-pruning/agents/openai.yaml
+  kind: skill
+- source: generated/test-suite-pruning/assets/icon.svg
+  target: test-suite-pruning/assets/icon.svg
+  kind: skill
+- source: generated/test-suite-pruning/references/decision-examples.md
+  target: test-suite-pruning/references/decision-examples.md
+  kind: skill

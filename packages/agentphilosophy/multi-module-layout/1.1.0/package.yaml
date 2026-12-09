@@ -1,0 +1,12 @@
+id: agentphilosophy/multi-module-layout
+version: 1.1.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies:
+- id: agentphilosophy/doc-templates
+  range: ^1.3.0
+exports:
+- source: generated/rules/multi-module-layout/module-boundary.md
+  target: rules/multi-module-layout/module-boundary.md
+  kind: rule

@@ -12,6 +12,7 @@ class Report:
     errors: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
     infos: list[str] = field(default_factory=list)
+    details: list[dict[str, object]] = field(default_factory=list)
 
     @property
     def ok(self) -> bool:
@@ -30,6 +31,7 @@ class Report:
         self.errors.extend(other.errors)
         self.warnings.extend(other.warnings)
         self.infos.extend(other.infos)
+        self.details.extend(other.details)
 
     def format(self) -> str:
         lines: list[str] = []

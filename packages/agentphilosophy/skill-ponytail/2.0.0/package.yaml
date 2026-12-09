@@ -1,0 +1,16 @@
+id: agentphilosophy/skill-ponytail
+version: 2.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/ponytail/PONYTAIL-LICENSE.txt
+  target: ponytail/PONYTAIL-LICENSE.txt
+  kind: skill
+- source: generated/ponytail/SKILL.md
+  target: ponytail/SKILL.md
+  kind: skill
+- source: generated/ponytail/agents/openai.yaml
+  target: ponytail/agents/openai.yaml
+  kind: skill

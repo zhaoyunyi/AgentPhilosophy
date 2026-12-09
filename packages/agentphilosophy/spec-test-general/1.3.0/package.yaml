@@ -1,0 +1,15 @@
+id: agentphilosophy/spec-test-general
+version: 1.3.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies:
+- id: agentphilosophy/doc-templates
+  range: ^1.3.0
+exports:
+- source: generated/references/spec/TestStrategy.md
+  target: references/spec/TestStrategy.md
+  kind: reference
+- source: generated/rules/spec-test-general/test-general-fragment.md
+  target: rules/spec-test-general/test-general-fragment.md
+  kind: rule

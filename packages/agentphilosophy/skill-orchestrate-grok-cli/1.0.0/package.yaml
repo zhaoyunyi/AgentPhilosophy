@@ -1,0 +1,19 @@
+id: agentphilosophy/skill-orchestrate-grok-cli
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/orchestrate-grok-cli/SKILL.md
+  target: orchestrate-grok-cli/SKILL.md
+  kind: skill
+- source: generated/orchestrate-grok-cli/agents/openai.yaml
+  target: orchestrate-grok-cli/agents/openai.yaml
+  kind: skill
+- source: generated/orchestrate-grok-cli/references/headless-orchestration.md
+  target: orchestrate-grok-cli/references/headless-orchestration.md
+  kind: skill
+- source: generated/orchestrate-grok-cli/scripts/grok-stop-hook.sh
+  target: orchestrate-grok-cli/scripts/grok-stop-hook.sh
+  kind: skill

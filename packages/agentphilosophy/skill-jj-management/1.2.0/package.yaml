@@ -1,0 +1,10 @@
+id: agentphilosophy/skill-jj-management
+version: 1.2.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/jj-management/SKILL.md
+  target: jj-management/SKILL.md
+  kind: skill

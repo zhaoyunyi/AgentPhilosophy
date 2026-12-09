@@ -1,0 +1,16 @@
+id: agentphilosophy/skill-portless-local-dev
+version: 1.7.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/portless-local-dev/PORTLESS-LICENSE.txt
+  target: portless-local-dev/PORTLESS-LICENSE.txt
+  kind: skill
+- source: generated/portless-local-dev/SKILL.md
+  target: portless-local-dev/SKILL.md
+  kind: skill
+- source: generated/portless-local-dev/agents/openai.yaml
+  target: portless-local-dev/agents/openai.yaml
+  kind: skill

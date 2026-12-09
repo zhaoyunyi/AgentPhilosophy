@@ -1,0 +1,19 @@
+id: agentphilosophy/skill-improve-codebase-architecture
+version: 2.1.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/improve-codebase-architecture/HTML-REPORT.md
+  target: improve-codebase-architecture/HTML-REPORT.md
+  kind: skill
+- source: generated/improve-codebase-architecture/MATTPOCOCK-SKILLS-LICENSE.txt
+  target: improve-codebase-architecture/MATTPOCOCK-SKILLS-LICENSE.txt
+  kind: skill
+- source: generated/improve-codebase-architecture/SKILL.md
+  target: improve-codebase-architecture/SKILL.md
+  kind: skill
+- source: generated/improve-codebase-architecture/agents/openai.yaml
+  target: improve-codebase-architecture/agents/openai.yaml
+  kind: skill

@@ -1,0 +1,10 @@
+id: agentphilosophy/skill-repo-management
+version: 1.3.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/repo-management/SKILL.md
+  target: repo-management/SKILL.md
+  kind: skill

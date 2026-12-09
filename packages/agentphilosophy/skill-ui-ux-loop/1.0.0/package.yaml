@@ -1,0 +1,13 @@
+id: agentphilosophy/skill-ui-ux-loop
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/ui-ux-loop/SKILL.md
+  target: ui-ux-loop/SKILL.md
+  kind: skill
+- source: generated/ui-ux-loop/agents/openai.yaml
+  target: ui-ux-loop/agents/openai.yaml
+  kind: skill

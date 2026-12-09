@@ -1,0 +1,19 @@
+id: agentphilosophy/skill-loop-check
+version: 1.0.1
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/loop-check/SKILL.md
+  target: loop-check/SKILL.md
+  kind: skill
+- source: generated/loop-check/agents/openai.yaml
+  target: loop-check/agents/openai.yaml
+  kind: skill
+- source: generated/loop-check/references/checks.md
+  target: loop-check/references/checks.md
+  kind: skill
+- source: generated/loop-check/references/plan.md
+  target: loop-check/references/plan.md
+  kind: skill

@@ -1,0 +1,10 @@
+id: agentphilosophy/spec-program
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/references/spec/ProgramSpec.md
+  target: references/spec/ProgramSpec.md
+  kind: reference

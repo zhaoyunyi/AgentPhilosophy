@@ -1,0 +1,12 @@
+id: agentphilosophy/skill-philosophy-extraction
+version: 1.1.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies:
+- id: agentphilosophy/aphilosophy
+  range: ^1.7.0
+exports:
+- source: generated/philosophy-extraction/SKILL.md
+  target: philosophy-extraction/SKILL.md
+  kind: skill

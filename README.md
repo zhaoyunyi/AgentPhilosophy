@@ -38,6 +38,17 @@ agentphilosophy-sync push /path/to/project --apply
 agentphilosophy-sync status --project /path/to/project
 ```
 
+跨项目共享包使用中央注册源和 Lockfile：
+
+```bash
+agentphilosophy-sync package-registry publish . --output /path/to/package-registry
+agentphilosophy-sync --registry /path/to/package-registry resolve /path/to/project
+agentphilosophy-sync --registry /path/to/package-registry check /path/to/project --strict
+agentphilosophy-sync --registry /path/to/package-registry cloud-load /path/to/project --project-id project-a
+```
+
+包解析器与旧的 `modules/push` 流程并行；项目显式加入 `packages` 后，才使用 `reference`、`vendor`、本地包和派生投影。详见 [包解析器](docs/cli/package-resolver.md) 和 [中央包注册源](packages/README.md)。
+
 `fullstack`、`frontend`、`mobile-sdk`、`orchestrator` 的差异见 [目标配置](docs/cli/configuration.md)。默认 preset 包含 jj 协作规则；采用这些规则的项目需要准备 jj。交互选择可使用 `init --interactive`；它只生成配置，不自动同步文件。
 
 **已有 `AGENTS.md`、Spec 或 skills 的项目**先盘点，阅读报告后接管，避免覆盖自己的内容：

@@ -1,0 +1,34 @@
+id: agentphilosophy/skill-optimize-build-pipeline
+version: 1.1.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/optimize-build-pipeline/SKILL.md
+  target: optimize-build-pipeline/SKILL.md
+  kind: skill
+- source: generated/optimize-build-pipeline/agents/openai.yaml
+  target: optimize-build-pipeline/agents/openai.yaml
+  kind: skill
+- source: generated/optimize-build-pipeline/references/case-study-build-pipeline.md
+  target: optimize-build-pipeline/references/case-study-build-pipeline.md
+  kind: skill
+- source: generated/optimize-build-pipeline/references/integration-testing.md
+  target: optimize-build-pipeline/references/integration-testing.md
+  kind: skill
+- source: generated/optimize-build-pipeline/references/measurement-contract.md
+  target: optimize-build-pipeline/references/measurement-contract.md
+  kind: skill
+- source: generated/optimize-build-pipeline/references/optimization-playbook.md
+  target: optimize-build-pipeline/references/optimization-playbook.md
+  kind: skill
+- source: generated/optimize-build-pipeline/references/runner-image-cache.md
+  target: optimize-build-pipeline/references/runner-image-cache.md
+  kind: skill
+- source: generated/optimize-build-pipeline/scripts/analyze_timeline.py
+  target: optimize-build-pipeline/scripts/analyze_timeline.py
+  kind: skill
+- source: generated/optimize-build-pipeline/scripts/compare_test_runs.py
+  target: optimize-build-pipeline/scripts/compare_test_runs.py
+  kind: skill

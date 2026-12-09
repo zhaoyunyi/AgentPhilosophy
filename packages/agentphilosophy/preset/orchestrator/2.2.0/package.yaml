@@ -1,0 +1,63 @@
+id: agentphilosophy/preset/orchestrator
+version: 2.2.0
+schemaVersion: 1
+kind: meta
+visibility: public
+dependencies:
+- id: agentphilosophy/openspec-skills
+  range: ^1.1.0
+- id: agentphilosophy/jj-conventions
+  range: ^1.1.0
+- id: agentphilosophy/model-constraints
+  range: ^1.2.0
+- id: agentphilosophy/doc-templates
+  range: ^1.3.0
+- id: agentphilosophy/multi-module-layout
+  range: ^1.1.0
+- id: agentphilosophy/release-conventions
+  range: ^1.2.0
+- id: agentphilosophy/spec-program
+  range: ^1.0.0
+- id: agentphilosophy/spec-ddd
+  range: ^1.2.0
+- id: agentphilosophy/spec-bdd
+  range: ^1.2.0
+- id: agentphilosophy/spec-test-general
+  range: ^1.3.0
+- id: agentphilosophy/spec-product-copy
+  range: ^1.3.0
+- id: agentphilosophy/spec-architecture
+  range: ^1.0.0
+- id: agentphilosophy/skill-agentphilosophy-sync
+  range: ^1.2.0
+- id: agentphilosophy/skill-jj-management
+  range: ^1.2.0
+- id: agentphilosophy/skill-target-jj
+  range: ^1.1.0
+- id: agentphilosophy/skill-coding-standards
+  range: ^1.1.0
+- id: agentphilosophy/skill-repo-management
+  range: ^1.3.0
+- id: agentphilosophy/skill-loop-check
+  range: ^1.0.1
+- id: agentphilosophy/skill-restate-goal
+  range: ^1.0.0
+- id: agentphilosophy/skill-code-review-graph
+  range: ^2.0.0
+- id: agentphilosophy/skill-optimize-build-pipeline
+  range: ^1.1.0
+- id: agentphilosophy/skill-test-suite-pruning
+  range: ^1.0.0
+- id: agentphilosophy/skill-orchestrate-grok-cli
+  range: ^1.0.0
+- id: agentphilosophy/skill-reverse-skill
+  range: ^1.2.0
+- id: agentphilosophy/skill-improve-codebase-architecture
+  range: ^2.1.0
+- id: agentphilosophy/skill-mattpocock-engineering
+  range: ^2.1.0
+- id: agentphilosophy/skill-portless-local-dev
+  range: ^1.7.0
+- id: agentphilosophy/aphilosophy
+  range: ^1.7.0
+exports: []

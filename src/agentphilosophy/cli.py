@@ -32,6 +32,10 @@ def build_parser(*, prog: str | None = None) -> argparse.ArgumentParser:
             "directory when it is a central source, otherwise the packaged source."
         ),
     )
+    parser.add_argument(
+        "--registry",
+        help="Package registry root. Defaults to the central source when it contains packages/.",
+    )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -131,6 +135,79 @@ def build_parser(*, prog: str | None = None) -> argparse.ArgumentParser:
     rollback_mode.add_argument("--dry-run", action="store_true")
     rollback_mode.add_argument("--apply", action="store_true")
     rollback.add_argument("--format", choices=["text", "json"], default="text")
+
+    resolve = subparsers.add_parser("resolve", help="Resolve package dependencies and materialize project views.")
+    resolve.add_argument(
+        "target",
+        nargs="?",
+        help="Project path, or the literal update to update from the current project.",
+    )
+    resolve.add_argument("rest", nargs="*", help="Project path and optional package IDs for update.")
+    resolve.add_argument("--dry-run", action="store_true", help="preview without changing the project")
+    resolve.add_argument("--format", choices=["text", "json"], default="text")
+
+    check = subparsers.add_parser("check", help="Check package integrity and derived views.")
+    check.add_argument("project", nargs="?", default=".")
+    check.add_argument("--strict", action="store_true", help="require an immutable clean project revision")
+    check.add_argument("--format", choices=["text", "json"], default="text")
+
+    outdated = subparsers.add_parser("outdated", help="Report package updates without applying them.")
+    outdated.add_argument("project", nargs="?", default=".")
+    outdated.add_argument("--all", action="store_true", help="check projects declared in registry.yaml")
+    outdated.add_argument("--format", choices=["text", "json"], default="text")
+
+    batch_resolve = subparsers.add_parser(
+        "batch-resolve", help="Resolve explicit package updates for multiple projects."
+    )
+    batch_resolve.add_argument("project", nargs="?")
+    batch_resolve.add_argument("--all", action="store_true", help="use projects declared in registry.yaml")
+    batch_resolve.add_argument("--package", action="append", dest="packages", default=[])
+    batch_resolve.add_argument("--dry-run", action="store_true")
+    batch_resolve.add_argument("--format", choices=["text", "json"], default="text")
+
+    cloud_load = subparsers.add_parser(
+        "cloud-load", help="Read-only cloud-style package loading with fail-closed injection."
+    )
+    cloud_load.add_argument("project", nargs="?", default=".")
+    cloud_load.add_argument("--project-id", required=True)
+    cloud_load.add_argument("--organization")
+    cloud_load.add_argument("--revision")
+    cloud_load.add_argument("--format", choices=["text", "json"], default="json")
+
+    migrate_packages = subparsers.add_parser(
+        "migrate-packages", help="Convert an existing modules project to the package dependency model."
+    )
+    migrate_packages.add_argument("project", nargs="?")
+    migrate_packages.add_argument("--all", action="store_true", help="use projects declared in registry.yaml")
+    migrate_packages.add_argument("--project-name", action="append", dest="project_names", default=[])
+    migrate_packages.add_argument("--mode", choices=["reference", "vendor"], default="reference")
+    migrate_packages.add_argument("--write-config", action="store_true")
+    migrate_packages.add_argument("--dry-run", action="store_true")
+    migrate_packages.add_argument("--format", choices=["text", "json"], default="text")
+
+    package_registry = subparsers.add_parser(
+        "package-registry", help="Build or publish the central immutable package registry."
+    )
+    package_registry_action = package_registry.add_subparsers(dest="package_registry_action", required=True)
+    package_registry_build = package_registry_action.add_parser("build", help="Build package directories from modules.")
+    package_registry_build.add_argument("source", nargs="?", default=".")
+    package_registry_build.add_argument("--output", required=True)
+    package_registry_build.add_argument("--format", choices=["text", "json"], default="text")
+    package_registry_publish = package_registry_action.add_parser(
+        "publish", help="Publish immutable package artifacts."
+    )
+    package_registry_publish.add_argument("source", nargs="?", default=".")
+    package_registry_publish.add_argument("--output", required=True)
+    package_registry_publish.add_argument("--format", choices=["text", "json"], default="text")
+    package_registry_promote = package_registry_action.add_parser(
+        "promote-local", help="Explicitly publish one project-local package as a central package."
+    )
+    package_registry_promote.add_argument("project")
+    package_registry_promote.add_argument("local_id")
+    package_registry_promote.add_argument("--package-id", required=True)
+    package_registry_promote.add_argument("--version", required=True)
+    package_registry_promote.add_argument("--output", required=True)
+    package_registry_promote.add_argument("--format", choices=["text", "json"], default="text")
     return parser
 
 
@@ -186,6 +263,212 @@ def main(argv: Sequence[str] | None = None) -> int:
             print(result["target"]["release_url"])
             print(shlex.join(result["install_command"]))
         return 1 if result["status"] == "failed" else 0
+
+    if args.command == "package-registry":
+        from .package_registry import build_registry, promote_local_package, publish_registry
+
+        if args.package_registry_action == "build":
+            report = build_registry(Path(args.source).expanduser().resolve(), Path(args.output).expanduser().resolve())
+        elif args.package_registry_action == "publish":
+            report = publish_registry(
+                Path(args.source).expanduser().resolve(), Path(args.output).expanduser().resolve()
+            )
+        else:
+            report = promote_local_package(
+                Path(args.project).expanduser().resolve(),
+                args.local_id,
+                args.package_id,
+                args.version,
+                Path(args.output).expanduser().resolve(),
+            )
+        if args.format == "json":
+            print(
+                json.dumps(
+                    {
+                        "ok": report.ok,
+                        "errors": report.errors,
+                        "warnings": report.warnings,
+                        "infos": report.infos,
+                        "details": report.details,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+        else:
+            print(report.format())
+        return 0 if report.ok else 1
+
+    if args.command == "cloud-load":
+        from .cloud_loader import CloudPrincipal, load_project
+
+        result = load_project(
+            Path(args.project).expanduser().resolve(),
+            Path(args.registry).expanduser().resolve() if args.registry else Path.cwd().resolve(),
+            CloudPrincipal(args.project_id, args.organization),
+            expected_revision=args.revision,
+        )
+        if args.format == "json":
+            print(json.dumps(result.as_dict(), ensure_ascii=False, indent=2))
+        else:
+            print("accepted" if result.accepted else "rejected")
+            for diagnostic in result.diagnostics:
+                print(f"[{diagnostic.category}] {diagnostic.message}")
+        return 0 if result.accepted else 1
+
+    if args.command == "migrate-packages":
+        from .package_migration import migrate_package_projects, migrate_packages
+
+        source_root = Path(args.source).expanduser().resolve() if args.source else Path.cwd().resolve()
+        registry_root = Path(args.registry).expanduser().resolve() if args.registry else Path.cwd().resolve()
+        if args.all == bool(args.project):
+            parser.error("migrate-packages requires exactly one of PROJECT or --all")
+        if args.all:
+            registry_file = source_root / "registry.yaml"
+            projects: list[Path] = []
+            if registry_file.is_file():
+                data = __import__("yaml").safe_load(registry_file.read_text(encoding="utf-8")) or {}
+                allowed = set(args.project_names)
+                projects = [
+                    Path(str(item["path"])).expanduser().resolve()
+                    for item in data.get("projects", [])
+                    if isinstance(item, dict)
+                    and item.get("path")
+                    and (not allowed or str(item.get("name") or Path(str(item["path"])).name) in allowed)
+                ]
+            report = migrate_package_projects(
+                source_root,
+                projects,
+                registry_root,
+                mode=args.mode,
+                write_config=bool(args.write_config),
+                dry_run=bool(args.dry_run),
+            )
+        else:
+            report = migrate_packages(
+                source_root,
+                Path(args.project).expanduser().resolve(),
+                registry_root,
+                mode=args.mode,
+                write_config=bool(args.write_config),
+                dry_run=bool(args.dry_run),
+            )
+        if args.format == "json":
+            print(
+                json.dumps(
+                    {
+                        "ok": report.ok,
+                        "errors": report.errors,
+                        "warnings": report.warnings,
+                        "infos": report.infos,
+                        "details": report.details,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+        else:
+            print(report.format())
+        return 0 if report.ok else 1
+
+    if args.command == "batch-resolve":
+        from .package_resolver import batch_resolve_projects
+
+        if args.all == bool(args.project):
+            parser.error("batch-resolve requires exactly one of PROJECT or --all")
+        projects: list[Path] = []
+        if args.all:
+            registry_file = (
+                Path(args.source).expanduser().resolve() if args.source else Path.cwd().resolve()
+            ) / "registry.yaml"
+            if registry_file.is_file():
+                data = __import__("yaml").safe_load(registry_file.read_text(encoding="utf-8")) or {}
+                projects = [
+                    Path(str(item["path"])).expanduser().resolve()
+                    for item in data.get("projects", [])
+                    if isinstance(item, dict) and item.get("path")
+                ]
+        else:
+            projects = [Path(args.project).expanduser().resolve()]
+        report = batch_resolve_projects(
+            projects,
+            Path(args.registry).expanduser().resolve() if args.registry else Path.cwd().resolve(),
+            update_packages=args.packages,
+            dry_run=bool(args.dry_run),
+        )
+        if args.format == "json":
+            print(
+                json.dumps(
+                    {
+                        "ok": report.ok,
+                        "errors": report.errors,
+                        "warnings": report.warnings,
+                        "infos": report.infos,
+                        "details": report.details,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+        else:
+            print(report.format())
+        return 0 if report.ok else 1
+
+    if args.command in {"resolve", "check", "outdated"}:
+        from .package_resolver import check_project, outdated_projects, resolve_project
+
+        source_root = Path(args.source).expanduser().resolve() if args.source else Path.cwd().resolve()
+        registry_root = Path(args.registry).expanduser().resolve() if args.registry else source_root
+        if args.command == "resolve":
+            update = args.target == "update"
+            if update:
+                project = Path(args.rest[0]).expanduser().resolve() if args.rest else Path.cwd().resolve()
+                package_ids = args.rest[1:]
+            else:
+                if not args.target:
+                    parser.error("resolve requires PROJECT or update")
+                project = Path(args.target).expanduser().resolve()
+                package_ids = []
+            report = resolve_project(
+                project,
+                registry_root,
+                update=update,
+                update_packages=package_ids,
+                dry_run=bool(args.dry_run),
+            )
+        elif args.command == "check":
+            report = check_project(Path(args.project).expanduser().resolve(), registry_root, strict=bool(args.strict))
+        else:
+            if args.all:
+                registry_file = source_root / "registry.yaml"
+                projects: list[Path] = []
+                if registry_file.is_file():
+                    data = __import__("yaml").safe_load(registry_file.read_text(encoding="utf-8")) or {}
+                    projects = [
+                        Path(str(item["path"])).expanduser().resolve()
+                        for item in data.get("projects", [])
+                        if isinstance(item, dict) and item.get("path")
+                    ]
+                report = outdated_projects(projects, registry_root)
+            else:
+                report = outdated_projects([Path(args.project).expanduser().resolve()], registry_root)
+        if args.format == "json":
+            print(
+                json.dumps(
+                    {
+                        "ok": report.ok,
+                        "errors": report.errors,
+                        "warnings": report.warnings,
+                        "infos": report.infos,
+                        "details": report.details,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+        else:
+            print(report.format())
+        return 0 if report.ok else 1
 
     with resolve_source_root(args.source) as source_root:
         if args.command == "llm-usage":

@@ -1,0 +1,10 @@
+id: agentphilosophy/skill-target-jj
+version: 1.1.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/target-jj/SKILL.md
+  target: target-jj/SKILL.md
+  kind: skill

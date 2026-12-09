@@ -1,0 +1,10 @@
+id: agentphilosophy/skill-agentphilosophy-sync
+version: 1.2.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/agentphilosophy-sync/SKILL.md
+  target: agentphilosophy-sync/SKILL.md
+  kind: skill
