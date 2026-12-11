@@ -1071,7 +1071,16 @@ def resolve_project(
             if transaction_root.exists() and not any(transaction_root.iterdir()):
                 transaction_root.rmdir()
         if prune_legacy_codex:
-            report.extend(_prune_legacy_codex_skills(project, dry_run=dry_run))
+            prune_report = _prune_legacy_codex_skills(project, dry_run=dry_run)
+            report.extend(prune_report)
+            if not dry_run and prune_report.ok:
+                index_path = project / INDEX_REL_PATH
+                if index_path.is_file():
+                    index = read_yaml(index_path)
+                    current_revision = _project_revision(project)
+                    if index.get("projectRevision") != current_revision:
+                        index["projectRevision"] = current_revision
+                        write_yaml(index_path, index)
     except (OSError, SyncError) as exc:
         report.error(str(exc))
     return report

@@ -596,6 +596,7 @@ packages:
     assert ".codex/skills/base/SKILL.md" not in state_paths
     assert ".codex/skills/base/agents/openai.yaml" not in state_paths
     assert "AGENTS.md" in state_paths
+    assert main(["--registry", str(registry), "check", str(project)]) == 0
 
 
 def test_user_prune_legacy_codex_refuses_manually_edited_managed_files(tmp_path: Path, capsys) -> None:
