@@ -12,7 +12,6 @@ dist/
 htmlcov/
 .code-review-graph/
 .worktrees/
-.cursor/skills/verify-agentphilosophy-sync/artifacts/
 .omc/state/
 registry.yaml
 
@@ -21,7 +20,10 @@ registry.yaml
 .agents/package-index.yaml
 .agents/package-transactions/
 # 包解析器运行态技能投影；迁移项目时先从历史托管状态移出再启用。
-/.agents/skills/
+/.agents/skills/*
+!/.agents/skills/verify-agentphilosophy-sync/
+!/.agents/skills/verify-upgrade-journal/
+/.agents/skills/verify-agentphilosophy-sync/artifacts/
 /.agents/references/
 /.agents/rules/
 

@@ -23,7 +23,7 @@ description: 形式化检查 AgentPhilosophy 升级快照：回退不得覆盖�
 先跑针对真实 `restore()` 的单命令检查（从仓库根目录）：
 
 ```bash
-uv run --locked python .cursor/skills/verify-upgrade-journal/scripts/check_restore_safety.py
+uv run --locked python .agents/skills/verify-upgrade-journal/scripts/check_restore_safety.py
 ```
 
 通过时打印 `blocked: later edit kept; user.txt unchanged`，退出码 0。失败时退出码非 0：要么回退没有阻断手改，要么改写了 `AGENTS.md` / `user.txt`。

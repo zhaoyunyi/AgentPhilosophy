@@ -12,8 +12,8 @@ description: 用隔离临时项目驱动 AgentPhilosophy 同步 CLI（agentphilo
 从本 skill 目录启动一次隔离运行：
 
 ```bash
-eval "$(.cursor/skills/verify-agentphilosophy-sync/control-sync launch)"
-.cursor/skills/verify-agentphilosophy-sync/control-sync doctor
+eval "$(.agents/skills/verify-agentphilosophy-sync/control-sync launch)"
+.agents/skills/verify-agentphilosophy-sync/control-sync doctor
 ```
 
 `launch` 创建空目录 `$PROJECT`（`/tmp/agentphilosophy-verify-<id>/project`）和证据目录 `$EVIDENCE`（本 skill 下 `artifacts/<id>/`）。Ready 的条件：`doctor` 打印 `doctor: ok`，且 `$PROJECT` 里还没有托管输出（最多只有随后 `init` 写入的 `.agentphilosophy.yaml`）。
@@ -25,7 +25,7 @@ eval "$(.cursor/skills/verify-agentphilosophy-sync/control-sync launch)"
 只读检查，任何异常时先跑：
 
 ```bash
-.cursor/skills/verify-agentphilosophy-sync/control-sync doctor
+.agents/skills/verify-agentphilosophy-sync/control-sync doctor
 ```
 
 通过条件：Python 3.12+、`sync.py --version` 的版本号与本仓 `agentphilosophy.__version__` 相同、对中央源 `validate` 输出恰好是 `[ok] no issues found`、`$PROJECT` 落在 `/tmp/agentphilosophy-verify-*/project`。
@@ -37,12 +37,12 @@ eval "$(.cursor/skills/verify-agentphilosophy-sync/control-sync launch)"
 包装器把参数交给本仓 `sync.py --source <repo>`，并把 stdout/stderr/exit 写进 `$EVIDENCE`：
 
 ```bash
-.cursor/skills/verify-agentphilosophy-sync/control-sync cli -- init "$PROJECT" --preset fullstack
-.cursor/skills/verify-agentphilosophy-sync/control-sync cli -- push "$PROJECT" --dry-run
-.cursor/skills/verify-agentphilosophy-sync/control-sync cli -- push "$PROJECT" --apply
-.cursor/skills/verify-agentphilosophy-sync/control-sync cli -- status --project "$PROJECT"
-.cursor/skills/verify-agentphilosophy-sync/control-sync cli -- migrate "$PROJECT"
-.cursor/skills/verify-agentphilosophy-sync/control-sync cli -- validate "$PROJECT"
+.agents/skills/verify-agentphilosophy-sync/control-sync cli -- init "$PROJECT" --preset fullstack
+.agents/skills/verify-agentphilosophy-sync/control-sync cli -- push "$PROJECT" --dry-run
+.agents/skills/verify-agentphilosophy-sync/control-sync cli -- push "$PROJECT" --apply
+.agents/skills/verify-agentphilosophy-sync/control-sync cli -- status --project "$PROJECT"
+.agents/skills/verify-agentphilosophy-sync/control-sync cli -- migrate "$PROJECT"
+.agents/skills/verify-agentphilosophy-sync/control-sync cli -- validate "$PROJECT"
 ```
 
 稳定句柄是子命令、`--preset`、`--dry-run`、`--apply`、`--write-config` 和输出里的 `[ok]` / `[info]` / `[error]` 前缀。按 `features/` 里的菜谱配对动作与可观察结果。
@@ -60,7 +60,7 @@ eval "$(.cursor/skills/verify-agentphilosophy-sync/control-sync launch)"
 ## Cleanup
 
 ```bash
-.cursor/skills/verify-agentphilosophy-sync/control-sync cleanup
+.agents/skills/verify-agentphilosophy-sync/control-sync cleanup
 ```
 
 只删除本次 `$VERIFY_ROOT`。不按进程名杀进程。不删除 `$EVIDENCE`。
