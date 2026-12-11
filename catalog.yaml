@@ -369,6 +369,14 @@ modules:
       - .agents/skills/tdd/SKILL.md
       - .agents/skills/code-review/SKILL.md
     risk: low
+  - name: skill-pstack
+    category: skill
+    description: Lauren Tan pstack 0.15.50 / poteto-mode 家族；嵌套输出到 skills/pstack，避免覆盖 Matt 的 tdd/teach
+    project_types: [orchestrator, fullstack, frontend, mobile-sdk]
+    outputs:
+      - skills/pstack/
+      - .agents/skills/pstack/
+    risk: medium
   - name: aphilosophy
     category: philosophy
     description: Agent 哲学决策框架——元决策原则、架构、治理、认知、权限对齐、运行态与安全对抗冲突解决协议

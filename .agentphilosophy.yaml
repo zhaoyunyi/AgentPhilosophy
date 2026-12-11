@@ -35,6 +35,7 @@ modules:
 - skill-improve-codebase-architecture
 - skill-mattpocock-engineering
 - skill-portless-local-dev
+- skill-pstack
 - aphilosophy
 - skill-philosophy-extraction
 - skill-restate-goal

@@ -28,6 +28,7 @@ modules:
   - skill-improve-codebase-architecture
   - skill-mattpocock-engineering
   - skill-portless-local-dev
+  - skill-pstack
   - aphilosophy
 paths:
   docs_guide_dir: docs/guides
