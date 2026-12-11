@@ -12,6 +12,7 @@ dist/
 htmlcov/
 .code-review-graph/
 .worktrees/
+.cursor/skills/verify-agentphilosophy-sync/artifacts/
 .omc/state/
 registry.yaml
 

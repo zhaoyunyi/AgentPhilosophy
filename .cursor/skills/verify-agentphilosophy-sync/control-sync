@@ -1,0 +1,138 @@
+#!/usr/bin/env bash
+# Drive agentphilosophy-sync against an isolated temp project.
+set -euo pipefail
+
+SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO="$(cd "$SKILL_DIR/../../.." && pwd)"
+SYNC_PY="$REPO/sync.py"
+ARTIFACT_ROOT="$SKILL_DIR/artifacts"
+
+usage() {
+  cat <<'EOF'
+control-sync launch
+control-sync doctor
+control-sync cli -- <sync.py args...>
+control-sync capture <name>
+control-sync cleanup
+EOF
+}
+
+sync_cmd() {
+  (cd "$REPO" && uv run --locked python "$SYNC_PY" --source "$REPO" "$@")
+}
+
+require_run() {
+  if [[ -z "${VERIFY_ROOT:-}" || -z "${PROJECT:-}" || -z "${EVIDENCE:-}" ]]; then
+    echo "control-sync: run launch first (VERIFY_ROOT/PROJECT/EVIDENCE unset)" >&2
+    exit 2
+  fi
+}
+
+cmd="${1:-}"
+if [[ $# -gt 0 ]]; then
+  shift
+fi
+
+case "$cmd" in
+  launch)
+    RUN_ID="${RUN_ID:-$(date +%Y%m%dT%H%M%S)-$$}"
+    VERIFY_ROOT="/tmp/agentphilosophy-verify-${RUN_ID}"
+    PROJECT="${VERIFY_ROOT}/project"
+    EVIDENCE="${ARTIFACT_ROOT}/${RUN_ID}"
+    mkdir -p "$PROJECT" "$EVIDENCE"
+    {
+      echo "RUN_ID=$RUN_ID"
+      echo "VERIFY_ROOT=$VERIFY_ROOT"
+      echo "PROJECT=$PROJECT"
+      echo "EVIDENCE=$EVIDENCE"
+      echo "REPO=$REPO"
+    } | tee "$EVIDENCE/launch.env"
+    echo "export RUN_ID=$(printf '%q' "$RUN_ID")"
+    echo "export VERIFY_ROOT=$(printf '%q' "$VERIFY_ROOT")"
+    echo "export PROJECT=$(printf '%q' "$PROJECT")"
+    echo "export EVIDENCE=$(printf '%q' "$EVIDENCE")"
+    echo "export REPO=$(printf '%q' "$REPO")"
+    ;;
+  doctor)
+    require_run
+    case "$PROJECT" in
+      /tmp/agentphilosophy-verify-*/project) ;;
+      *)
+        echo "control-sync doctor: PROJECT is not an isolated verify dir: $PROJECT" >&2
+        exit 1
+        ;;
+    esac
+    python_version="$(cd "$REPO" && uv run --locked python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+    pkg_version="$(cd "$REPO" && uv run --locked python -c 'from agentphilosophy import __version__; print(__version__)')"
+    version_line="$(sync_cmd --version)"
+    validate_out="$(sync_cmd validate)"
+    {
+      echo "python=$python_version"
+      echo "package=$pkg_version"
+      echo "version=$version_line"
+      echo "validate=$validate_out"
+      echo "project=$PROJECT"
+    } | tee "$EVIDENCE/doctor.txt"
+    [[ "$python_version" == 3.1[2-9] || "$python_version" == 3.[2-9]* ]]
+    [[ "$version_line" == *" $pkg_version" ]]
+    [[ "$validate_out" == "[ok] no issues found" ]]
+    echo "doctor: ok"
+    ;;
+  cli)
+    require_run
+    if [[ "${1:-}" == "--" ]]; then
+      shift
+    fi
+    mkdir -p "$EVIDENCE"
+    stamp="$(date +%Y%m%dT%H%M%S)"
+    name="${CAPTURE_NAME:-cli-$stamp}"
+    set +e
+    sync_cmd "$@" >"$EVIDENCE/${name}.stdout" 2>"$EVIDENCE/${name}.stderr"
+    status=$?
+    set -e
+    echo "$status" >"$EVIDENCE/${name}.exit"
+    {
+      echo "cmd: uv run --locked python sync.py --source <repo> $*"
+      echo "exit: $status"
+      echo "----- stdout -----"
+      cat "$EVIDENCE/${name}.stdout"
+      echo "----- stderr -----"
+      cat "$EVIDENCE/${name}.stderr"
+    } | tee "$EVIDENCE/${name}.transcript"
+    exit "$status"
+    ;;
+  capture)
+    require_run
+    name="${1:?capture name}"
+    mkdir -p "$EVIDENCE/$name"
+    if [[ -d "$PROJECT" ]]; then
+      (cd "$PROJECT" && find . -type f | sort) >"$EVIDENCE/$name/files.txt"
+      if [[ -f "$PROJECT/AGENTS.md" ]]; then
+        cp "$PROJECT/AGENTS.md" "$EVIDENCE/$name/AGENTS.md"
+        (cd "$PROJECT" && shasum -a 256 AGENTS.md) >"$EVIDENCE/$name/AGENTS.md.sha256"
+      fi
+      if [[ -f "$PROJECT/.agentphilosophy.yaml" ]]; then
+        cp "$PROJECT/.agentphilosophy.yaml" "$EVIDENCE/$name/agentphilosophy.yaml"
+      fi
+      if [[ -f "$PROJECT/.agents/agentphilosophy-state.yaml" ]]; then
+        cp "$PROJECT/.agents/agentphilosophy-state.yaml" "$EVIDENCE/$name/agentphilosophy-state.yaml"
+      fi
+    fi
+    echo "captured $EVIDENCE/$name"
+    ;;
+  cleanup)
+    require_run
+    if [[ "$VERIFY_ROOT" == /tmp/agentphilosophy-verify-* ]]; then
+      rm -rf "$VERIFY_ROOT"
+      echo "removed $VERIFY_ROOT"
+      echo "evidence remains at $EVIDENCE"
+    else
+      echo "control-sync cleanup: refusing to remove $VERIFY_ROOT" >&2
+      exit 2
+    fi
+    ;;
+  *)
+    usage >&2
+    exit 2
+    ;;
+esac
