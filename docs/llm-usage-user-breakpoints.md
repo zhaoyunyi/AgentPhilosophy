@@ -109,7 +109,7 @@ breakpoint:
 3. 项目基础信息：`project_name`、`project_type`、`description`。
 4. 目录路径：`paths.docs_guide_dir`、`paths.spec_dir`、`paths.philosophy_dir`。
 5. skill 输出位置：内置模块默认写入 `skills/` 与 `.agents/skills/`，由 `skill_targets.repo_skills` 与 `skill_targets.codex_project` 控制；省略后者不能关闭第二路输出。JSON 中 `repo-only` 和 `repo-codex-claude` 是需要自定义模块的条件选项，不能直接套用内置模块。`claude_project` 仅供自定义模块引用；仅需 Claude 与 Codex 时将 `repo_skills` 设为 `.claude/skills`。
-6. 按完整指南选择模块，优先保留现有列表；明确默认技能、新增可选技能和依赖/冲突。常见选择包括 `skill-loop-check`（巡检）、`skill-restate-goal`（目标重述）、`skill-ui-ux-loop`（界面迭代）、`skill-orchestrate-grok-cli`（Grok 编排），以及 `skill-ponytail`、`skill-reverse-skill`、`skill-improve-codebase-architecture`、`skill-code-review`、`skill-mattpocock-engineering`、`skill-portless-local-dev`、`skill-optimize-build-pipeline` 或 `skill-philosophy-extraction` 是否沉淀为项目级 skill。需要多个模块时仍按当前真实缺口逐项确认，不把整个候选清单强制安装。
+6. 按完整指南选择模块，优先保留现有列表；明确默认技能、新增可选技能和依赖/冲突。常见选择包括 `skill-loop-check`（巡检）、`skill-restate-goal`（目标重述）、`skill-ui-ux-loop`（界面迭代）、`skill-orchestrate-grok-cli`（Grok 编排），以及 `skill-ponytail`、`skill-reverse-skill`、`skill-improve-codebase-architecture`、`skill-code-review`、`skill-mattpocock-engineering`、`skill-portless-local-dev`、`skill-pstack`、`skill-optimize-build-pipeline` 或 `skill-philosophy-extraction` 是否沉淀为项目级 skill。需要多个模块时仍按当前真实缺口逐项确认，不把整个候选清单强制安装。
 7. 验证命令：`vars.test_command`。
 8. 老文件接管：是否按 `adopt-plan.yaml` 接管已有文件。
 9. dry-run 结果确认：是否允许执行 `push --apply`。
@@ -270,7 +270,24 @@ breakpoint:
 请回复选项编号或 id；如果选择 `add-module`，请说明是否已有团队约定的稳定本地域名。
 ```
 
-### 10. 构建流水线调优 skill
+### 10. pstack / poteto-mode skill 家族
+
+```markdown
+## 配置断点：旧项目是否补上 pstack / poteto-mode skill 家族
+
+我需要确认是否把 Lauren Tan 的 pstack 技能树写成项目级 skill。新项目默认 preset 已包含该模块；旧项目的模块列表是显式冻结的，这个选择会决定是否向 `.agentphilosophy.yaml` 追加 `skill-pstack`。
+
+推荐选择：`add-module`，因为 Codex 和其他无 Cursor 插件的宿主需要项目级 `$poteto-mode`，并随中央源更新。
+
+可选项：
+1. `add-module`：追加 `skill-pstack`。影响：后续 `push --apply` 会把 59 个技能同步到 `skills/pstack/` 和 `.agents/skills/pstack/`。
+2. `skip-module`：不修改旧项目配置。影响：本次升级不会新增 pstack 项目级技能。
+3. `minimal-config`：保持极简配置。影响：只保留项目当前显式模块，后续需要时再单独追加。
+
+请回复选项编号或 id。
+```
+
+### 11. 构建流水线调优 skill
 
 ```markdown
 ## 配置断点：旧项目是否补上构建流水线调优 skill
@@ -287,7 +304,7 @@ breakpoint:
 请回复选项编号或 id。
 ```
 
-### 11. 哲学脱水可选模块
+### 12. 哲学脱水可选模块
 
 ```markdown
 ## 配置断点：是否安装哲学脱水 skill
@@ -304,7 +321,7 @@ breakpoint:
 请回复选项编号或 id；`add-module` 会同时启用 `aphilosophy`，因为哲学脱水 skill 依赖这组决策文档。
 ```
 
-### 12. 验证命令
+### 13. 验证命令
 
 ```markdown
 ## 配置断点：确认测试命令
@@ -321,7 +338,7 @@ breakpoint:
 请回复选项编号或 id；如果选择 `custom`，请直接给出命令。
 ```
 
-### 13. apply 确认
+### 14. apply 确认
 
 ```markdown
 ## 配置断点：是否应用 dry-run 计划

@@ -18,6 +18,7 @@
 | 独立 code-review 审查 skill | [code-review](cli/code-review.md) |
 | code-review-graph 结构图谱依赖 | [code-review-graph](cli/code-review-graph.md) |
 | Matt Pocock 完整工程 skill 家族 | [matt-skills](cli/matt-skills.md) |
+| pstack / poteto-mode skill 家族 | [pstack](cli/pstack.md) |
 | Agent 哲学决策框架 | [philosophy](cli/philosophy.md) |
 | 仓库日常巡检与自动修复 | [loop-check](cli/loop-check.md) |
 | 构建流水线调优 skill | [build-pipeline](cli/build-pipeline.md) |
@@ -47,6 +48,7 @@
 <!-- include: cli/code-review.md -->
 <!-- include: cli/code-review-graph.md -->
 <!-- include: cli/matt-skills.md -->
+<!-- include: cli/pstack.md -->
 <!-- include: cli/philosophy.md -->
 <!-- include: cli/loop-check.md -->
 <!-- include: cli/build-pipeline.md -->

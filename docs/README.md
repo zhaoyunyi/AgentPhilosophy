@@ -73,6 +73,7 @@
 - [docs/cli/philosophy.md](cli/philosophy.md)：Agent 哲学决策框架。
 - [docs/cli/ponytail.md](cli/ponytail.md)：Ponytail 精简编码 skill。
 - [docs/cli/portless.md](cli/portless.md)：Portless 本地开发入口。
+- [docs/cli/pstack.md](cli/pstack.md)：pstack / poteto-mode skill 家族、嵌套输出、Codex 适配和旧项目追加方式。
 - [docs/cli/registry.md](cli/registry.md)：Registry 文件。
 - [docs/cli/reverse-skill.md](cli/reverse-skill.md)：Reverse Skill 授权逆向路由 skill。
 - [docs/cli/runtime.md](cli/runtime.md)：运行前提。

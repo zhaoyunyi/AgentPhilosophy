@@ -376,6 +376,34 @@
       "reply_format": "回复选项编号或 id；选择 add-module 时说明是否已有稳定本地域名"
     },
     {
+      "id": "pstack",
+      "title": "旧项目是否补上 pstack / poteto-mode skill 家族",
+      "question": "我需要确认是否把 Lauren Tan 的 pstack 技能树写成项目级 skill。",
+      "why": "新项目默认 preset 已包含该模块；旧项目的模块列表是显式冻结的，这个选择会决定是否向 `.agentphilosophy.yaml` 追加 `skill-pstack`。",
+      "recommended": {
+        "id": "add-module",
+        "reason": "Codex 和其他无 Cursor 插件的宿主需要项目级 `$poteto-mode`，并随中央源更新。"
+      },
+      "options": [
+        {
+          "id": "add-module",
+          "label": "追加 `skill-pstack`",
+          "impact": "后续 `push --apply` 会把 59 个技能同步到 `skills/pstack/` 和 `.agents/skills/pstack/`。"
+        },
+        {
+          "id": "skip-module",
+          "label": "不修改旧项目配置",
+          "impact": "本次升级不会新增 pstack 项目级技能。"
+        },
+        {
+          "id": "minimal-config",
+          "label": "保持极简配置",
+          "impact": "只保留项目当前显式模块，后续需要时再单独追加。"
+        }
+      ],
+      "reply_format": "回复选项编号或 id"
+    },
+    {
       "id": "optimize-build-pipeline",
       "title": "旧项目是否补上构建流水线调优 skill",
       "question": "我需要确认是否把完整墙钟、硬件采样、缓存、并行、registry 和 A/B 验收规则写成项目级 skill。",

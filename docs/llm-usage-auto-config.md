@@ -96,6 +96,9 @@ LLM 只能选择对当前项目有直接价值的模块，不要为了“更完�
 | 只有一次性本地浏览器验收或临时端口冲突 | 不修改 `.agentphilosophy.yaml`，只记录一次性 Portless 使用 |
 | 团队需要长期复用 Portless 规则 | 追加 `skill-portless-local-dev`，再同步生成项目级 skill |
 | 没有本地 Web/API/移动调试服务 | 不安装 Portless 运行时或改造服务；默认已同步的判断 skill 可保留 |
+| 新项目使用默认 preset，且没有明确要求极简配置 | 保留 `skill-pstack`，同步生成 poteto-mode 家族到 `skills/pstack/` 与 `.agents/skills/pstack/` |
+| 旧项目需要在 Codex 或其他无 Cursor 插件的宿主里长期复用 `$poteto-mode` | 追加 `skill-pstack`，再同步 repo skills 和 Codex 项目级 skill |
+| 旧项目只在已安装 pstack 插件的 Cursor/Grok 里偶尔使用，且用户要求极简配置 | 不主动追加 `skill-pstack` |
 | 新项目使用默认 preset，且没有明确要求极简配置 | 保留 `skill-optimize-build-pipeline`，同步生成构建流水线调优 skill |
 | 旧项目有 CI/CD、镜像构建、self-hosted runner、缓存、CPU 或 registry 时延优化需求 | 追加 `skill-optimize-build-pipeline`，再同步 repo/Codex 项目级 skill |
 | 旧项目没有构建流水线，或用户只要求一次性读取日志且不希望新增模块 | 不主动追加 `skill-optimize-build-pipeline` |
