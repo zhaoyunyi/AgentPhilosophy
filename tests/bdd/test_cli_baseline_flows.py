@@ -73,6 +73,7 @@ def test_bdd_llm_usage_modes_explain_auto_and_user_breakpoint_flows(capsys) -> N
     assert "skill-portless-local-dev" in auto_output
     assert "skill-reverse-skill" in auto_output
     assert "skill-optimize-build-pipeline" in auto_output
+    assert "skill-pstack" in auto_output
 
     assert main(["--source", str(source), "llm-usage", "--mode", "user-breakpoints"]) == 0
     breakpoint_output = capsys.readouterr().out

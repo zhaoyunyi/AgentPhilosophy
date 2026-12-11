@@ -62,7 +62,13 @@ def test_user_can_reach_complete_skill_guide_from_each_short_mode(mode: str, cap
     output = capsys.readouterr().out
     assert "agentphilosophy-sync llm-usage" in output
     assert "cli/skills.md" in output
-    for module in ("skill-loop-check", "skill-restate-goal", "skill-ui-ux-loop", "skill-orchestrate-grok-cli"):
+    for module in (
+        "skill-loop-check",
+        "skill-restate-goal",
+        "skill-ui-ux-loop",
+        "skill-orchestrate-grok-cli",
+        "skill-pstack",
+    ):
         assert module in output
 
 

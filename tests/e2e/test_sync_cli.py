@@ -94,6 +94,7 @@ def test_cli_defaults_to_packaged_source_outside_central_repo(tmp_path: Path) ->
     assert "- skill-optimize-build-pipeline" in project_config
     assert "- skill-improve-codebase-architecture" in project_config
     assert "- skill-mattpocock-engineering" in project_config
+    assert "- skill-pstack" in project_config
 
 
 def test_packaged_fullstack_preset_renders_all_aphilosophy_documents(tmp_path: Path) -> None:
