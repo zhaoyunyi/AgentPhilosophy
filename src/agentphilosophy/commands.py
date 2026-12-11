@@ -469,7 +469,10 @@ def command_prune_managed(source_root: Path, project_root: Path) -> Report:
                     raise SyncError(f"refuse to prune changed managed file: {rel_path}")
 
         removed: set[str] = set()
-        for record in prune_records:
+        for record in sorted(
+            prune_records,
+            key=lambda item: (-len(Path(str(item.get("path"))).parts), str(item.get("path"))),
+        ):
             rel_path = str(record.get("path"))
             target = resolve_inside(project_root, rel_path, label="managed file")
             if target.exists():

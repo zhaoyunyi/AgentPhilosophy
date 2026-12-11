@@ -144,6 +144,11 @@ def build_parser(*, prog: str | None = None) -> argparse.ArgumentParser:
     )
     resolve.add_argument("rest", nargs="*", help="Project path and optional package IDs for update.")
     resolve.add_argument("--dry-run", action="store_true", help="preview without changing the project")
+    resolve.add_argument(
+        "--prune-legacy-codex",
+        action="store_true",
+        help="prune unchanged legacy managed files under .codex/skills after materializing .agents/skills",
+    )
     resolve.add_argument("--format", choices=["text", "json"], default="text")
 
     check = subparsers.add_parser("check", help="Check package integrity and derived views.")
@@ -435,6 +440,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 update=update,
                 update_packages=package_ids,
                 dry_run=bool(args.dry_run),
+                prune_legacy_codex=bool(args.prune_legacy_codex),
             )
         elif args.command == "check":
             report = check_project(Path(args.project).expanduser().resolve(), registry_root, strict=bool(args.strict))

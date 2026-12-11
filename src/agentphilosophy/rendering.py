@@ -24,6 +24,7 @@ class RenderedOutput:
     on_existing_unmanaged: str
     source_hash: str
     rendered_hash: str
+    executable: bool = False
 
 
 def template_env() -> SandboxedEnvironment:
@@ -129,6 +130,7 @@ def render_outputs(
                         on_existing_unmanaged=policy,
                         source_hash=sha256_bytes(content),
                         rendered_hash=sha256_bytes(content),
+                        executable=bool(source_abs.stat().st_mode & 0o111),
                     )
                 )
             elif output_type == "copy_tree":
@@ -152,6 +154,7 @@ def render_outputs(
                             on_existing_unmanaged=policy,
                             source_hash=sha256_bytes(content),
                             rendered_hash=sha256_bytes(content),
+                            executable=bool(source_file.stat().st_mode & 0o111),
                         )
                     )
             else:

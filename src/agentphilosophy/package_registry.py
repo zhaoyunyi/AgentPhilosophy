@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import io
+import os
 import shutil
 import tarfile
 import tempfile
@@ -98,6 +99,8 @@ def _build_module_package(source_root: Path, module: Module, modules: dict[str, 
         asset_path = destination / asset
         asset_path.parent.mkdir(parents=True, exist_ok=True)
         write_bytes_atomic(asset_path, output.content)
+        if output.executable:
+            os.chmod(asset_path, 0o755)
         exports[target] = {"source": asset.as_posix(), "target": target, "kind": kind}
 
     context = build_render_context(config, [module])
@@ -283,6 +286,8 @@ def promote_local_package(
                 destination_file = candidate / target
                 destination_file.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(path, destination_file)
+                if path.stat().st_mode & 0o111:
+                    os.chmod(destination_file, 0o755)
                 exports.append({"source": target.as_posix(), "target": relative, "kind": "skill"})
             write_yaml(
                 candidate / "package.yaml",

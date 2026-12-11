@@ -37,8 +37,8 @@ extends:
 
 resolver 会在临时目录生成并原子切换：
 
-- `.agents/skills/`：Agent 运行态技能投影；无叠加的 `reference` 文件从缓存只读链接。
-- `.agents/references/`、`.agents/rules/`：中央通用参考规范与根规则片段的只读投影。
+- `.agents/skills/`：Agent 运行态技能投影；`reference`、`vendor`、本地源与叠加层均物化为只读常规文件（保留可执行脚本的执行位，不使用文件级软链接），确保 Codex CLI 等宿主可原生发现。
+- `.agents/references/`、`.agents/rules/`：中央通用参考规范与根规则片段的只读常规文件投影。
 - `.agents/package-cache/`：`reference` 内容寻址缓存，默认忽略入库。
 - `.agents/package-index.yaml`：包含 Lockfile、项目 revision、本地源和投影指纹的派生索引，默认忽略入库。
 - `AGENTS.md` 和 `CLAUDE.md`：只有配置 `generateGuides: true` 时生成薄入口，并作为项目入口入库。
@@ -49,6 +49,7 @@ resolver 会在临时目录生成并原子切换：
 
 ```bash
 agentphilosophy-sync --registry /path/to/registry resolve /path/to/project
+agentphilosophy-sync --registry /path/to/registry resolve /path/to/project --prune-legacy-codex
 agentphilosophy-sync --registry /path/to/registry resolve update /path/to/project --dry-run
 agentphilosophy-sync --registry /path/to/registry check /path/to/project
 agentphilosophy-sync --registry /path/to/registry check /path/to/project --strict
@@ -64,7 +65,7 @@ agentphilosophy-sync --registry /path/to/registry cloud-load /path/to/project --
 
 `resolve` 首次建立 Lockfile；后续只按 Lockfile 物化，不会因为中央有新版本而悄悄升级。`resolve update` 支持显式更新；给出包 ID 时只更新这些包，依赖闭包仍需满足版本范围。`--dry-run` 不写项目文件。`outdated` 只巡检，支持在中央源根目录使用 `outdated --all` 检查 `registry.yaml` 中的项目。
 
-`check` 会校验中央制品和 `vendor`/缓存的规范化目录树摘要、依赖版本、模式、投影和派生索引。摘要统一使用 `sha256:<hex>` 形式，忽略时间戳和 OS 权限元数据。缺失、篡改、权限或冲突都会失败；不会向 Agent 注入部分有效规则集。`--strict` 还拒绝本地 override，并要求干净不可变 revision，供 CI 和云端使用。
+`check` 会校验中央制品和 `vendor`/缓存的规范化目录树摘要、依赖版本、模式、投影和派生索引。摘要统一使用 `sha256:<hex>` 形式，忽略时间戳和 OS 权限元数据。缺失、篡改、投影内含不兼容软链接、权限或冲突都会失败；不会向 Agent 注入部分有效规则集。若项目仍残留旧 `.codex/skills/**/SKILL.md`，普通 `check` 会告警其与 `.agents/skills/` 在 Codex CLI 中重复或遮蔽，`--strict` 会直接拒绝；可使用 `resolve <项目> --prune-legacy-codex`（支持 `--dry-run`）仅清理与历史 state 哈希一致的未手改旧托管文件并保留非托管自定义技能。`--strict` 还拒绝本地 override，并要求干净不可变 revision，供 CI 和云端使用。
 
 `check` 和 `outdated` 支持 `--format json`，返回 `ok`、`errors`、`warnings` 和 `infos` 字段，供多项目工作区或 CI 汇总；它们仍然只巡检，不会自动升级或写入项目。
 

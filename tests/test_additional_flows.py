@@ -779,6 +779,24 @@ def test_prune_managed_preserves_source_metadata_and_removes_empty_dirs(tmp_path
     assert not (target / "skills" / "skill-pack").exists()
 
 
+def test_prune_managed_removes_nested_empty_skill_dirs_deepest_first(tmp_path: Path) -> None:
+    source = tmp_path / "source"
+    target = tmp_path / "target"
+    create_copy_tree_source(source)
+    write(source / "modules" / "skill-pack" / "files" / "agents" / "openai.yaml", "interface:\n  display_name: Pack\n")
+    create_target(target)
+    assert main(["--source", str(source), "push", str(target), "--apply"]) == 0
+    assert (target / "skills" / "skill-pack" / "agents" / "openai.yaml").is_file()
+
+    (target / ".agentphilosophy.yaml").write_text(
+        "project_name: Demo\nproject_type: fullstack\nmodules: []\nvars: {}\n",
+        encoding="utf-8",
+    )
+    assert main(["--source", str(source), "push", str(target), "--prune-managed"]) == 0
+    assert not (target / "skills" / "skill-pack" / "agents").exists()
+    assert not (target / "skills" / "skill-pack").exists()
+
+
 def test_prune_managed_refuses_dry_run_apply_and_all_modes(tmp_path: Path) -> None:
     source = tmp_path / "source"
     target = tmp_path / "target"

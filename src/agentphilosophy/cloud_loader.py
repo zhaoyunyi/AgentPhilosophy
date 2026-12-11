@@ -121,7 +121,7 @@ def load_project(
         with tempfile.TemporaryDirectory(prefix="agentphilosophy-cloud-load-") as temporary:
             stage = Path(temporary)
             sources = _prepare_sources(resolved, registry, stage)
-            _, file_hashes = _render_projection(resolved, sources, stage)
+            _, file_hashes = _render_projection(resolved, sources, stage, read_only=False)
             index_path = project / ".agents/package-index.yaml"
             rebuilt_index = not index_path.is_file()
             if index_path.is_file():

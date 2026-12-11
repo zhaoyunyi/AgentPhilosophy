@@ -14,6 +14,7 @@ import subprocess
 import tempfile
 import uuid
 from collections.abc import Iterable
+from contextlib import suppress
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -28,7 +29,7 @@ from .yamlio import read_yaml, write_yaml
 
 PACKAGE_SCHEMA_VERSION = 1
 SUPPORTED_SCHEMA_VERSIONS = frozenset({PACKAGE_SCHEMA_VERSION})
-RESOLVER_VERSION = "0.1.0"
+RESOLVER_VERSION = "0.2.0"
 PACKAGE_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9._-]*(?:/[a-z0-9][a-z0-9._-]*)+$")
 SEMVER_PATTERN = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
 LOCKFILE_NAME = ".agentphilosophy.lock"
@@ -37,6 +38,8 @@ PROJECTION_REL_PATH = ".agents/skills"
 CACHE_REL_PATH = ".agents/package-cache"
 VENDOR_REL_PATH = "vendor"
 TRANSACTION_REL_PATH = ".agents/package-transactions"
+LEGACY_CODEX_SKILLS_REL_PATH = ".codex/skills"
+LEGACY_STATE_REL_PATH = ".agents/agentphilosophy-state.yaml"
 
 
 @dataclass(frozen=True, order=True)
@@ -149,9 +152,30 @@ def directory_tree_hash(root: Path, *, follow_symlinks: bool = False) -> str:
     return "sha256:" + digest.hexdigest()
 
 
+def _rmtree_path(path: Path) -> None:
+    """安全删除含只读投影文件的目录或单文件。"""
+
+    def _onexc(func: Any, target_path: str, _exc: BaseException) -> None:
+        target = Path(target_path)
+        with suppress(OSError):
+            os.chmod(target.parent, 0o700)
+        with suppress(OSError):
+            os.chmod(target, 0o700 if target.is_dir() else 0o600)
+        func(target_path)
+
+    if path.is_symlink() or path.is_file():
+        if not path.is_symlink():
+            with suppress(OSError):
+                os.chmod(path, 0o600)
+        path.unlink(missing_ok=True)
+        return
+    if path.exists():
+        shutil.rmtree(path, onexc=_onexc)
+
+
 def _copy_tree(source: Path, destination: Path) -> None:
     if destination.exists():
-        shutil.rmtree(destination)
+        _rmtree_path(destination)
     destination.mkdir(parents=True, exist_ok=True)
     for path in sorted(source.rglob("*"), key=lambda item: item.relative_to(source).as_posix()):
         relative = path.relative_to(source)
@@ -165,6 +189,8 @@ def _copy_tree(source: Path, destination: Path) -> None:
         elif path.is_file():
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
+            if path.stat().st_mode & 0o111:
+                os.chmod(target, 0o755)
 
 
 @dataclass(frozen=True)
@@ -612,20 +638,21 @@ def _prepare_sources(resolved: ResolvedProject, registry: PackageRegistry, stage
     return sources
 
 
-def _render_projection(resolved: ResolvedProject, sources: dict[str, Path], stage: Path) -> tuple[Path, dict[str, str]]:
+def _render_projection(
+    resolved: ResolvedProject,
+    sources: dict[str, Path],
+    stage: Path,
+    *,
+    read_only: bool = True,
+) -> tuple[Path, dict[str, str]]:
     projection = stage / "skills"
     projection.mkdir(parents=True, exist_ok=True)
     (stage / "references").mkdir(parents=True, exist_ok=True)
     (stage / "rules").mkdir(parents=True, exist_ok=True)
     file_hashes: dict[str, str] = {}
     output_bytes: dict[str, bytes] = {}
-    link_sources: dict[str, Path] = {}
-    overlay_targets = {str(operation["target"]) for operation in resolved.overlay_ops}
-    link_projection = True
-    try:
-        stage.relative_to(resolved.project / TRANSACTION_REL_PATH)
-    except ValueError:
-        link_projection = False
+    output_executable: dict[str, bool] = {}
+
     def output_key(target: str, kind: str = "skill") -> tuple[str, str]:
         root = {"reference": "references", "rule": "rules"}.get(kind, "skills")
         prefix = root + "/"
@@ -643,13 +670,13 @@ def _render_projection(resolved: ResolvedProject, sources: dict[str, Path], stag
             if key in output_bytes:
                 raise SyncError(f"export target conflict: {key}")
             output_bytes[key] = source.read_bytes()
-            if item.mode == "reference" and relative not in overlay_targets:
-                link_sources[key] = source
+            output_executable[key] = bool(source.stat().st_mode & 0o111)
     for target, (source, _) in resolved.local_exports.items():
         key = f"skills/{target}"
         if key in output_bytes:
             raise SyncError(f"export target conflict: {key}")
         output_bytes[key] = source.read_bytes()
+        output_executable[key] = bool(source.stat().st_mode & 0o111)
 
     for operation in resolved.overlay_ops:
         target = operation["target"]
@@ -674,28 +701,16 @@ def _render_projection(resolved: ResolvedProject, sources: dict[str, Path], stag
                 raise SyncError(f"structured merge requires YAML/JSON objects: {target}")
             base_value.update(overlay_value)
             output_bytes[key] = yaml.safe_dump(base_value, allow_unicode=True, sort_keys=False).encode("utf-8")
-        link_sources.pop(key, None)
 
     for key, content in sorted(output_bytes.items()):
         root_name, target = key.split("/", 1)
         destination = stage / root_name / target
         destination.parent.mkdir(parents=True, exist_ok=True)
-        link_source = link_sources.get(key)
-        if link_source is not None and link_projection:
-            final_source = link_source
-            for staged_root, final_root in (
-                (stage / "cache", resolved.project / CACHE_REL_PATH),
-                (stage / "vendor", resolved.project / VENDOR_REL_PATH),
-            ):
-                try:
-                    final_source = final_root / link_source.relative_to(staged_root)
-                    break
-                except ValueError:
-                    continue
-            final_projection_parent = resolved.project / ".agents" / root_name / Path(target).parent
-            destination.symlink_to(os.path.relpath(final_source, final_projection_parent))
-        else:
-            write_bytes_atomic(destination, content)
+        write_bytes_atomic(destination, content)
+        if read_only:
+            os.chmod(destination, 0o555 if output_executable.get(key) else 0o444)
+        elif output_executable.get(key):
+            os.chmod(destination, 0o755)
         file_hashes[key] = "sha256:" + hashlib.sha256(content).hexdigest()
     return projection, file_hashes
 
@@ -784,18 +799,12 @@ def _atomic_install(project: Path, targets: list[tuple[Path, Path]], transaction
                 os.replace(staged, target)
             write_yaml(journal_path, {"phase": "installing", "entries": journal_entries, "completed": index + 1})
         for _, old in moved:
-            if old.is_dir() and not old.is_symlink():
-                shutil.rmtree(old)
-            else:
-                old.unlink(missing_ok=True)
+            _rmtree_path(old)
         write_yaml(journal_path, {"phase": "committed", "entries": journal_entries})
     except Exception:
         for target, _ in targets:
             if target.exists() or target.is_symlink():
-                if target.is_dir() and not target.is_symlink():
-                    shutil.rmtree(target)
-                else:
-                    target.unlink(missing_ok=True)
+                _rmtree_path(target)
         for target, old in reversed(moved):
             if old.exists() or old.is_symlink():
                 os.replace(old, target)
@@ -811,20 +820,20 @@ def recover_project_transactions(project: Path) -> Report:
     for transaction in sorted(path for path in root.iterdir() if path.is_dir()):
         journal_path = transaction / "journal.yaml"
         if not journal_path.is_file():
-            shutil.rmtree(transaction, ignore_errors=True)
+            _rmtree_path(transaction)
             continue
         try:
             journal = read_yaml(journal_path)
             phase = str(journal.get("phase") or "")
             if phase in {"committed", "rolled_back"}:
-                shutil.rmtree(transaction, ignore_errors=True)
+                _rmtree_path(transaction)
                 continue
             has_backup = any(
                 (transaction / str(entry.get("backup") or "")).exists()
                 for entry in journal.get("entries") or []
             )
             if phase == "prepared" and not has_backup:
-                shutil.rmtree(transaction, ignore_errors=True)
+                _rmtree_path(transaction)
                 continue
             for entry in reversed(journal.get("entries") or []):
                 target = project / str(entry.get("target") or "")
@@ -832,14 +841,11 @@ def recover_project_transactions(project: Path) -> Report:
                 if not backup.exists() and phase == "prepared":
                     continue
                 if target.exists() or target.is_symlink():
-                    if target.is_dir() and not target.is_symlink():
-                        shutil.rmtree(target)
-                    else:
-                        target.unlink(missing_ok=True)
+                    _rmtree_path(target)
                 if backup.exists() or backup.is_symlink():
                     target.parent.mkdir(parents=True, exist_ok=True)
                     os.replace(backup, target)
-            shutil.rmtree(transaction, ignore_errors=True)
+            _rmtree_path(transaction)
             report.warn(f"recovered interrupted package transaction: {transaction.name}")
         except (OSError, SyncError) as exc:
             report.error(f"cannot recover package transaction {transaction.name}: {exc}")
@@ -905,6 +911,114 @@ def _guard_existing_guides(project: Path, config: dict[str, Any]) -> None:
             raise SyncError(f"generated root guide was changed manually: {relative}")
 
 
+def _legacy_codex_skill_paths(project: Path) -> list[Path]:
+    legacy_root = project / LEGACY_CODEX_SKILLS_REL_PATH
+    if legacy_root.is_symlink() or not legacy_root.is_dir():
+        return []
+    return sorted(
+        path
+        for path in legacy_root.rglob("SKILL.md")
+        if path.is_file() or path.is_symlink()
+    )
+
+
+def _remove_empty_dirs_inside(root: Path) -> None:
+    if root.is_symlink() or not root.is_dir():
+        return
+    dirs = sorted(
+        (path for path in root.rglob("*") if path.is_dir() and not path.is_symlink()),
+        key=lambda item: len(item.parts),
+        reverse=True,
+    )
+    for directory in dirs:
+        with suppress(OSError):
+            directory.rmdir()
+    with suppress(OSError):
+        root.rmdir()
+
+
+def _prune_legacy_codex_skills(project: Path, *, dry_run: bool) -> Report:
+    """安全清理旧 modules/push 遗留在 .codex/skills/ 下的未手改托管文件。"""
+
+    report = Report()
+    state_path = project / LEGACY_STATE_REL_PATH
+    legacy_root = project / LEGACY_CODEX_SKILLS_REL_PATH
+    state: dict[str, Any] = {}
+    candidates: list[dict[str, Any]] = []
+    if state_path.is_file():
+        state = read_yaml(state_path)
+        for record in state.get("files") or []:
+            if isinstance(record, dict) and str(record.get("path") or "").startswith(
+                f"{LEGACY_CODEX_SKILLS_REL_PATH}/"
+            ):
+                candidates.append(record)
+
+    # 先全量校验，任何手改或异常路径都在删除前整体拒绝。
+    for record in candidates:
+        rel_path = str(record.get("path") or "")
+        target = resolve_inside(project, rel_path, label="legacy managed file")
+        if target.exists() or target.is_symlink():
+            if target.is_symlink() or not target.is_file():
+                raise SyncError(f"refuse to prune legacy path that is not a regular file: {rel_path}")
+            if sha256_file(target) != record.get("last_written_hash"):
+                raise SyncError(f"refuse to prune changed legacy file: {rel_path}")
+
+    candidate_paths = {str(record.get("path") or "") for record in candidates}
+    if dry_run:
+        for record in sorted(candidates, key=lambda item: str(item.get("path") or "")):
+            rel_path = str(record.get("path") or "")
+            target = resolve_inside(project, rel_path, label="legacy managed file")
+            if target.exists():
+                report.info(f"dry-run: would prune legacy file {rel_path}")
+            else:
+                report.info(f"dry-run: would remove missing legacy state record {rel_path}")
+        if not candidates:
+            report.info("no managed legacy .codex/skills files to prune")
+        for skill_md in _legacy_codex_skill_paths(project):
+            rel = skill_md.relative_to(project).as_posix()
+            if rel not in candidate_paths:
+                report.warn(
+                    f"unmanaged legacy skill preserved in .codex/skills: {rel} "
+                    "(may duplicate or shadow .agents/skills in Codex CLI)"
+                )
+        return report
+
+    removed: set[str] = set()
+    for record in sorted(
+        candidates,
+        key=lambda item: (-len(Path(str(item.get("path") or "")).parts), str(item.get("path") or "")),
+    ):
+        rel_path = str(record.get("path") or "")
+        target = resolve_inside(project, rel_path, label="legacy managed file")
+        if target.exists():
+            _rmtree_path(target)
+            report.info(f"pruned legacy {rel_path}")
+        else:
+            report.info(f"removed missing legacy state record: {rel_path}")
+        removed.add(rel_path)
+
+    if legacy_root.is_dir() and not legacy_root.is_symlink():
+        _remove_empty_dirs_inside(legacy_root)
+
+    if removed and state_path.is_file():
+        state["files"] = [
+            record
+            for record in state.get("files") or []
+            if not (isinstance(record, dict) and str(record.get("path") or "") in removed)
+        ]
+        write_yaml(state_path, state)
+    elif not candidates:
+        report.info("no managed legacy .codex/skills files to prune")
+
+    for skill_md in _legacy_codex_skill_paths(project):
+        rel = skill_md.relative_to(project).as_posix()
+        report.warn(
+            f"unmanaged legacy skill preserved in .codex/skills: {rel} "
+            "(may duplicate or shadow .agents/skills in Codex CLI)"
+        )
+    return report
+
+
 def resolve_project(
     project: Path,
     registry_root: Path,
@@ -912,6 +1026,7 @@ def resolve_project(
     update: bool = False,
     update_packages: Iterable[str] = (),
     dry_run: bool = False,
+    prune_legacy_codex: bool = False,
 ) -> Report:
     report = Report()
     try:
@@ -952,9 +1067,11 @@ def resolve_project(
                 _atomic_install(project, targets, transaction)
         finally:
             if transaction.exists():
-                shutil.rmtree(transaction, ignore_errors=True)
+                _rmtree_path(transaction)
             if transaction_root.exists() and not any(transaction_root.iterdir()):
                 transaction_root.rmdir()
+        if prune_legacy_codex:
+            report.extend(_prune_legacy_codex_skills(project, dry_run=dry_run))
     except (OSError, SyncError) as exc:
         report.error(str(exc))
     return report
@@ -1026,7 +1143,7 @@ def check_project(project: Path, registry_root: Path, *, strict: bool = False) -
                 )
                 for package_id, item in resolved.packages.items()
             }
-            _, file_hashes = _render_projection(resolved, sources, stage)
+            _, file_hashes = _render_projection(resolved, sources, stage, read_only=False)
             projection_exists = any(
                 (project / relative_root).is_dir()
                 for relative_root in (PROJECTION_REL_PATH, ".agents/references", ".agents/rules")
@@ -1040,10 +1157,26 @@ def check_project(project: Path, registry_root: Path, *, strict: bool = False) -
             ):
                 actual_projection = project / relative_root
                 expected_projection = stage / root_name
-                if actual_projection.exists() and directory_tree_hash(
-                    actual_projection, follow_symlinks=True
-                ) != directory_tree_hash(expected_projection, follow_symlinks=True):
+                if not actual_projection.exists():
+                    continue
+                if actual_projection.is_symlink() or any(path.is_symlink() for path in actual_projection.rglob("*")):
+                    report.error(
+                        f"derived projection contains symlinks incompatible with Codex CLI: {relative_root} "
+                        "(run resolve to materialize regular files)"
+                    )
+                    continue
+                if directory_tree_hash(actual_projection) != directory_tree_hash(expected_projection):
                     report.error(f"derived projection drifted: {relative_root}")
+            legacy_codex_skills = _legacy_codex_skill_paths(project)
+            if legacy_codex_skills:
+                message = (
+                    f"legacy .codex/skills contains {len(legacy_codex_skills)} skill(s) that duplicate or shadow "
+                    ".agents/skills in Codex CLI (run resolve --prune-legacy-codex or remove legacy .codex/skills)"
+                )
+                if strict:
+                    report.error(message)
+                else:
+                    report.warn(message)
             index_path = project / INDEX_REL_PATH
             if not index_path.is_file():
                 report.error(f"derived index missing: {INDEX_REL_PATH}")
@@ -1065,7 +1198,7 @@ def check_project(project: Path, registry_root: Path, *, strict: bool = False) -
                 if index.get("localSources") != _local_fingerprint(resolved):
                     report.error("derived index local source fingerprint is stale")
         finally:
-            shutil.rmtree(stage, ignore_errors=True)
+            _rmtree_path(stage)
         if report.ok:
             report.info(f"checked: {project}")
     except (OSError, SyncError) as exc:

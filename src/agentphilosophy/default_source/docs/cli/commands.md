@@ -39,6 +39,7 @@ uv run sync.py llm-usage --mode user-breakpoints --format json
 
 ```bash
 uv run sync.py --registry /path/to/package-registry resolve /path/to/project
+uv run sync.py --registry /path/to/package-registry resolve /path/to/project --prune-legacy-codex
 uv run sync.py --registry /path/to/package-registry resolve update /path/to/project --dry-run
 uv run sync.py --registry /path/to/package-registry check /path/to/project
 uv run sync.py --registry /path/to/package-registry check /path/to/project --strict
@@ -50,7 +51,7 @@ uv run sync.py --registry /path/to/package-registry batch-resolve --all --dry-ru
 uv run sync.py --registry /path/to/package-registry cloud-load /path/to/project --project-id project-a
 ```
 
-`resolve` 只在项目配置包含 `packages` 时启用。普通 `resolve` 按现有 Lockfile 物化；`resolve update` 才选择依赖范围内的新版本。`check` 不升级依赖，发现摘要、vendor、投影或索引漂移时失败；`--strict` 另外要求干净的不可变项目 revision。完整配置和失败边界见 [包解析器](package-resolver.md)。
+`resolve` 只在项目配置包含 `packages` 时启用。普通 `resolve` 按现有 Lockfile 物化只读常规文件视图（避免文件级软链接导致 Codex CLI 忽略）；`resolve --prune-legacy-codex` 会在新投影生效后安全清理 `.codex/skills/` 下未手改的旧托管文件；`resolve update` 才选择依赖范围内的新版本。`check` 不升级依赖，发现摘要、vendor、投影漂移、投影软链接或索引漂移时失败；发现残留 `.codex/skills` 时给出告警，`--strict` 下直接拒绝并另外要求干净的不可变项目 revision。完整配置和失败边界见 [包解析器](package-resolver.md)。
 
 `llm-usage` 默认输出完整 CLI 说明，输出格式默认为 Markdown。`--mode auto-config` 输出“LLM 根据项目事实自动选择配置并安装”的精简协议；`--mode user-breakpoints` 输出“LLM 返回用户断点、由用户选择配置后再安装”的精简协议。用户没有明确授权自动选择配置时，优先使用 `user-breakpoints`，并让断点问题包含推荐项、选项影响和回复方式。需要让 agent 直接读取断点标题、推荐项、选项列表和回复格式时，使用 `llm-usage --mode user-breakpoints --format json`。
 
