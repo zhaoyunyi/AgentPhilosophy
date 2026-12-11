@@ -1,0 +1,6 @@
+interface:
+  display_name: arena
+  short_description: Spawn N parallel candidates at the same task, pick a base, graft
+    the strongest parts of the losers into it
+policy:
+  allow_implicit_invocation: false
