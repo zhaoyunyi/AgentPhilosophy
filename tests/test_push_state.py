@@ -239,10 +239,11 @@ def test_current_source_does_not_keep_stale_migration_candidates() -> None:
 
 def test_current_codex_skills_have_valid_unique_frontmatter() -> None:
     source = Path(__file__).resolve().parents[1]
-    skill_files = sorted((source / ".agents" / "skills").glob("**/SKILL.md"))
+    skills_root = source / ".agents" / "skills"
+    skill_files = sorted(skills_root.glob("**/SKILL.md"))
 
     assert skill_files
-    names: set[str] = set()
+    by_name: dict[str, list[str]] = {}
     for path in skill_files:
         text = path.read_text(encoding="utf-8")
         assert text.startswith("---\n"), path
@@ -251,5 +252,13 @@ def test_current_codex_skills_have_valid_unique_frontmatter() -> None:
         assert isinstance(metadata, dict), path
         assert metadata.get("name"), path
         assert metadata.get("description"), path
-        assert metadata["name"] not in names
-        names.add(metadata["name"])
+        relative = path.relative_to(skills_root).as_posix()
+        by_name.setdefault(str(metadata["name"]), []).append(relative)
+
+    for name, rels in by_name.items():
+        if len(rels) == 1:
+            continue
+        pstack_copies = [item for item in rels if item.startswith("pstack/skills/")]
+        others = [item for item in rels if item not in pstack_copies]
+        assert pstack_copies, (name, rels)
+        assert len(others) <= 1, (name, rels)

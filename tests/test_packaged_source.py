@@ -134,7 +134,7 @@ def test_updated_external_skill_modules_lock_reviewed_upstream_revisions() -> No
         ),
         "skill-ponytail": ("2.0.0", "7801d061243d7b753bad0e0b3c057cd250b11755"),
         "skill-portless-local-dev": ("1.7.0", "6c8b988f98abfc60095d08041ffef789ef89cc83"),
-        "skill-pstack": ("1.0.0", "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9"),
+        "skill-pstack": ("1.0.3", "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9"),
         "skill-reverse-skill": ("1.2.0", "9c28c6ca1062a1a076e28baf40f241dbb4cf5dc2"),
         "superpowers-system": ("7.0.2", "22f0b463e7a5e579904dd6211a520321035526f7"),
     }
