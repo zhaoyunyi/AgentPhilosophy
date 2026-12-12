@@ -1,6 +1,6 @@
 name: skill-pstack
 description: Lauren Tan pstack / poteto-mode 家族；嵌套输出到 skills/pstack，避免覆盖 Matt 的 tdd/teach
-version: 1.0.0
+version: 1.0.3
 project_types: [orchestrator, fullstack, frontend, mobile-sdk]
 requires: []
 conflicts: []
@@ -87,5 +87,17 @@ outputs:
     type: copy_tree
     source: files
     target: "{{ skill_targets.codex_project }}/pstack"
+    strategy: managed_replace
+    on_existing_unmanaged: report_only
+  - id: pstack-codex-entry
+    type: rendered_file
+    template: overlays/codex-entry.md
+    target: "{{ skill_targets.repo_skills }}/pstack/poteto-mode/SKILL.md"
+    strategy: managed_replace
+    on_existing_unmanaged: report_only
+  - id: pstack-codex-entry-codex
+    type: rendered_file
+    template: overlays/codex-entry.md
+    target: "{{ skill_targets.codex_project }}/pstack/poteto-mode/SKILL.md"
     strategy: managed_replace
     on_existing_unmanaged: report_only
