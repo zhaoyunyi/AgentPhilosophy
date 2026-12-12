@@ -1,7 +1,7 @@
 schema_version: 1
 source: central-source
-source_revision: jj:orxlrzpztrtsltxlswmpslotnspurxpu
-source_tree_hash: sha256:db7da4aa9baeb252ecf0c9d5aed20fa7b91a2ed06e3578cd3a36377875256431
+source_revision: jj:ymyvktxsrorslxnpwsyqnnlpwzrxnpup
+source_tree_hash: sha256:9f88fc4926786ac8cee805145ca9ef01e060cdfd8fa8ede9b9e56c2b3114db5c
 modules:
   openspec-skills: 1.1.0
   jj-conventions: 1.1.0
@@ -29,7 +29,7 @@ modules:
   skill-improve-codebase-architecture: 2.1.0
   skill-mattpocock-engineering: 2.1.0
   skill-portless-local-dev: 1.7.0
-  skill-pstack: 1.0.0
+  skill-pstack: 1.0.3
   aphilosophy: 1.7.0
   skill-philosophy-extraction: 1.1.0
   skill-restate-goal: 1.0.0
@@ -650,6 +650,13 @@ files:
   source_hash: sha256:095ff786dbab71e478bbdec016dd92997a9560b44a615d03d739fe5abc4b0bfa
   rendered_hash: sha256:095ff786dbab71e478bbdec016dd92997a9560b44a615d03d739fe5abc4b0bfa
   last_written_hash: sha256:095ff786dbab71e478bbdec016dd92997a9560b44a615d03d739fe5abc4b0bfa
+- path: .agents/skills/pstack/poteto-mode/SKILL.md
+  module: skill-pstack
+  output_id: pstack-codex-entry-codex
+  strategy: managed_replace
+  source_hash: sha256:54505da838562a92b1b00dad2b76976c857b7b06cfe59261e67c6f4f162e9c12
+  rendered_hash: sha256:54505da838562a92b1b00dad2b76976c857b7b06cfe59261e67c6f4f162e9c12
+  last_written_hash: sha256:54505da838562a92b1b00dad2b76976c857b7b06cfe59261e67c6f4f162e9c12
 - path: .agents/skills/pstack/skills/architect/SKILL.md
   module: skill-pstack
   output_id: pstack-codex-files:skills/architect/SKILL.md
@@ -3240,6 +3247,13 @@ files:
   source_hash: sha256:095ff786dbab71e478bbdec016dd92997a9560b44a615d03d739fe5abc4b0bfa
   rendered_hash: sha256:095ff786dbab71e478bbdec016dd92997a9560b44a615d03d739fe5abc4b0bfa
   last_written_hash: sha256:095ff786dbab71e478bbdec016dd92997a9560b44a615d03d739fe5abc4b0bfa
+- path: skills/pstack/poteto-mode/SKILL.md
+  module: skill-pstack
+  output_id: pstack-codex-entry
+  strategy: managed_replace
+  source_hash: sha256:54505da838562a92b1b00dad2b76976c857b7b06cfe59261e67c6f4f162e9c12
+  rendered_hash: sha256:54505da838562a92b1b00dad2b76976c857b7b06cfe59261e67c6f4f162e9c12
+  last_written_hash: sha256:54505da838562a92b1b00dad2b76976c857b7b06cfe59261e67c6f4f162e9c12
 - path: skills/pstack/skills/architect/SKILL.md
   module: skill-pstack
   output_id: pstack-files:skills/architect/SKILL.md
@@ -5186,6 +5200,6 @@ files:
   source_hash: sha256:652195dc9dba9733d0632920ee69e34fb2c2083a9bae6b56f5fbbc5bbe864d46
   rendered_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
   last_written_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
-last_synced: '2026-12-11T16:00:07.322858+00:00'
+last_synced: '2026-12-12T13:14:01.429383+00:00'
 source_content_version: 2.3.0
 agentphilosophy_version: 2.3.0
