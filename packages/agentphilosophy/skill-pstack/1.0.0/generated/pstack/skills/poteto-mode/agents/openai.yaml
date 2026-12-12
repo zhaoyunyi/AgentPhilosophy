@@ -1,0 +1,7 @@
+interface:
+  display_name: poteto-mode
+  short_description: poteto's agent style for concise, detailed responses, deliberate
+    subagents, unslopped prose, simple code, and verified work
+  default_prompt: 使用 $poteto-mode 按该风格完成当前任务。
+policy:
+  allow_implicit_invocation: false

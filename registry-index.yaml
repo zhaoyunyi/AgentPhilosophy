@@ -150,6 +150,30 @@ packages:
   treeDigest: sha256:96a562c9cd5f280ae28dd7451e59b0d8e08eb828490bc74950ba2bbf478e3a25
   artifact: artifacts/agentphilosophy/skill-portless-local-dev/1.7.0.tar.gz
   visibility: public
+- id: agentphilosophy/skill-pstack
+  version: 1.0.0
+  kind: package
+  treeDigest: sha256:7598a1a94000dc7756fe3a721e84d5bbf47be6b3d7b5e623352d500d513cf324
+  artifact: artifacts/agentphilosophy/skill-pstack/1.0.0.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-pstack
+  version: 1.0.1
+  kind: package
+  treeDigest: sha256:7ca9aac7e18d46d712e11eacf14660371bc928e06569d6a1b9f0982f245a246d
+  artifact: artifacts/agentphilosophy/skill-pstack/1.0.1.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-pstack
+  version: 1.0.2
+  kind: package
+  treeDigest: sha256:1df20faa9fa45d691581da3546c2242653f69f617bcbd6b0223a0bb1df5ea306
+  artifact: artifacts/agentphilosophy/skill-pstack/1.0.2.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-pstack
+  version: 1.0.3
+  kind: package
+  treeDigest: sha256:71f818427e5e608ca7a33f7b7120d0f545161e8bb2f7b1c0cc3fcc1601a5e4f6
+  artifact: artifacts/agentphilosophy/skill-pstack/1.0.3.tar.gz
+  visibility: public
 - id: agentphilosophy/skill-repo-management
   version: 1.3.0
   kind: package
