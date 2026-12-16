@@ -54,6 +54,12 @@ packages:
   treeDigest: sha256:4c3b503666e566f2395040f5e9784163fe8525fbed91ac5d098065b7136dad58
   artifact: artifacts/agentphilosophy/preset/frontend/2.3.0.tar.gz
   visibility: public
+- id: agentphilosophy/preset/frontend
+  version: 2.3.1
+  kind: meta
+  treeDigest: sha256:10be659764832b1d5c74f8cb81986ff8bad03d1b4e5b431d8de7afd04d82980c
+  artifact: artifacts/agentphilosophy/preset/frontend/2.3.1.tar.gz
+  visibility: public
 - id: agentphilosophy/preset/fullstack
   version: 2.2.0
   kind: meta
@@ -65,6 +71,12 @@ packages:
   kind: meta
   treeDigest: sha256:c08cdfc95f3cdc7ee8735fd2426d8f2cc08399b7cc2a514d2134e6edfd3964ef
   artifact: artifacts/agentphilosophy/preset/fullstack/2.3.0.tar.gz
+  visibility: public
+- id: agentphilosophy/preset/fullstack
+  version: 2.3.1
+  kind: meta
+  treeDigest: sha256:7afc9f667a420a2e61fc53781d5ef8bb1371c08ce7be96eefcf57ea724a2c3bd
+  artifact: artifacts/agentphilosophy/preset/fullstack/2.3.1.tar.gz
   visibility: public
 - id: agentphilosophy/preset/mobile-sdk
   version: 2.2.0
@@ -78,6 +90,12 @@ packages:
   treeDigest: sha256:17780085c4cc0eab6809c326c2ef7d2652cc7ac023da10bc90055812ea5697c2
   artifact: artifacts/agentphilosophy/preset/mobile-sdk/2.3.0.tar.gz
   visibility: public
+- id: agentphilosophy/preset/mobile-sdk
+  version: 2.3.1
+  kind: meta
+  treeDigest: sha256:a8c83a10900993ad35cda01b45eae89fac9d82ca0f6b2d8c0f163275c55e6c58
+  artifact: artifacts/agentphilosophy/preset/mobile-sdk/2.3.1.tar.gz
+  visibility: public
 - id: agentphilosophy/preset/orchestrator
   version: 2.2.0
   kind: meta
@@ -90,6 +108,12 @@ packages:
   treeDigest: sha256:1bad6a7c17884e622a34560526e3e48a5978ba3c38d809a952275c67c53b6f40
   artifact: artifacts/agentphilosophy/preset/orchestrator/2.3.0.tar.gz
   visibility: public
+- id: agentphilosophy/preset/orchestrator
+  version: 2.3.1
+  kind: meta
+  treeDigest: sha256:a20128eaf6ecaca136320c23134c98d50c8a25c50c86b429a7bc65a07b058530
+  artifact: artifacts/agentphilosophy/preset/orchestrator/2.3.1.tar.gz
+  visibility: public
 - id: agentphilosophy/release-conventions
   version: 1.2.0
   kind: package
@@ -101,6 +125,12 @@ packages:
   kind: package
   treeDigest: sha256:0d2956253f29a2dbbd7b3c66b95599010199d097a410cf27a5e037dcb64807c8
   artifact: artifacts/agentphilosophy/release-conventions/1.2.1.tar.gz
+  visibility: public
+- id: agentphilosophy/release-conventions
+  version: 1.2.2
+  kind: package
+  treeDigest: sha256:833576a1ed5faefa54af9d3923a40959d9372b550a5bb0dd4a80e526a8adf2b7
+  artifact: artifacts/agentphilosophy/release-conventions/1.2.2.tar.gz
   visibility: public
 - id: agentphilosophy/skill-agentphilosophy-sync
   version: 1.2.0
