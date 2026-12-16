@@ -1,19 +1,19 @@
 schema_version: 1
 source: central-source
-source_revision: jj:wntsovpwuvqwvtrzuxrkmurtpkqumrux
-source_tree_hash: sha256:4afd49a6d9adc0d68bf50a1f6bd08c3d151c8e282dc50042e5ba049fa86d662f
+source_revision: jj:vnltwtxzqunyponvkmvuznvvuxrotmnv
+source_tree_hash: sha256:23c711c5c315cf92a98ec187dab6f8c385dd75cded3494e0402662269ecadd3c
 modules:
   openspec-skills: 1.1.0
-  jj-conventions: 1.1.0
-  model-constraints: 1.2.0
+  jj-conventions: 1.1.1
+  model-constraints: 1.2.1
   doc-templates: 1.3.0
-  multi-module-layout: 1.1.0
-  release-conventions: 1.2.2
+  multi-module-layout: 1.1.1
+  release-conventions: 1.2.3
   spec-program: 1.0.0
-  spec-ddd: 1.2.0
-  spec-bdd: 1.2.0
-  spec-test-general: 1.3.0
-  spec-product-copy: 1.3.0
+  spec-ddd: 1.2.1
+  spec-bdd: 1.2.1
+  spec-test-general: 1.3.1
+  spec-product-copy: 1.3.1
   spec-architecture: 1.0.0
   skill-agentphilosophy-sync: 1.2.0
   skill-jj-management: 1.2.0
@@ -31,7 +31,7 @@ modules:
   skill-portless-local-dev: 1.7.0
   skill-pstack: 1.0.3
   aphilosophy: 1.7.0
-  skill-philosophy-extraction: 1.1.0
+  skill-philosophy-extraction: 1.1.1
   skill-restate-goal: 1.0.0
 files:
 - path: .agents/skills/MATTPOCOCK-SKILLS-LICENSE.txt
@@ -5200,6 +5200,6 @@ files:
   source_hash: sha256:652195dc9dba9733d0632920ee69e34fb2c2083a9bae6b56f5fbbc5bbe864d46
   rendered_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
   last_written_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
-last_synced: '2026-12-16T08:02:57.277791+00:00'
+last_synced: '2026-12-16T10:02:17.194983+00:00'
 source_content_version: 2.3.1
 agentphilosophy_version: 2.3.1

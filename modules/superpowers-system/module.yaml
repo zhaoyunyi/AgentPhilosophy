@@ -1,6 +1,6 @@
 name: superpowers-system
 description: Superpowers Codex 原生 skill discovery 安装、版本和排障规范
-version: 7.0.2
+version: 7.0.3
 project_types: [orchestrator, fullstack, frontend, mobile-sdk]
 requires: [doc-templates]
 conflicts: []

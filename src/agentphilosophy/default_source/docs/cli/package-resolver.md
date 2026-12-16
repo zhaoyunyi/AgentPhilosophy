@@ -71,6 +71,8 @@ agentphilosophy-sync --registry /path/to/registry cloud-load /path/to/project --
 
 中央源发布使用 `package-registry publish`。它从 `modules/` 和 `presets/` 生成小而内聚的包、Meta-package、规范化目录树摘要、tar 制品和 `registry-index.yaml`；已存在的同一 `org/name@version` 摘要不同会拒绝覆写。`package-registry build` 只生成目录包，适合本地预览。
 
+模块 `requires` 和 preset 成员的依赖范围统一取主版本下界 `^<major>.0.0`；`0.x.y` 生成 `^0.x.y`（兼容到下一个 minor），不扩大未稳定接口的兼容承诺。同一主版本内的依赖补丁或次版本升级只新增依赖自身包并更新索引，不要求内容未变的依赖方或 preset 升版；跨主版本导致范围变化时，依赖方需要发布新版本，preset 随 `content_version` 升版。
+
 已有 modules 项目先运行 `migrate-packages` 生成 `.agents/migration/proposed.packages.agentphilosophy.yaml`；只有显式传 `--write-config` 才把包依赖写入正式配置。迁移会保留原 `modules`、`spec/`、`release-notes/`，把未被旧 state 管理的项目 Skill 复制到 `.agent-src/skills/`，不删除旧文件。迁移后 `release-notes/README.md` 不再由中央渲染，版本条目改为直接编辑该索引文件维护。
 
 `batch-resolve --all` 根据中央源根目录的本机 `registry.yaml` 对多个项目执行显式升级；每个项目各自原子提交，失败项目不会留下半次写入。`cloud-load` 是云端只读加载器的本地合同验证入口：要求干净不可变 revision，按现有 Lockfile 冻结重建缺失索引，检查包权限和摘要；任一错误都不返回部分规则集。

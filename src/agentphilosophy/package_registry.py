@@ -21,6 +21,13 @@ from .yamlio import read_yaml, write_yaml
 CENTRAL_NAMESPACE = "agentphilosophy"
 
 
+def _floor_range(version: str) -> str:
+    major = version.partition(".")[0]
+    if major == "0":
+        return f"^{version}"
+    return f"^{major}.0.0"
+
+
 def _catalog_version(source_root: Path) -> str:
     data = read_yaml(source_root / "catalog.yaml")
     value = str(data.get("content_version") or "0.0.0")
@@ -52,7 +59,7 @@ def _package_config(module: Module, modules: dict[str, Module]) -> dict[str, Any
         dependencies.append(
             {
                 "id": f"{CENTRAL_NAMESPACE}/{required}",
-                "range": f"^{required_module.version}" if required_module else "*",
+                "range": _floor_range(required_module.version) if required_module else "*",
             }
         )
     return {
@@ -127,7 +134,7 @@ def _build_preset_package(source_root: Path, preset_name: str, modules: dict[str
         module = modules.get(str(module_name))
         if module is None:
             raise SyncError(f"preset {preset_name} references missing module: {module_name}")
-        dependencies.append({"id": f"{CENTRAL_NAMESPACE}/{module.name}", "range": f"^{module.version}"})
+        dependencies.append({"id": f"{CENTRAL_NAMESPACE}/{module.name}", "range": _floor_range(module.version)})
     package_data = {
         "id": f"{CENTRAL_NAMESPACE}/preset/{preset_name}",
         "version": _catalog_version(source_root),
@@ -315,4 +322,3 @@ def promote_local_package(
     except (OSError, SyncError) as exc:
         report.error(str(exc))
     return report
-
