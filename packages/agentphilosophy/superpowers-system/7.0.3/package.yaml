@@ -1,0 +1,12 @@
+id: agentphilosophy/superpowers-system
+version: 7.0.3
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies:
+- id: agentphilosophy/doc-templates
+  range: ^1.0.0
+exports:
+- source: generated/rules/superpowers-system/superpowers-system-rules.md
+  target: rules/superpowers-system/superpowers-system-rules.md
+  kind: rule

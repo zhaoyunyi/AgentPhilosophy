@@ -12,6 +12,12 @@ packages:
   treeDigest: sha256:c9809a4607332637dadbdff2ed9d6ede235b7091a6cea960d9e5dc62442448a5
   artifact: artifacts/agentphilosophy/deploy-conventions/1.0.0.tar.gz
   visibility: public
+- id: agentphilosophy/deploy-conventions
+  version: 1.0.1
+  kind: package
+  treeDigest: sha256:5a14d91146f2680ca23900153f7a5dd750d41f337e92551bd6d4f69fa70d5f08
+  artifact: artifacts/agentphilosophy/deploy-conventions/1.0.1.tar.gz
+  visibility: public
 - id: agentphilosophy/doc-templates
   version: 1.3.0
   kind: package
@@ -24,17 +30,35 @@ packages:
   treeDigest: sha256:9ae481d36af5a2f54d051a63ffc405770accf7aa800171ff9a80b6927aaff199
   artifact: artifacts/agentphilosophy/jj-conventions/1.1.0.tar.gz
   visibility: public
+- id: agentphilosophy/jj-conventions
+  version: 1.1.1
+  kind: package
+  treeDigest: sha256:2adacac5360579bc771e73fb2cb99c9710c5f07922547cb63f78691f803a19df
+  artifact: artifacts/agentphilosophy/jj-conventions/1.1.1.tar.gz
+  visibility: public
 - id: agentphilosophy/model-constraints
   version: 1.2.0
   kind: package
   treeDigest: sha256:96772b44f7fb1d8d09af933183e051da9005c0b7b48a1d343ac4712150db267a
   artifact: artifacts/agentphilosophy/model-constraints/1.2.0.tar.gz
   visibility: public
+- id: agentphilosophy/model-constraints
+  version: 1.2.1
+  kind: package
+  treeDigest: sha256:556afcf75693412bc24f91577c7e4228f2b47c2e5b4cfacc1d562e8f6373bf75
+  artifact: artifacts/agentphilosophy/model-constraints/1.2.1.tar.gz
+  visibility: public
 - id: agentphilosophy/multi-module-layout
   version: 1.1.0
   kind: package
   treeDigest: sha256:8aae52bb81524bbcb4c304862064f9c81387cd94e031993a48000232eb13cd4b
   artifact: artifacts/agentphilosophy/multi-module-layout/1.1.0.tar.gz
+  visibility: public
+- id: agentphilosophy/multi-module-layout
+  version: 1.1.1
+  kind: package
+  treeDigest: sha256:ad6d05da45eea6c405416cf261b6c40e825c4f44415c4d8df24e4b733a660a41
+  artifact: artifacts/agentphilosophy/multi-module-layout/1.1.1.tar.gz
   visibility: public
 - id: agentphilosophy/openspec-skills
   version: 1.1.0
@@ -60,6 +84,12 @@ packages:
   treeDigest: sha256:10be659764832b1d5c74f8cb81986ff8bad03d1b4e5b431d8de7afd04d82980c
   artifact: artifacts/agentphilosophy/preset/frontend/2.3.1.tar.gz
   visibility: public
+- id: agentphilosophy/preset/frontend
+  version: 2.3.2
+  kind: meta
+  treeDigest: sha256:075fef3f93166cdbcad2c991fd1d746c15a01d90f56177f9620f8c7a92f8b969
+  artifact: artifacts/agentphilosophy/preset/frontend/2.3.2.tar.gz
+  visibility: public
 - id: agentphilosophy/preset/fullstack
   version: 2.2.0
   kind: meta
@@ -77,6 +107,12 @@ packages:
   kind: meta
   treeDigest: sha256:7afc9f667a420a2e61fc53781d5ef8bb1371c08ce7be96eefcf57ea724a2c3bd
   artifact: artifacts/agentphilosophy/preset/fullstack/2.3.1.tar.gz
+  visibility: public
+- id: agentphilosophy/preset/fullstack
+  version: 2.3.2
+  kind: meta
+  treeDigest: sha256:3bba66a7f27396826ae6207e9f0b7cc5df6d83809a563f8ee771a925e8ea068e
+  artifact: artifacts/agentphilosophy/preset/fullstack/2.3.2.tar.gz
   visibility: public
 - id: agentphilosophy/preset/mobile-sdk
   version: 2.2.0
@@ -96,6 +132,12 @@ packages:
   treeDigest: sha256:a8c83a10900993ad35cda01b45eae89fac9d82ca0f6b2d8c0f163275c55e6c58
   artifact: artifacts/agentphilosophy/preset/mobile-sdk/2.3.1.tar.gz
   visibility: public
+- id: agentphilosophy/preset/mobile-sdk
+  version: 2.3.2
+  kind: meta
+  treeDigest: sha256:3499abeeae9b292ca815731fa552862b746ecf03c37aef2c6df586473585bad1
+  artifact: artifacts/agentphilosophy/preset/mobile-sdk/2.3.2.tar.gz
+  visibility: public
 - id: agentphilosophy/preset/orchestrator
   version: 2.2.0
   kind: meta
@@ -114,6 +156,12 @@ packages:
   treeDigest: sha256:a20128eaf6ecaca136320c23134c98d50c8a25c50c86b429a7bc65a07b058530
   artifact: artifacts/agentphilosophy/preset/orchestrator/2.3.1.tar.gz
   visibility: public
+- id: agentphilosophy/preset/orchestrator
+  version: 2.3.2
+  kind: meta
+  treeDigest: sha256:5b245d5e12291f0dacc9b3b770ff10961aa367a4981d3f2f2243796179a1d429
+  artifact: artifacts/agentphilosophy/preset/orchestrator/2.3.2.tar.gz
+  visibility: public
 - id: agentphilosophy/release-conventions
   version: 1.2.0
   kind: package
@@ -131,6 +179,12 @@ packages:
   kind: package
   treeDigest: sha256:833576a1ed5faefa54af9d3923a40959d9372b550a5bb0dd4a80e526a8adf2b7
   artifact: artifacts/agentphilosophy/release-conventions/1.2.2.tar.gz
+  visibility: public
+- id: agentphilosophy/release-conventions
+  version: 1.2.3
+  kind: package
+  treeDigest: sha256:02455e6de99360b9e59b24f6b470600bbfbd270f4dc62b1c21eb06d48eb1a997
+  artifact: artifacts/agentphilosophy/release-conventions/1.2.3.tar.gz
   visibility: public
 - id: agentphilosophy/skill-agentphilosophy-sync
   version: 1.2.0
@@ -197,6 +251,12 @@ packages:
   kind: package
   treeDigest: sha256:0c688300449a276abb5425efdcf8a65455a8622eb471eb6f6cfd5ed950501d9a
   artifact: artifacts/agentphilosophy/skill-philosophy-extraction/1.1.0.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-philosophy-extraction
+  version: 1.1.1
+  kind: package
+  treeDigest: sha256:24f1333d6c17d6bcc9d0d8c5886d8fbe34a1d73afef06d3db7fb66586c957d16
+  artifact: artifacts/agentphilosophy/skill-philosophy-extraction/1.1.1.tar.gz
   visibility: public
 - id: agentphilosophy/skill-ponytail
   version: 2.0.0
@@ -282,11 +342,23 @@ packages:
   treeDigest: sha256:d4ba50118ec830f8911b0c07435d8cf35e09c06b077b41a0daa643031b864f17
   artifact: artifacts/agentphilosophy/spec-bdd/1.2.0.tar.gz
   visibility: public
+- id: agentphilosophy/spec-bdd
+  version: 1.2.1
+  kind: package
+  treeDigest: sha256:d191c6f74ff2f02c2f416229c5e986f93633da19f00386d387213ad11c947c95
+  artifact: artifacts/agentphilosophy/spec-bdd/1.2.1.tar.gz
+  visibility: public
 - id: agentphilosophy/spec-ddd
   version: 1.2.0
   kind: package
   treeDigest: sha256:539e79eefb298fc2dbc8df4c547ccefbc544d3fa14906096bf06373907d26aea
   artifact: artifacts/agentphilosophy/spec-ddd/1.2.0.tar.gz
+  visibility: public
+- id: agentphilosophy/spec-ddd
+  version: 1.2.1
+  kind: package
+  treeDigest: sha256:dd339fc05179e6e3aab4df78742b61b989195d1980c4a1a7113ae8149a6c7c75
+  artifact: artifacts/agentphilosophy/spec-ddd/1.2.1.tar.gz
   visibility: public
 - id: agentphilosophy/spec-feature-domain
   version: 1.0.0
@@ -306,6 +378,12 @@ packages:
   treeDigest: sha256:828d6dba7ebaf4dde90cc9c69ff7511f6db6be128edd8bfbb7db0081e3cb9763
   artifact: artifacts/agentphilosophy/spec-product-copy/1.3.0.tar.gz
   visibility: public
+- id: agentphilosophy/spec-product-copy
+  version: 1.3.1
+  kind: package
+  treeDigest: sha256:856c37a98ab9613bb4de15c47777978b757be7ca497614e63fb4bcc62214908e
+  artifact: artifacts/agentphilosophy/spec-product-copy/1.3.1.tar.gz
+  visibility: public
 - id: agentphilosophy/spec-program
   version: 1.0.0
   kind: package
@@ -318,11 +396,23 @@ packages:
   treeDigest: sha256:9247d52f7ed404659da35d6972ca58c3ffea5e1aad44bfebe4ff2bdd8e03ab5a
   artifact: artifacts/agentphilosophy/spec-test-browser/1.0.0.tar.gz
   visibility: public
+- id: agentphilosophy/spec-test-browser
+  version: 1.0.1
+  kind: package
+  treeDigest: sha256:7bc0a7b72b0a411342d14a98553591112c627c6fb5aae9181751de2da1b63ec5
+  artifact: artifacts/agentphilosophy/spec-test-browser/1.0.1.tar.gz
+  visibility: public
 - id: agentphilosophy/spec-test-general
   version: 1.3.0
   kind: package
   treeDigest: sha256:d356ae8cabe31bc480625845f4a20661a04813f3ada971f230d85abd8e3b21d7
   artifact: artifacts/agentphilosophy/spec-test-general/1.3.0.tar.gz
+  visibility: public
+- id: agentphilosophy/spec-test-general
+  version: 1.3.1
+  kind: package
+  treeDigest: sha256:c307b970b77117f073778000d6477dcdd0d3ce35b052faffb7d501456e1cba55
+  artifact: artifacts/agentphilosophy/spec-test-general/1.3.1.tar.gz
   visibility: public
 - id: agentphilosophy/spec-test-mobile
   version: 1.0.0
@@ -330,16 +420,34 @@ packages:
   treeDigest: sha256:d178cdb4e9d67214217613a3d7e397449942942b21cf6420deef1b00ab3653fc
   artifact: artifacts/agentphilosophy/spec-test-mobile/1.0.0.tar.gz
   visibility: public
+- id: agentphilosophy/spec-test-mobile
+  version: 1.0.1
+  kind: package
+  treeDigest: sha256:4ce63f8bc5bf88ae5ba8f471fccd3de65a6714428f44f9065a9603a2af050b79
+  artifact: artifacts/agentphilosophy/spec-test-mobile/1.0.1.tar.gz
+  visibility: public
 - id: agentphilosophy/spec-ui
   version: 1.2.0
   kind: package
   treeDigest: sha256:17443b9cfe373c58c77ab8b30e5d7527347c88ccfd4b2e679a05e3d1b4403368
   artifact: artifacts/agentphilosophy/spec-ui/1.2.0.tar.gz
   visibility: public
+- id: agentphilosophy/spec-ui
+  version: 1.2.1
+  kind: package
+  treeDigest: sha256:ae80e7ee156f5b19b7c6d086fb68992218302198cf5ab285d77155f2e8ae3203
+  artifact: artifacts/agentphilosophy/spec-ui/1.2.1.tar.gz
+  visibility: public
 - id: agentphilosophy/superpowers-system
   version: 7.0.2
   kind: package
   treeDigest: sha256:777a4f499b039b979e3a6f42af6b2b62a0f8ce540cca33958353b53047290fdb
   artifact: artifacts/agentphilosophy/superpowers-system/7.0.2.tar.gz
+  visibility: public
+- id: agentphilosophy/superpowers-system
+  version: 7.0.3
+  kind: package
+  treeDigest: sha256:400c6a86a3bf9db3ff000348b42e9bad7e495c66548041f26a4c3ca4077854a9
+  artifact: artifacts/agentphilosophy/superpowers-system/7.0.3.tar.gz
   visibility: public
 proof: null
