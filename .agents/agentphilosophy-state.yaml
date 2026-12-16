@@ -1,6 +1,6 @@
 schema_version: 1
 source: central-source
-source_revision: jj:kzttlrwptqqsvlynkrkqzxzymnpptwvm
+source_revision: jj:wntsovpwuvqwvtrzuxrkmurtpkqumrux
 source_tree_hash: sha256:4afd49a6d9adc0d68bf50a1f6bd08c3d151c8e282dc50042e5ba049fa86d662f
 modules:
   openspec-skills: 1.1.0
@@ -2629,8 +2629,8 @@ files:
   output_id: release-notes-index
   strategy: layered
   source_hash: sha256:eb1657de1ecd4064fab7d5591e85e3bb858208d9581e2082a7adc117eb929c3f
-  rendered_hash: sha256:0ee0259b3971b23e034a1c5374d72e5db5f72b55339aec1f3d60c50e147020b4
-  last_written_hash: sha256:0ee0259b3971b23e034a1c5374d72e5db5f72b55339aec1f3d60c50e147020b4
+  rendered_hash: sha256:8c4bf03d9955d9fa4c74776acae56d706eaf00315b01096db3a97a0bb31b03ff
+  last_written_hash: sha256:8c4bf03d9955d9fa4c74776acae56d706eaf00315b01096db3a97a0bb31b03ff
 - path: skills/MATTPOCOCK-SKILLS-LICENSE.txt
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:MATTPOCOCK-SKILLS-LICENSE.txt
@@ -5200,6 +5200,6 @@ files:
   source_hash: sha256:652195dc9dba9733d0632920ee69e34fb2c2083a9bae6b56f5fbbc5bbe864d46
   rendered_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
   last_written_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
-last_synced: '2026-12-16T07:32:49.906453+00:00'
+last_synced: '2026-12-16T08:02:57.277791+00:00'
 source_content_version: 2.3.1
-agentphilosophy_version: 2.3.0
+agentphilosophy_version: 2.3.1
