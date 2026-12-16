@@ -76,6 +76,8 @@ uv run sync.py push /path/to/project --dry-run
 uv run sync.py push /path/to/project --apply
 ```
 
+`push`/`validate`/`prune-managed`/`upgrade` 属于 legacy modules 流程，只适用于未声明 `packages` 的项目。项目配置声明 `packages` 后，这些命令会直接拒绝并报错指向 `resolve`；packages 项目的内容物化与版本升级分别使用 `resolve` 与 `resolve update`，见 [包解析器](package-resolver.md)。
+
 迁移盘点老项目：
 
 ```bash

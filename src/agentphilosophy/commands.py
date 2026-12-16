@@ -122,6 +122,13 @@ def validate_target(source_root: Path, project_root: Path) -> Report:
         report.error(str(exc))
         return report
 
+    if "packages" in config:
+        report.error(
+            "项目已启用 packages 包解析：legacy modules 流程（push/validate/prune/upgrade）不适用，"
+            "请使用 resolve 物化项目内容"
+        )
+        return report
+
     shape = validate_project_config_shape(config)
     report.extend(shape)
     if shape.errors:
