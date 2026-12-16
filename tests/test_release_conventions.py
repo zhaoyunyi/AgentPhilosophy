@@ -11,7 +11,7 @@ MODULE_NAME = "release-conventions"
 def test_release_conventions_module_is_available_in_all_default_presets() -> None:
     module = read_yaml(ROOT / "modules" / MODULE_NAME / "module.yaml")
     assert module["name"] == MODULE_NAME
-    assert module["version"] == "1.2.0"
+    assert module["version"] == "1.2.1"
     assert module["requires"] == ["doc-templates"]
     assert {output["target"] for output in module["outputs"]} == {
         "AGENTS.md",
@@ -37,6 +37,8 @@ def test_release_conventions_define_semver_notes_and_publication_receipts() -> N
     assert "release-notes/v<MAJOR>.<MINOR>.<PATCH>.md" in rules
     assert "发布回执" in rules
     assert "不能称为已发布" in rules
+    assert "packages 包解析项目直接编辑维护该索引" in rules
+    assert "legacy modules 项目的索引是中央 layered 托管输出" in rules
     assert ".agents/custom/release-notes/README.custom.md" in index
     assert "兼容性与迁移" in index
     assert "验证与发布回执" in index

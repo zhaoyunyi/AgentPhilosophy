@@ -1,14 +1,14 @@
 schema_version: 1
 source: central-source
-source_revision: jj:ymyvktxsrorslxnpwsyqnnlpwzrxnpup
-source_tree_hash: sha256:9f88fc4926786ac8cee805145ca9ef01e060cdfd8fa8ede9b9e56c2b3114db5c
+source_revision: jj:uornluvwswkytusoyswpupqspllzwryx
+source_tree_hash: sha256:244205528ddcdbf1405461341e5676003a2c58a93b470480124908b582c29185
 modules:
   openspec-skills: 1.1.0
   jj-conventions: 1.1.0
   model-constraints: 1.2.0
   doc-templates: 1.3.0
   multi-module-layout: 1.1.0
-  release-conventions: 1.2.0
+  release-conventions: 1.2.1
   spec-program: 1.0.0
   spec-ddd: 1.2.0
   spec-bdd: 1.2.0
@@ -2566,8 +2566,8 @@ files:
   output_id: agents-md
   strategy: layered
   source_hash: sha256:4ae8697f76951a9ce205cefdeb624094640fba0d1adf8c80463447041e510b22
-  rendered_hash: sha256:142bc059986bb128c6c0379a2adb25f481582a08db7abe3376bf34fae81908a0
-  last_written_hash: sha256:142bc059986bb128c6c0379a2adb25f481582a08db7abe3376bf34fae81908a0
+  rendered_hash: sha256:b3cf1138ede4751b4ab19013d9b789cdff91a87cb6f000b8ff0dbac6bf2d626f
+  last_written_hash: sha256:b3cf1138ede4751b4ab19013d9b789cdff91a87cb6f000b8ff0dbac6bf2d626f
 - path: CLAUDE.md
   module: doc-templates
   output_id: claude-md
@@ -5200,6 +5200,6 @@ files:
   source_hash: sha256:652195dc9dba9733d0632920ee69e34fb2c2083a9bae6b56f5fbbc5bbe864d46
   rendered_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
   last_written_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
-last_synced: '2026-12-12T13:14:01.429383+00:00'
+last_synced: '2026-12-16T06:54:38.003253+00:00'
 source_content_version: 2.3.0
 agentphilosophy_version: 2.3.0
