@@ -40,5 +40,6 @@ description: 在 {{ project_name }} 中按 red-green-refactor 实现功能或修
 
 - mock 私有协作者、测试私有函数或绕过公共接口查内部状态。
 - 断言里重新计算实现逻辑，导致 tautological test。
+- mock drift：替身返回、抛出或写入真实依赖不会出现的行为，测试对着不存在的合同变绿。替身行为也要来自独立真值：录制响应、依赖文档/类型或契约测试。
 - 一口气写完所有测试，再批量实现。
 - 只测 happy path，漏掉 spec 指定失败路径。

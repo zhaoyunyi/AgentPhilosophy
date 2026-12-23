@@ -19,4 +19,4 @@ issue 与 spec 保存于 `.scratch/`：
 - 子票：`.scratch/<effort>/issues/<NN>-<slug>.md`，含 `Type:`、`Status:`、`Blocked by:`。
 - frontier：所有未解决、未被阻塞、未认领的子票，按编号取最前。
 - claim：先把 `Status:` 改成 `claimed`。
-- resolve：在 `## Answer` 写结论，状态改为 `resolved`，并在 map 的 `Decisions so far` 增加带路径摘要。
+- resolve：在 `## Answer` 写结论，状态改为 `resolved`，并在 map 的 `## Decisions so far` 标题下增加带路径摘要。

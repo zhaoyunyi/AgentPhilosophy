@@ -280,7 +280,7 @@ breakpoint:
 推荐选择：`add-module`，因为 Codex 和其他无 Cursor 插件的宿主需要项目级 `$poteto-mode`，并随中央源更新。
 
 可选项：
-1. `add-module`：追加 `skill-pstack`。影响：后续 `push --apply` 会把 59 个技能同步到 `skills/pstack/` 和 `.agents/skills/pstack/`。
+1. `add-module`：追加 `skill-pstack`。影响：后续 `push --apply` 会把 60 个技能同步到 `skills/pstack/` 和 `.agents/skills/pstack/`。
 2. `skip-module`：不修改旧项目配置。影响：本次升级不会新增 pstack 项目级技能。
 3. `minimal-config`：保持极简配置。影响：只保留项目当前显式模块，后续需要时再单独追加。
 

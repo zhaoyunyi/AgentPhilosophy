@@ -1,13 +1,13 @@
 name: skill-code-review-graph
-description: code-review-graph 2.4.0 图谱构建、MCP 查询和 CLI 维护项目级 skill
-version: 2.0.0
+description: code-review-graph 2.4.0.1 图谱构建、MCP 查询和 CLI 维护项目级 skill
+version: 2.1.0
 project_types: [orchestrator, fullstack, frontend, mobile-sdk]
 requires: []
 conflicts: []
 upstream:
   repository: https://github.com/tirth8205/code-review-graph
-  ref: refs/tags/v2.4.0^{}
-  revision: b3f1285965a1337b3821e4423da03b65d70ee423
+  ref: refs/tags/v2.4.0.1^{}
+  revision: e44a4ac48cf35e18bf71fc1efb2837f675b182e5
   tracked_paths:
     - README.md
     - LICENSE

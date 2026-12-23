@@ -9,7 +9,7 @@ description: 为 {{ project_name }} 发现架构摩擦、浅模块和难测试�
 
 目标：发现代码库里的架构摩擦，提出能把 shallow modules 变成 deep modules 的重构候选。先做评审和候选报告，不在用户选择前直接改代码。
 
-使用同目录 `HTML-REPORT.md` 作为报告内容合同；为选中候选设计 Interface 与 seam 时调用 `/codebase-design`。
+使用同目录 `HTML-REPORT.md` 作为报告内容合同；为选中候选设计 Interface 与 seam 时读取 `codebase-design` skill。
 
 ## 核心词汇
 
@@ -93,7 +93,7 @@ description: 为 {{ project_name }} 发现架构摩擦、浅模块和难测试�
 
 ### 3. 用户选择后的 grilling loop
 
-用户选择候选后，再进入设计追问和接口探索：
+用户选择候选后，再进入设计追问和接口探索。若当前工具链支持 Skill 调用，分别加载 `grilling` 与 `domain-modeling`：
 
 1. 明确候选背后的约束、依赖类别、seam 放置点和测试面。
 2. 如果当前工具链支持并行子 agent，让 3 个以上子 agent 生成差异足够大的 interface 设计：
