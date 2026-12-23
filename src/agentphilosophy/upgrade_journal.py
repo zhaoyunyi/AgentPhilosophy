@@ -121,7 +121,6 @@ def pending_upgrades(project: Path, active_id: str | None = None) -> list[str]:
 
 
 def restore(project: Path, entries: list[dict], *, partial: bool) -> None:
-    # 整体预检完成前不恢复任何文件；防止后续手改被部分回退掩盖。
     conflicts = []
     for entry in entries:
         current = snapshot(project_file(project, entry["path"]))
@@ -238,7 +237,6 @@ def rollback(project: Path, identifier: str, *, apply: bool = False) -> dict:
     if not apply:
         return {**result, "status": "ready", "restore_paths": sorted(names)}
     with project_lock(project):
-        # 获锁后重新读取，避免等待期间其他事务或用户修改快照。
         if json.loads(path.read_text()) != journal:
             raise SyncError("回退快照已变化，请重新检查")
         journal["status"] = "rolling_back"

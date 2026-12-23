@@ -953,7 +953,6 @@ def _prune_legacy_codex_skills(project: Path, *, dry_run: bool) -> Report:
             ):
                 candidates.append(record)
 
-    # 先全量校验，任何手改或异常路径都在删除前整体拒绝。
     for record in candidates:
         rel_path = str(record.get("path") or "")
         target = resolve_inside(project, rel_path, label="legacy managed file")

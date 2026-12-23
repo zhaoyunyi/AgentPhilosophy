@@ -32,6 +32,21 @@ def migration_config_path(project_root: Path) -> Path:
     return project_root / ".agents" / "migration" / "proposed.agentphilosophy.yaml"
 
 
+def recorded_codex_target(project_root: Path) -> str | None:
+    state_path = project_root / ".agents/agentphilosophy-state.yaml"
+    if not state_path.is_file():
+        return None
+    records = read_yaml(state_path).get("files") or []
+    if not isinstance(records, list):
+        return None
+    if any(
+        isinstance(record, dict) and str(record.get("path", "")).startswith(".codex/skills/")
+        for record in records
+    ):
+        return ".codex/skills"
+    return None
+
+
 def load_project_config(project_root: Path, *, allow_migration_draft: bool = False) -> dict[str, Any]:
     config_path = project_config_path(project_root)
     if config_path.exists():
@@ -44,17 +59,11 @@ def load_project_config(project_root: Path, *, allow_migration_draft: bool = Fal
     config.setdefault("project_type", "unknown")
     config.setdefault("paths", {})
     config.setdefault("skill_targets", {})
-    # 旧配置未显式设置发现目录时，保留其已经托管的历史目标。
     targets = config.get("skill_targets")
-    state_path = project_root / ".agents/agentphilosophy-state.yaml"
-    if isinstance(targets, dict) and "codex_project" not in targets and state_path.is_file():
-        state = read_yaml(state_path)
-        records = state.get("files") or []
-        if isinstance(records, list) and any(
-            isinstance(record, dict) and str(record.get("path", "")).startswith(".codex/skills/")
-            for record in records
-        ):
-            targets["codex_project"] = ".codex/skills"
+    if isinstance(targets, dict) and "codex_project" not in targets:
+        recorded = recorded_codex_target(project_root)
+        if recorded is not None:
+            targets["codex_project"] = recorded
     config.setdefault("vars", {})
     config.setdefault("modules", [])
     return config
