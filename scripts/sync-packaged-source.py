@@ -36,7 +36,6 @@ def main() -> int:
     changed = [name for name, path in expected.items()
                if name not in existing or path.read_bytes() != existing[name].read_bytes()]
     removed = sorted(existing.keys() - expected.keys())
-    # 先校验全部目标，避免发现后置越界链接时已写入部分镜像。
     for name in {*changed, *removed}:
         resolve_inside(destination, name, label="packaged source")
     for name in changed:

@@ -11,7 +11,6 @@ sys.path.insert(0, str(ROOT / "src"))
 from agentphilosophy.content import source_files  # noqa: E402
 
 packaged = ROOT / "src/agentphilosophy/default_source"
-# sdist 不携带中央仓的 modules，直接以其内置内容源执行同一份清单逻辑。
 source = ROOT if (ROOT / "catalog.yaml").is_file() else packaged
 data = ["default_source/" + path.relative_to(source).as_posix() for path in source_files(source)]
 for relative in data:

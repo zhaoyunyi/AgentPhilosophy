@@ -15,7 +15,7 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-from agentphilosophy.errors import Report  # noqa: E402
+from agentphilosophy.errors import Report, SyncError  # noqa: E402
 from agentphilosophy.source import load_modules, validate_module_upstream  # noqa: E402
 
 
@@ -129,7 +129,7 @@ def main(argv: list[str] | None = None) -> int:
     failed = False
     try:
         entries = iter_upstreams(source_root)
-    except Exception as exc:  # noqa: BLE001
+    except (OSError, RuntimeError, SyncError) as exc:
         for line in str(exc).splitlines() or [str(exc)]:
             print(f"[error] {line}", file=sys.stderr)
         return 1
@@ -171,7 +171,18 @@ def main(argv: list[str] | None = None) -> int:
             elif record["release_changed"]:
                 record["status"] = "release_available"
             stale |= bool(changed or record["release_changed"])
-        except Exception as exc:  # noqa: BLE001
+        except (
+            OSError,
+            RuntimeError,
+            SyncError,
+            subprocess.TimeoutExpired,
+            urllib.error.URLError,
+            TimeoutError,
+            ValueError,
+            KeyError,
+            TypeError,
+            json.JSONDecodeError,
+        ) as exc:
             failed = True
             record.update(status="error", error=str(exc))
     results.sort(key=lambda item: item["module"])

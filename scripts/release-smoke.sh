@@ -39,7 +39,6 @@ trap 'rm -rf "$smoke_root"' EXIT
 uv venv --python "${AGENTPHILOSOPHY_SMOKE_PYTHON:-3.12}" "$smoke_root/venv" >/dev/null
 uv pip install --python "$smoke_root/venv/bin/python" "$wheel" >/dev/null
 
-# 从中立目录验证包内内容源，避免源码 checkout 掩盖漏打包资源。
 cd "$smoke_root"
 "$smoke_root/venv/bin/python" - <<'PY'
 from importlib.resources import files
