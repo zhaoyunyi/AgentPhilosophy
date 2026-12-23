@@ -30,7 +30,14 @@ from .project import (
     validate_project_config_shape,
 )
 from .rendering import RenderedOutput, render_outputs
-from .source import Module, compare_content_versions, load_modules, source_content_version, validate_source
+from .source import (
+    Module,
+    compare_content_versions,
+    load_modules,
+    source_content_version,
+    validate_doc_index,
+    validate_source,
+)
 from .state import load_state, source_identity, state_file_map, write_state
 from .yamlio import read_yaml, write_yaml
 
@@ -120,6 +127,7 @@ def validate_target(source_root: Path, project_root: Path) -> Report:
         config = load_project_config(project_root)
     except SyncError as exc:
         report.error(str(exc))
+        validate_doc_index(project_root, report)
         return report
 
     if "packages" in config:
@@ -127,11 +135,13 @@ def validate_target(source_root: Path, project_root: Path) -> Report:
             "项目已启用 packages 包解析：legacy modules 流程（push/validate/prune/upgrade）不适用，"
             "请使用 resolve 物化项目内容"
         )
+        validate_doc_index(project_root, report)
         return report
 
     shape = validate_project_config_shape(config)
     report.extend(shape)
     if shape.errors:
+        validate_doc_index(project_root, report)
         return report
 
     preset = config.get("preset")
@@ -140,6 +150,7 @@ def validate_target(source_root: Path, project_root: Path) -> Report:
 
     selected = validate_config_modules(source_root, project_root, config, modules, report)
     if report.errors:
+        validate_doc_index(project_root, report)
         return report
 
     try:
@@ -153,6 +164,7 @@ def validate_target(source_root: Path, project_root: Path) -> Report:
             written_targets[output.rel_path] = owner
     except (SyncError, UndefinedError) as exc:
         report.error(str(exc))
+    validate_doc_index(project_root, report)
     return report
 
 

@@ -16,7 +16,7 @@
 | ID | 触发与范围 | 检查方法与通过标准 | 修复与复查 |
 | --- | --- | --- | --- |
 | LC-REUSE | 每日变更；新增模块/资源 | 对照 `catalog.yaml`、`modules/*/module.yaml`、`src/agentphilosophy/` 现有公开能力与调用；新模块无同职责重复 owner、无输出碰撞，不跨领域强行复用 | 修改实际中央源或调用；运行相关测试及 `uv run --locked sync.py validate` |
-| LC-DOCS | 每日变更；CLI/规则/索引变化 | 对照 `docs/cli/`、README、真实 CLI 和 `docs/README.md`；检查 `uv run --locked sync.py llm-usage` 输出与相关测试，所有长期文档可达且示例反映实现 | 修正正文、CLI include 与索引；复跑相关测试、完整文档索引校验 |
+| LC-DOCS | 每日变更；CLI/规则/索引变化 | 对照 `docs/cli/`、README 和真实 CLI；检查 `uv run --locked sync.py llm-usage` 输出与相关测试，示例反映实现 | 修正正文和 CLI include；复跑相关测试与 `uv run --locked sync.py validate` |
 | LC-MIRROR | 每日；模块/模板/custom 变化 | `python3 scripts/sync-packaged-source.py --check`、`uv run --locked sync.py validate`、`uv run --locked sync.py validate .`、`uv run --locked sync.py status --project .`；镜像与源一致，无手改托管漂移 | 更新源后刷新镜像，`push . --dry-run` 检查范围再 `push . --apply`，回读 status 与双目标输出 |
 | LC-RETIRE | 迁移/替换/删除后；每周复核剩余项 | 从本轮差异确定旧路径/能力，用引用、调用和测试证据验证替代路径及消费者；同步工具的历史兼容行为仍有用户时保留 | 删除已确认失效内容及引用，保留有效行为测试；运行受影响用例，按 skill 规则记录删除 SHA |
 | LC-TESTS | 行为/测试变化后；每周全量 | 按 `spec/TestStrategy.md` 检查行为覆盖、skip/xfail 理由；`uv run --locked ruff check .`、`uv run --locked pytest -q`、`uv run --locked sync.py validate` 全部通过 | 修复根因和有业务意义的测试，保留原失败证据，不删验收路径换绿测 |

@@ -11,7 +11,7 @@
 | 默认项目组合与目录 | `presets/` 与 `src/agentphilosophy/project.py`，验证新项目及旧配置兼容 |
 | 本仓特有说明 | `.agents/custom/`，随后同步生成 AGENTS/spec/release 索引 |
 | 包内默认源 | 由 `scripts/sync-packaged-source.py` 刷新，维护者不逐份手改 |
-| 文档 | 修改 `docs/cli/` 对应单页及 `docs/README.md`；`llm-usage` 按入口清单组装全文 |
+| 文档 | 修改 `docs/cli/` 对应单页；`llm-usage` 按入口清单组装全文 |
 | 发布 | [发布流程](../release-process.md)，从固定提交构建并核对制品回执 |
 | 外部 skill | `scripts/check-skill-upstreams.py --format json`，区分内容变化、引用漂移与正式发布 |
 

@@ -293,6 +293,24 @@ def validate_presets(source_root: Path, modules: dict[str, Module], report: Repo
                 report.error(f"preset {preset_path.name} references missing module: {module_name}")
 
 
+def validate_doc_index(source_root: Path, report: Report) -> None:
+    docs = source_root / "docs"
+    index_path = docs / "README.md"
+    readme_path = source_root / "README.md"
+    readme_links_index = readme_path.is_file() and "docs/README.md" in readme_path.read_text(encoding="utf-8")
+    if readme_path.is_file() and index_path.is_file() and not readme_links_index:
+        report.error("README.md does not link docs/README.md")
+    if not docs.is_dir() or not index_path.is_file():
+        return
+    index = index_path.read_text(encoding="utf-8")
+    for path in sorted(docs.rglob("*.md")):
+        if path == index_path:
+            continue
+        relative = path.relative_to(source_root).as_posix()
+        if relative not in index and path.relative_to(docs).as_posix() not in index:
+            report.error(f"docs/README.md does not index {relative}")
+
+
 def validate_source(source_root: Path) -> Report:
     report = Report()
     try:
@@ -306,4 +324,5 @@ def validate_source(source_root: Path) -> Report:
         validate_module_shape(module, names, report)
     validate_catalog(source_root, modules, report)
     validate_presets(source_root, modules, report)
+    validate_doc_index(source_root, report)
     return report

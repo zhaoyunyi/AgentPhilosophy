@@ -89,7 +89,6 @@ docs/agents/
 - `AGENTS.md` / `CLAUDE.md` 是托管输出时，setup 写 `.agents/custom/AGENTS.custom.md`，再走 validate、dry-run、apply；不直接手改托管文件。
 - 本地 spec 与 ticket 使用 `.scratch/<feature>/spec.md` 和 `.scratch/<feature>/issues/<NN>-<slug>.md`。
 - 领域规范继续读取 `GLOSSARY.md` / `GLOSSARY-MAP.md`、`docs/adr/` 和 `spec/`。
-- 新增 `docs/agents/` 长期文档时更新 `docs/README.md`。
 
 没有必要创建 `.matt/` 或另一套隐藏配置/state 目录。
 
