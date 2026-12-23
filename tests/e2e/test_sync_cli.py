@@ -331,6 +331,8 @@ def test_packaged_preset_renders_product_copy_standard(tmp_path: Path, preset: s
     assert "功能页面文案合同" in spec_text
     assert "不得直接复制 `AGENTS.md`、spec、skill" in spec_text
     assert "user does not see" in spec_text
+    assert "补充 BDD、端到端、集成或功能测试守卫" in spec_text
+    assert "前端不为文案补单元测试" in spec_text
     assert "组织访问密钥用于服务端集成" in spec_text
     assert "Example gateway key" not in spec_text
     assert "Customer gateway key" not in spec_text
@@ -373,6 +375,23 @@ def test_packaged_fullstack_renders_ui_copy_contract(tmp_path: Path) -> None:
     assert "loading、empty、success、error、permission、validation、disabled" in ui_spec
     assert "不得把 `AGENTS.md`、spec、skill" in ui_spec
     assert "禁止泄漏内部/元级文案" in ui_spec
+    assert "前端不写单元测试" in ui_spec
+    assert "端到端测试、集成测试、功能测试和 BDD" in ui_spec
+    assert "禁止实现后再补测试" in ui_spec
+
+    strategy = (target / "spec" / "TestStrategy.md").read_text(encoding="utf-8")
+    assert "前端不写单元测试" in strategy
+    assert "后端单元测试限于功能领域范围" in strategy
+    assert "禁止实现后再补测试" in strategy
+    assert "相同合同必须合并" in strategy
+    assert "不为覆盖率、文件数量、框架示例" in strategy
+
+    agents_text = (target / "AGENTS.md").read_text(encoding="utf-8")
+    assert "前端不写单元测试" in agents_text
+    assert "后端单元测试限于功能领域范围" in agents_text
+    assert "禁止实现后再补测试" in agents_text
+    assert "相同合同合并" in agents_text
+    assert "前端不为文案补单元测试" in agents_text
 
 
 def test_packaged_fullstack_without_superpowers_has_no_blank_section(tmp_path: Path) -> None:

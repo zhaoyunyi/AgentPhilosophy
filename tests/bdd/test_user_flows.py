@@ -104,6 +104,13 @@ def test_bdd_default_harness_renders_release_notes_and_version_rules(tmp_path: P
     release_index = (target / "release-notes" / "README.md").read_text(encoding="utf-8")
 
     assert "- release-conventions" in project_config
+    strategy = (target / "spec" / "TestStrategy.md").read_text(encoding="utf-8")
+    assert "前端不写单元测试" in strategy
+    assert "后端单元测试限于功能领域范围" in strategy
+    assert "禁止实现后再补测试" in strategy
+    assert "相同合同必须合并" in strategy
+    assert "前端不写单元测试" in agents_text
+    assert "后端单元测试限于功能领域范围" in agents_text
     assert "MAJOR.MINOR.PATCH" in agents_text
     assert "release-notes/v<MAJOR>.<MINOR>.<PATCH>.md" in agents_text
     assert "发布回执" in agents_text
