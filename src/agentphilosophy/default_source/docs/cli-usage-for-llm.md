@@ -24,6 +24,7 @@
 | 构建流水线调优 skill | [build-pipeline](cli/build-pipeline.md) |
 | 测试套件治理与精简 skill | [test-suite-pruning](cli/test-suite-pruning.md) |
 | Grok CLI headless 编排 skill | [grok-cli](cli/grok-cli.md) |
+| 验证同步 CLI skill | [verify-sync](cli/verify-sync.md) |
 | Registry 文件 | [registry](cli/registry.md) |
 | 新项目接入流程 | [new-project](cli/new-project.md) |
 | 老项目迁移流程 | [migration](cli/migration.md) |
@@ -54,6 +55,7 @@
 <!-- include: cli/build-pipeline.md -->
 <!-- include: cli/test-suite-pruning.md -->
 <!-- include: cli/grok-cli.md -->
+<!-- include: cli/verify-sync.md -->
 <!-- include: cli/registry.md -->
 <!-- include: cli/new-project.md -->
 <!-- include: cli/migration.md -->

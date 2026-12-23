@@ -104,6 +104,8 @@ LLM 只能选择对当前项目有直接价值的模块，不要为了“更完�
 | 旧项目没有构建流水线，或用户只要求一次性读取日志且不希望新增模块 | 不主动追加 `skill-optimize-build-pipeline` |
 | 目标项目要维护或扩展 `aphilosophy` 决策框架 | 追加 `aphilosophy` 和 `skill-philosophy-extraction`，再同步生成哲学脱水项目级 skill |
 | 目标项目只是使用已有 `aphilosophy` 文档做决策参考 | 不加入 `skill-philosophy-extraction` |
+| 当前仓库是含 `sync.py` 的 AgentPhilosophy 中央源 | 追加 `skill-verify-agentphilosophy-sync`，再同步隔离验证 skill；安装本身不驱动 CLI |
+| 普通业务仓库只使用已安装同步器，不维护中央源 | 不追加 `skill-verify-agentphilosophy-sync` |
 
 ## 六、必须返回用户断点的情况
 

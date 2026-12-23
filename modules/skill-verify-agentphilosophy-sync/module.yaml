@@ -1,0 +1,22 @@
+name: skill-verify-agentphilosophy-sync
+description: 用隔离临时项目按用户路径驱动 AgentPhilosophy 同步 CLI 的验证 skill
+source_kind: internal
+version: 1.0.0
+project_types: [orchestrator, fullstack, frontend, mobile-sdk]
+requires: []
+conflicts: []
+provides:
+  - skill:verify-agentphilosophy-sync
+outputs:
+  - id: verify-agentphilosophy-sync-files
+    type: copy_tree
+    source: verify-agentphilosophy-sync
+    target: "{{ skill_targets.repo_skills }}/verify-agentphilosophy-sync"
+    strategy: managed_replace
+    on_existing_unmanaged: report_only
+  - id: verify-agentphilosophy-sync-codex-files
+    type: copy_tree
+    source: verify-agentphilosophy-sync
+    target: "{{ skill_targets.codex_project }}/verify-agentphilosophy-sync"
+    strategy: managed_replace
+    on_existing_unmanaged: report_only

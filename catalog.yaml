@@ -153,6 +153,14 @@ modules:
       - skills/agentphilosophy-sync/SKILL.md
       - .agents/skills/agentphilosophy-sync/SKILL.md
     risk: low
+  - name: skill-verify-agentphilosophy-sync
+    category: skill
+    description: 用隔离临时项目按用户路径驱动 AgentPhilosophy 同步 CLI 的验证 skill
+    project_types: [orchestrator, fullstack, frontend, mobile-sdk]
+    outputs:
+      - skills/verify-agentphilosophy-sync/
+      - .agents/skills/verify-agentphilosophy-sync/
+    risk: medium
   - name: skill-jj-management
     category: skill
     description: 当前仓库 jj 操作 skill

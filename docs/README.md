@@ -67,6 +67,7 @@
 - [docs/cli/configuration.md](cli/configuration.md)：目标项目配置。
 - [docs/cli/loop-check.md](cli/loop-check.md)：仓库巡检计划、触发、自动修复 PR 和统一退役追溯。
 - [docs/cli/grok-cli.md](cli/grok-cli.md)：Grok CLI headless 编排 skill。
+- [docs/cli/verify-sync.md](cli/verify-sync.md)：隔离临时项目验证同步 CLI 的可选 skill。
 - [docs/cli/matt-skills.md](cli/matt-skills.md)：Matt Pocock 完整工程 skill 家族。
 - [docs/cli/migration.md](cli/migration.md)：老项目迁移流程。
 - [docs/cli/new-project.md](cli/new-project.md)：新项目接入流程。

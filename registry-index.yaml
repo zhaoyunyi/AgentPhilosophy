@@ -414,6 +414,12 @@ packages:
   treeDigest: sha256:9748d4fb4987899553160dc99ff9ee2ded43c5a3b6f137859a0b50f2be72e20e
   artifact: artifacts/agentphilosophy/skill-ui-ux-loop/1.0.0.tar.gz
   visibility: public
+- id: agentphilosophy/skill-verify-agentphilosophy-sync
+  version: 1.0.0
+  kind: package
+  treeDigest: sha256:265974fa02d7151c86501c85b6705c3e31507dc140bc61d3770159871de4329d
+  artifact: artifacts/agentphilosophy/skill-verify-agentphilosophy-sync/1.0.0.tar.gz
+  visibility: public
 - id: agentphilosophy/spec-architecture
   version: 1.0.0
   kind: package

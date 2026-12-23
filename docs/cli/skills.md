@@ -1,6 +1,6 @@
 # 全部技能：选择、安装与使用
 
-本页覆盖**当前 AgentPhilosophy 内容源能分发的全部技能**，不包括用户机器上其他插件或全局安装的技能。当前有 103 个不同技能名称、20 个安装模块；`code-review`、`tdd` 与 `teach` 各有两个提供模块，因此清单有 106 条技能与模块映射。以实际使用的内容源为准，旧固定 tag 不会包含后续新增内容。
+本页覆盖**当前 AgentPhilosophy 内容源能分发的全部技能**，不包括用户机器上其他插件或全局安装的技能。当前有 104 个不同技能名称、21 个安装模块；`code-review`、`tdd` 与 `teach` 各有两个提供模块，因此清单有 107 条技能与模块映射。以实际使用的内容源为准，旧固定 tag 不会包含后续新增内容。
 
 ## 先区分三个名称
 
@@ -111,6 +111,7 @@ find /path/to/project/skills -name SKILL.md -print
 | `skill-code-review` | 不默认 | 仅需审查入口时选；与 `skill-mattpocock-engineering` 互斥 |
 | `skill-ponytail` | 不默认 | 精简编码判断；不安装上游插件或全局 hook |
 | `skill-philosophy-extraction` | 不默认 | 必须同时启用 `aphilosophy` |
+| `skill-verify-agentphilosophy-sync` | 不默认 | 只在含 `sync.py` 的 AgentPhilosophy 中央源仓库驱动隔离 CLI 验证 |
 | `skill-ui-ux-loop` | 不默认 | 模块声明适用 frontend/fullstack；其他类型需按实际界面需求评估警告 |
 
 `doc-templates`、各种 `spec-*`、`aphilosophy` 等模块输出规则/文档，不是需要逐个调用的技能。`superpowers-system` 也只输出项目说明，不安装 Superpowers 插件或其技能；只在明确点名时按 [Superpowers 合同](superpowers.md) 核对实际安装。
@@ -126,6 +127,7 @@ find /path/to/project/skills -name SKILL.md -print
 | 技能调用名 | 安装模块 | 默认调用 | 用途与产物 | 可复制请求示例 |
 | --- | --- | --- | --- | --- |
 | `$agentphilosophy-sync` | `skill-agentphilosophy-sync` | 自动 | 项目接入、同步与发现目录迁移，产出验证和状态结果 | 使用 $agentphilosophy-sync 给本仓追加已选模块并验证同步结果。 |
+| `$verify-agentphilosophy-sync` | `skill-verify-agentphilosophy-sync` | 自动 | 在隔离临时项目证明同步 CLI | 使用 $verify-agentphilosophy-sync 在隔离临时项目证明当前同步 CLI 的用户路径。 |
 | `$jj-management` | `skill-jj-management` | 自动 | 当前仓库提交拆分、bookmark 与主线同步 | 使用 $jj-management 按功能拆分本轮改动并描述 change。 |
 | `$target-jj` | `skill-target-jj` | 自动 | 进入外部仓库，先确认规则、WIP 和边界 | 使用 $target-jj 只读检查指定目标仓库能否开始修改。 |
 | `$coding-standards` | `skill-coding-standards` | 自动 | 按项目编码规范实现并运行相关验证 | 使用 $coding-standards 修复这个已复现问题并记录测试结果。 |

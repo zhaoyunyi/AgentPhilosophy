@@ -3,7 +3,23 @@
 set -euo pipefail
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO="$(cd "$SKILL_DIR/../../.." && pwd)"
+
+find_repo() {
+  local dir="$1"
+  while [[ -n "$dir" && "$dir" != "/" ]]; do
+    if [[ -f "$dir/sync.py" && -f "$dir/pyproject.toml" ]]; then
+      printf '%s\n' "$dir"
+      return 0
+    fi
+    dir="$(dirname "$dir")"
+  done
+  return 1
+}
+
+if ! REPO="$(find_repo "$SKILL_DIR")"; then
+  echo "control-sync: 未找到含 sync.py 的 AgentPhilosophy 仓库根（从 $SKILL_DIR 向上查找）" >&2
+  exit 2
+fi
 SYNC_PY="$REPO/sync.py"
 ARTIFACT_ROOT="$SKILL_DIR/artifacts"
 
@@ -62,6 +78,10 @@ case "$cmd" in
         exit 1
         ;;
     esac
+    if ! command -v uv >/dev/null 2>&1; then
+      echo "control-sync doctor: uv not found" >&2
+      exit 1
+    fi
     python_version="$(cd "$REPO" && uv run --locked python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
     pkg_version="$(cd "$REPO" && uv run --locked python -c 'from agentphilosophy import __version__; print(__version__)')"
     version_line="$(sync_cmd --version)"

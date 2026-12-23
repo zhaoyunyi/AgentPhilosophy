@@ -1,0 +1,6 @@
+interface:
+  display_name: "验证 agentphilosophy-sync"
+  short_description: "在隔离临时项目里按用户路径证明同步 CLI"
+  default_prompt: "使用 $verify-agentphilosophy-sync 在隔离临时项目证明当前同步 CLI 的用户路径。"
+policy:
+  allow_implicit_invocation: true

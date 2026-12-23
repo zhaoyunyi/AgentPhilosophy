@@ -22,6 +22,7 @@ modules:
 - spec-product-copy
 - spec-architecture
 - skill-agentphilosophy-sync
+- skill-verify-agentphilosophy-sync
 - skill-jj-management
 - skill-target-jj
 - skill-coding-standards

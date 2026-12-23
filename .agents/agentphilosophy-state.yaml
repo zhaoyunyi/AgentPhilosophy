@@ -1,7 +1,7 @@
 schema_version: 1
 source: central-source
-source_revision: jj:quyrvuyywmoymwkksspnqkmtpskwprtt
-source_tree_hash: sha256:c8631abe6ad41657612460fe8c3b878a19209a5466b9e1061f0ac1102f9ecd8f
+source_revision: jj:lrzxroyrzlvvoqouqrvnlrosypnuqqpo
+source_tree_hash: sha256:bbbfe8991e64cdc3b0db43daafc48b41df7406cb75f60c065be6e986ce91d8eb
 modules:
   openspec-skills: 1.1.0
   jj-conventions: 1.1.1
@@ -16,6 +16,7 @@ modules:
   spec-product-copy: 1.4.0
   spec-architecture: 1.0.0
   skill-agentphilosophy-sync: 1.2.0
+  skill-verify-agentphilosophy-sync: 1.0.0
   skill-jj-management: 1.2.0
   skill-target-jj: 1.1.0
   skill-coding-standards: 1.2.1
@@ -2498,6 +2499,69 @@ files:
   source_hash: sha256:6c1adfe490009eff21b4bc90b8adc095a4317fafe1443c7a491c4226f8373a30
   rendered_hash: sha256:6c1adfe490009eff21b4bc90b8adc095a4317fafe1443c7a491c4226f8373a30
   last_written_hash: sha256:6c1adfe490009eff21b4bc90b8adc095a4317fafe1443c7a491c4226f8373a30
+- path: .agents/skills/verify-agentphilosophy-sync/SKILL.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:SKILL.md
+  strategy: managed_replace
+  source_hash: sha256:73ecc650401617574a9dbc3f4ea363f8a60791b1362d5e0b33794d061541d98e
+  rendered_hash: sha256:73ecc650401617574a9dbc3f4ea363f8a60791b1362d5e0b33794d061541d98e
+  last_written_hash: sha256:73ecc650401617574a9dbc3f4ea363f8a60791b1362d5e0b33794d061541d98e
+- path: .agents/skills/verify-agentphilosophy-sync/agents/openai.yaml
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:agents/openai.yaml
+  strategy: managed_replace
+  source_hash: sha256:964426ed1216e6e25a1a6238b5ebe75c7ec952a2a2365671103ac30cb3fca8ca
+  rendered_hash: sha256:964426ed1216e6e25a1a6238b5ebe75c7ec952a2a2365671103ac30cb3fca8ca
+  last_written_hash: sha256:964426ed1216e6e25a1a6238b5ebe75c7ec952a2a2365671103ac30cb3fca8ca
+- path: .agents/skills/verify-agentphilosophy-sync/control-sync
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:control-sync
+  strategy: managed_replace
+  source_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
+  rendered_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
+  last_written_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
+- path: .agents/skills/verify-agentphilosophy-sync/features/README.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:features/README.md
+  strategy: managed_replace
+  source_hash: sha256:f71a1c5c6e3f9a76e5d758e5c68b94ca4f79a15274a92c061f9f33ce9ef771d7
+  rendered_hash: sha256:f71a1c5c6e3f9a76e5d758e5c68b94ca4f79a15274a92c061f9f33ce9ef771d7
+  last_written_hash: sha256:f71a1c5c6e3f9a76e5d758e5c68b94ca4f79a15274a92c061f9f33ce9ef771d7
+- path: .agents/skills/verify-agentphilosophy-sync/features/apply-push.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:features/apply-push.md
+  strategy: managed_replace
+  source_hash: sha256:83a119c15ead1efaa102a2a97c1494213ee6f36d6ad078dfad78c8eb176c7d9b
+  rendered_hash: sha256:83a119c15ead1efaa102a2a97c1494213ee6f36d6ad078dfad78c8eb176c7d9b
+  last_written_hash: sha256:83a119c15ead1efaa102a2a97c1494213ee6f36d6ad078dfad78c8eb176c7d9b
+- path: .agents/skills/verify-agentphilosophy-sync/features/init-project.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:features/init-project.md
+  strategy: managed_replace
+  source_hash: sha256:488efb4bd418720ce3e05c19f3fd2548b71f995bbd3777e2385434048a4b5f12
+  rendered_hash: sha256:488efb4bd418720ce3e05c19f3fd2548b71f995bbd3777e2385434048a4b5f12
+  last_written_hash: sha256:488efb4bd418720ce3e05c19f3fd2548b71f995bbd3777e2385434048a4b5f12
+- path: .agents/skills/verify-agentphilosophy-sync/features/migrate-write-config.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:features/migrate-write-config.md
+  strategy: managed_replace
+  source_hash: sha256:a2c3703f39c2e8ca0ef6411ce83341bc2cdc8381f94b5513dadfeb4f63ad5616
+  rendered_hash: sha256:a2c3703f39c2e8ca0ef6411ce83341bc2cdc8381f94b5513dadfeb4f63ad5616
+  last_written_hash: sha256:a2c3703f39c2e8ca0ef6411ce83341bc2cdc8381f94b5513dadfeb4f63ad5616
+- path: .agents/skills/verify-agentphilosophy-sync/features/preview-push.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:features/preview-push.md
+  strategy: managed_replace
+  source_hash: sha256:576474d8900004db45fb40359ac038ec47da4a78f2491d0d1fe2eb126a0c6357
+  rendered_hash: sha256:576474d8900004db45fb40359ac038ec47da4a78f2491d0d1fe2eb126a0c6357
+  last_written_hash: sha256:576474d8900004db45fb40359ac038ec47da4a78f2491d0d1fe2eb126a0c6357
+- path: .agents/skills/verify-agentphilosophy-sync/features/protect-unmanaged.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-codex-files:features/protect-unmanaged.md
+  strategy: managed_replace
+  source_hash: sha256:1f3130658a7b9bb0e3d28e7e58831b060d046911f90f3f9d878a4d814c06142d
+  rendered_hash: sha256:1f3130658a7b9bb0e3d28e7e58831b060d046911f90f3f9d878a4d814c06142d
+  last_written_hash: sha256:1f3130658a7b9bb0e3d28e7e58831b060d046911f90f3f9d878a4d814c06142d
 - path: .agents/skills/wait-what/SKILL.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:wait-what/SKILL.md
@@ -5102,6 +5166,69 @@ files:
   source_hash: sha256:6c1adfe490009eff21b4bc90b8adc095a4317fafe1443c7a491c4226f8373a30
   rendered_hash: sha256:6c1adfe490009eff21b4bc90b8adc095a4317fafe1443c7a491c4226f8373a30
   last_written_hash: sha256:6c1adfe490009eff21b4bc90b8adc095a4317fafe1443c7a491c4226f8373a30
+- path: skills/verify-agentphilosophy-sync/SKILL.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:SKILL.md
+  strategy: managed_replace
+  source_hash: sha256:73ecc650401617574a9dbc3f4ea363f8a60791b1362d5e0b33794d061541d98e
+  rendered_hash: sha256:73ecc650401617574a9dbc3f4ea363f8a60791b1362d5e0b33794d061541d98e
+  last_written_hash: sha256:73ecc650401617574a9dbc3f4ea363f8a60791b1362d5e0b33794d061541d98e
+- path: skills/verify-agentphilosophy-sync/agents/openai.yaml
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:agents/openai.yaml
+  strategy: managed_replace
+  source_hash: sha256:964426ed1216e6e25a1a6238b5ebe75c7ec952a2a2365671103ac30cb3fca8ca
+  rendered_hash: sha256:964426ed1216e6e25a1a6238b5ebe75c7ec952a2a2365671103ac30cb3fca8ca
+  last_written_hash: sha256:964426ed1216e6e25a1a6238b5ebe75c7ec952a2a2365671103ac30cb3fca8ca
+- path: skills/verify-agentphilosophy-sync/control-sync
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:control-sync
+  strategy: managed_replace
+  source_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
+  rendered_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
+  last_written_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
+- path: skills/verify-agentphilosophy-sync/features/README.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:features/README.md
+  strategy: managed_replace
+  source_hash: sha256:f71a1c5c6e3f9a76e5d758e5c68b94ca4f79a15274a92c061f9f33ce9ef771d7
+  rendered_hash: sha256:f71a1c5c6e3f9a76e5d758e5c68b94ca4f79a15274a92c061f9f33ce9ef771d7
+  last_written_hash: sha256:f71a1c5c6e3f9a76e5d758e5c68b94ca4f79a15274a92c061f9f33ce9ef771d7
+- path: skills/verify-agentphilosophy-sync/features/apply-push.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:features/apply-push.md
+  strategy: managed_replace
+  source_hash: sha256:83a119c15ead1efaa102a2a97c1494213ee6f36d6ad078dfad78c8eb176c7d9b
+  rendered_hash: sha256:83a119c15ead1efaa102a2a97c1494213ee6f36d6ad078dfad78c8eb176c7d9b
+  last_written_hash: sha256:83a119c15ead1efaa102a2a97c1494213ee6f36d6ad078dfad78c8eb176c7d9b
+- path: skills/verify-agentphilosophy-sync/features/init-project.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:features/init-project.md
+  strategy: managed_replace
+  source_hash: sha256:488efb4bd418720ce3e05c19f3fd2548b71f995bbd3777e2385434048a4b5f12
+  rendered_hash: sha256:488efb4bd418720ce3e05c19f3fd2548b71f995bbd3777e2385434048a4b5f12
+  last_written_hash: sha256:488efb4bd418720ce3e05c19f3fd2548b71f995bbd3777e2385434048a4b5f12
+- path: skills/verify-agentphilosophy-sync/features/migrate-write-config.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:features/migrate-write-config.md
+  strategy: managed_replace
+  source_hash: sha256:a2c3703f39c2e8ca0ef6411ce83341bc2cdc8381f94b5513dadfeb4f63ad5616
+  rendered_hash: sha256:a2c3703f39c2e8ca0ef6411ce83341bc2cdc8381f94b5513dadfeb4f63ad5616
+  last_written_hash: sha256:a2c3703f39c2e8ca0ef6411ce83341bc2cdc8381f94b5513dadfeb4f63ad5616
+- path: skills/verify-agentphilosophy-sync/features/preview-push.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:features/preview-push.md
+  strategy: managed_replace
+  source_hash: sha256:576474d8900004db45fb40359ac038ec47da4a78f2491d0d1fe2eb126a0c6357
+  rendered_hash: sha256:576474d8900004db45fb40359ac038ec47da4a78f2491d0d1fe2eb126a0c6357
+  last_written_hash: sha256:576474d8900004db45fb40359ac038ec47da4a78f2491d0d1fe2eb126a0c6357
+- path: skills/verify-agentphilosophy-sync/features/protect-unmanaged.md
+  module: skill-verify-agentphilosophy-sync
+  output_id: verify-agentphilosophy-sync-files:features/protect-unmanaged.md
+  strategy: managed_replace
+  source_hash: sha256:1f3130658a7b9bb0e3d28e7e58831b060d046911f90f3f9d878a4d814c06142d
+  rendered_hash: sha256:1f3130658a7b9bb0e3d28e7e58831b060d046911f90f3f9d878a4d814c06142d
+  last_written_hash: sha256:1f3130658a7b9bb0e3d28e7e58831b060d046911f90f3f9d878a4d814c06142d
 - path: skills/wait-what/SKILL.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:wait-what/SKILL.md
@@ -5214,6 +5341,6 @@ files:
   source_hash: sha256:efb9b45b1761ecdb4b3ac6a371ae11b862fade5d0e6ead9a0167a1be123854e6
   rendered_hash: sha256:af66c1f9240d9a06fcc1e80a62c7c405dd6840dbfff1d663c91e1f9318ff1cb9
   last_written_hash: sha256:af66c1f9240d9a06fcc1e80a62c7c405dd6840dbfff1d663c91e1f9318ff1cb9
-last_synced: '2026-12-23T06:46:12.169644+00:00'
+last_synced: '2026-12-23T08:50:13.722362+00:00'
 source_content_version: 2.4.0
 agentphilosophy_version: 2.4.0

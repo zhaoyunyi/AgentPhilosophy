@@ -362,7 +362,11 @@ def command_push(source_root: Path, project_root: Path, *, apply: bool) -> Repor
     state = state_after_push(source_root, project_root, plan)
     for item in plan:
         if item.action in {"add", "update"}:
-            write_bytes_atomic(project_root / item.output.rel_path, item.output.content)
+            write_bytes_atomic(
+                project_root / item.output.rel_path,
+                item.output.content,
+                executable=item.output.executable,
+            )
     write_state(project_root, state)
     return report
 

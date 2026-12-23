@@ -1,0 +1,34 @@
+id: agentphilosophy/skill-verify-agentphilosophy-sync
+version: 1.0.0
+schemaVersion: 1
+kind: package
+visibility: public
+dependencies: []
+exports:
+- source: generated/verify-agentphilosophy-sync/SKILL.md
+  target: verify-agentphilosophy-sync/SKILL.md
+  kind: skill
+- source: generated/verify-agentphilosophy-sync/agents/openai.yaml
+  target: verify-agentphilosophy-sync/agents/openai.yaml
+  kind: skill
+- source: generated/verify-agentphilosophy-sync/control-sync
+  target: verify-agentphilosophy-sync/control-sync
+  kind: skill
+- source: generated/verify-agentphilosophy-sync/features/README.md
+  target: verify-agentphilosophy-sync/features/README.md
+  kind: skill
+- source: generated/verify-agentphilosophy-sync/features/apply-push.md
+  target: verify-agentphilosophy-sync/features/apply-push.md
+  kind: skill
+- source: generated/verify-agentphilosophy-sync/features/init-project.md
+  target: verify-agentphilosophy-sync/features/init-project.md
+  kind: skill
+- source: generated/verify-agentphilosophy-sync/features/migrate-write-config.md
+  target: verify-agentphilosophy-sync/features/migrate-write-config.md
+  kind: skill
+- source: generated/verify-agentphilosophy-sync/features/preview-push.md
+  target: verify-agentphilosophy-sync/features/preview-push.md
+  kind: skill
+- source: generated/verify-agentphilosophy-sync/features/protect-unmanaged.md
+  target: verify-agentphilosophy-sync/features/protect-unmanaged.md
+  kind: skill
