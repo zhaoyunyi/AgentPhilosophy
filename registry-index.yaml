@@ -252,6 +252,12 @@ packages:
   treeDigest: sha256:d058ac2592ed80dc0176fa8142bb006447fc67244cdf8bfc7d34c6e912ea03eb
   artifact: artifacts/agentphilosophy/skill-coding-standards/1.2.0.tar.gz
   visibility: public
+- id: agentphilosophy/skill-coding-standards
+  version: 1.2.1
+  kind: package
+  treeDigest: sha256:1fb7a82a48612ec107654259c73bb03b7cdb8f2734e26bde39a2822cfb645adc
+  artifact: artifacts/agentphilosophy/skill-coding-standards/1.2.1.tar.gz
+  visibility: public
 - id: agentphilosophy/skill-improve-codebase-architecture
   version: 2.1.0
   kind: package
@@ -486,6 +492,12 @@ packages:
   treeDigest: sha256:1c6c023e9ae66c8efad0bbf81d8ee10a157bc9e06f2f231e9ed2f7d2cc46818f
   artifact: artifacts/agentphilosophy/spec-program/1.1.0.tar.gz
   visibility: public
+- id: agentphilosophy/spec-program
+  version: 1.1.1
+  kind: package
+  treeDigest: sha256:db3d52e926aee0d46713f144d3799904f3f81d5fd5375e0306b79e85366830a9
+  artifact: artifacts/agentphilosophy/spec-program/1.1.1.tar.gz
+  visibility: public
 - id: agentphilosophy/spec-test-browser
   version: 1.0.0
   kind: package
@@ -522,6 +534,12 @@ packages:
   treeDigest: sha256:c3c7a0893b29f319f82e37c3f1f046e2f090d98d035997bd253c6db65d357c83
   artifact: artifacts/agentphilosophy/spec-test-general/1.4.0.tar.gz
   visibility: public
+- id: agentphilosophy/spec-test-general
+  version: 1.4.1
+  kind: package
+  treeDigest: sha256:bda2d4ffffcae161a7387b412e89d88d9f22af40350050b68c81b985353e81d3
+  artifact: artifacts/agentphilosophy/spec-test-general/1.4.1.tar.gz
+  visibility: public
 - id: agentphilosophy/spec-test-mobile
   version: 1.0.0
   kind: package
@@ -551,6 +569,12 @@ packages:
   kind: package
   treeDigest: sha256:4a7075bb7b68482a7998f37d734605730c2b5842fc48974f3d1e756541ca5cbb
   artifact: artifacts/agentphilosophy/spec-ui/1.3.0.tar.gz
+  visibility: public
+- id: agentphilosophy/spec-ui
+  version: 1.3.1
+  kind: package
+  treeDigest: sha256:1183f462b40a73530aa39e7ef348d86d557cfe30ee9de822758641aed8d6b58f
+  artifact: artifacts/agentphilosophy/spec-ui/1.3.1.tar.gz
   visibility: public
 - id: agentphilosophy/superpowers-system
   version: 7.0.2
