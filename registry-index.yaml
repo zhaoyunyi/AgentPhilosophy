@@ -198,11 +198,23 @@ packages:
   treeDigest: sha256:de1dad33f48ca3bdb3bfdcba5f1c03cdda54c910c78ca6030e84307ee367161e
   artifact: artifacts/agentphilosophy/skill-code-review/1.3.0.tar.gz
   visibility: public
+- id: agentphilosophy/skill-code-review
+  version: 1.4.0
+  kind: package
+  treeDigest: sha256:5470f76e4f1e1945f71c371189191722ed5cdb0293a38c3460f6036eeed8644b
+  artifact: artifacts/agentphilosophy/skill-code-review/1.4.0.tar.gz
+  visibility: public
 - id: agentphilosophy/skill-code-review-graph
   version: 2.0.0
   kind: package
   treeDigest: sha256:4ec873a43d7c8a4fdab9a3f8aa02053494d44949fa88be14f63bfb7c9e1b547b
   artifact: artifacts/agentphilosophy/skill-code-review-graph/2.0.0.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-code-review-graph
+  version: 2.1.0
+  kind: package
+  treeDigest: sha256:828bc15cc9a050187ceed81341ee8f0f45aa9054acc3410d0f92930ad4451f49
+  artifact: artifacts/agentphilosophy/skill-code-review-graph/2.1.0.tar.gz
   visibility: public
 - id: agentphilosophy/skill-coding-standards
   version: 1.1.0
@@ -215,6 +227,12 @@ packages:
   kind: package
   treeDigest: sha256:655e7d8a55c1d319afb5e8715141b7d855e705af06f2a91df87cc6e7522727eb
   artifact: artifacts/agentphilosophy/skill-improve-codebase-architecture/2.1.0.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-improve-codebase-architecture
+  version: 2.2.0
+  kind: package
+  treeDigest: sha256:6bcfabd20e41bcad5abccdcfe1b745464d25c2da613f4b52099cb13845075c8e
+  artifact: artifacts/agentphilosophy/skill-improve-codebase-architecture/2.2.0.tar.gz
   visibility: public
 - id: agentphilosophy/skill-jj-management
   version: 1.2.0
@@ -233,6 +251,12 @@ packages:
   kind: package
   treeDigest: sha256:87f6f7fcda5f585be777b03d0037d24d219aa6132fc8f728ace8993f40dc0ddb
   artifact: artifacts/agentphilosophy/skill-mattpocock-engineering/2.1.0.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-mattpocock-engineering
+  version: 2.2.0
+  kind: package
+  treeDigest: sha256:7db1dd916cf0604c77b4795dbc0ad3baaaef6dfb7f88517afdb4d9250b3b4761
+  artifact: artifacts/agentphilosophy/skill-mattpocock-engineering/2.2.0.tar.gz
   visibility: public
 - id: agentphilosophy/skill-optimize-build-pipeline
   version: 1.1.0
@@ -264,11 +288,23 @@ packages:
   treeDigest: sha256:01b0b46465d019850f693b04f79d9d277e96beb5476ef84f9e64463fd5070c04
   artifact: artifacts/agentphilosophy/skill-ponytail/2.0.0.tar.gz
   visibility: public
+- id: agentphilosophy/skill-ponytail
+  version: 2.0.1
+  kind: package
+  treeDigest: sha256:b50acee9ff5fa2e96796b669db0f77e29a7f782c3af55509558dda47517817b0
+  artifact: artifacts/agentphilosophy/skill-ponytail/2.0.1.tar.gz
+  visibility: public
 - id: agentphilosophy/skill-portless-local-dev
   version: 1.7.0
   kind: package
   treeDigest: sha256:96a562c9cd5f280ae28dd7451e59b0d8e08eb828490bc74950ba2bbf478e3a25
   artifact: artifacts/agentphilosophy/skill-portless-local-dev/1.7.0.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-portless-local-dev
+  version: 1.8.0
+  kind: package
+  treeDigest: sha256:fc396846d40ed044a151f65f74fedb994581f0679946936e442f5c6192a20bd5
+  artifact: artifacts/agentphilosophy/skill-portless-local-dev/1.8.0.tar.gz
   visibility: public
 - id: agentphilosophy/skill-pstack
   version: 1.0.0
@@ -293,6 +329,12 @@ packages:
   kind: package
   treeDigest: sha256:71f818427e5e608ca7a33f7b7120d0f545161e8bb2f7b1c0cc3fcc1601a5e4f6
   artifact: artifacts/agentphilosophy/skill-pstack/1.0.3.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-pstack
+  version: 1.1.0
+  kind: package
+  treeDigest: sha256:b072b47993e002afa5f29121c32fcb8738bab9a82ec329989a6ecf0d023649e7
+  artifact: artifacts/agentphilosophy/skill-pstack/1.1.0.tar.gz
   visibility: public
 - id: agentphilosophy/skill-repo-management
   version: 1.3.0
@@ -449,5 +491,11 @@ packages:
   kind: package
   treeDigest: sha256:400c6a86a3bf9db3ff000348b42e9bad7e495c66548041f26a4c3ca4077854a9
   artifact: artifacts/agentphilosophy/superpowers-system/7.0.3.tar.gz
+  visibility: public
+- id: agentphilosophy/superpowers-system
+  version: 7.1.0
+  kind: package
+  treeDigest: sha256:f11b0938835bf10516dce116cd89582762f354abd0ffef28dffe75eff7c989f2
+  artifact: artifacts/agentphilosophy/superpowers-system/7.1.0.tar.gz
   visibility: public
 proof: null
