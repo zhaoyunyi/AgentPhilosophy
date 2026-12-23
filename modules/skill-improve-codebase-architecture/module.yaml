@@ -1,13 +1,13 @@
 name: skill-improve-codebase-architecture
 description: 代码库架构加深评审、浅模块识别和重构候选报告 skill
-version: 2.1.0
+version: 2.2.0
 project_types: [orchestrator, fullstack, frontend, mobile-sdk]
 requires: []
 conflicts: []
 upstream:
   repository: https://github.com/mattpocock/skills
   ref: main
-  revision: 5863806dd4e15c63174bee4e7515a4256792ecfa
+  revision: 6634aff3416b6cd9cc6ac825ab68349096ff35eb
   tracked_paths:
     - LICENSE
     - skills/engineering/improve-codebase-architecture

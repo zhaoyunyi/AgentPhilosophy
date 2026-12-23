@@ -9,4 +9,4 @@
 - 风险、迁移成本、依赖候选和推荐优先级。
 - 供用户选择候选的明确入口。
 
-报告阶段只读，不直接改生产代码。视觉样式服务于比较和导航，不隐藏证据或夸大确定性。
+报告阶段只读，不直接改生产代码。视觉样式服务于比较和导航，不隐藏证据或夸大确定性。架构名词沿用 `codebase-design` skill 的词汇：module、interface、implementation、depth、deep、shallow、seam、adapter、leverage、locality。
