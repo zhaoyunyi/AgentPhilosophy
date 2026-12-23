@@ -2,9 +2,9 @@
 
 Ponytail 上游仓库：https://github.com/DietrichGebert/ponytail
 
-`skill-ponytail` 是显式可选模块，不包含在中央源默认 preset 中。项目选择该模块后，会把 Ponytail `5.3.3` 适配版的 `SKILL.md`、`agents/openai.yaml` 与 MIT 许可证同时生成到 `skills/ponytail/` 和 `.agents/skills/ponytail/`，用于让 agent 在新增功能、修 bug、重构、review、设计或选择依赖前先确认真实范围，再按 `lite|full|ultra|off` 模式执行最小完整变更。
+`skill-ponytail` 是显式可选模块，不包含在中央源默认 preset 中。项目选择该模块后，会把 Ponytail `5.4.0` 适配版的 `SKILL.md`、`agents/openai.yaml` 与 MIT 许可证同时生成到 `skills/ponytail/` 和 `.agents/skills/ponytail/`，用于让 agent 在新增功能、修 bug、重构、review、设计或选择依赖前先确认真实范围，再按 `lite|full|ultra|off` 模式执行最小完整变更。
 
-5.3.3 更新了会话持续状态、`off` 模式、最小完整变更、已知上限标记和输出风险摘要。本模块只生成项目级 skill，不引入全局 hook。
+5.4.0 继续会话持续状态、`off` 模式、最小完整变更、已知上限标记和输出风险摘要。本模块只锁定主 skill，不封装上游新增 sibling commands，也不引入全局 hook。
 
 该模块是 AgentPhilosophy 的项目级 skill 封装，不会自动安装上游 Codex 插件或全局 hook。同步后检查 `skills/ponytail`、`.agents/skills/ponytail` 及支持文件，再在目标宿主核对技能发现和调用；文件生成不等于宿主已经识别。如果用户明确要求使用上游插件能力，再按上游仓库说明单独安装。
 

@@ -1,6 +1,6 @@
 # code-review-graph 使用指南
 
-AgentPhilosophy 从 v0.8.0 起固定依赖 [`code-review-graph`](https://github.com/tirth8205/code-review-graph) `2.4.0`，并重新导出同名 `code-review-graph` 命令。默认 preset 同时包含 `skill-code-review-graph`，把使用规则同步到仓库级 `skills/code-review-graph/` 和 Codex 项目级 `.agents/skills/code-review-graph/`。
+AgentPhilosophy 从 v0.8.0 起固定依赖 [`code-review-graph`](https://github.com/tirth8205/code-review-graph) `2.4.0.1`，并重新导出同名 `code-review-graph` 命令。默认 preset 同时包含 `skill-code-review-graph`，把使用规则同步到仓库级 `skills/code-review-graph/` 和 Codex 项目级 `.agents/skills/code-review-graph/`。
 
 ## 到底使用 Skill、CLI 还是 MCP
 
@@ -14,13 +14,13 @@ AgentPhilosophy 从 v0.8.0 起固定依赖 [`code-review-graph`](https://github.
 
 因此，日常让 Codex 审查代码时，推荐路径是：**Skill 触发 → MCP 查询 → agent 阅读图谱选中的源码和测试**。CLI 主要负责初始化和维护；MCP 不可用时，CLI 也可以作为人工或自动化兜底。
 
-上游 `2.4.0` 的 Codex 安装器会注册 MCP、安装 hooks 并向 `AGENTS.md` 注入图谱使用指令，但不会生成 Codex 原生 skill。AgentPhilosophy 的 `skill-code-review-graph` 补上了项目级 skill discovery 入口。
+上游 `2.4.0.1` 的 Codex 安装器会注册 MCP、安装 hooks 并向 `AGENTS.md` 注入图谱使用指令，但不会生成 Codex 原生 skill。AgentPhilosophy 的 `skill-code-review-graph` 补上了项目级 skill discovery 入口。MCP 条目和 hook 运行执行 `install` 的那份 CLI；升级后重新 `install`。只读 `doctor` 用来核对本机副本、MCP/hook 指向和图谱是否过期。
 
 ## 从 2.3.9 升级
 
 2.4.0 首次打开旧图谱时会自动把数据库 schema 从 13 迁移到 15，并在后续更新中重新解析 Ruby 文件。迁移前备份项目的 `.code-review-graph/graph.db`；迁移只向前，回退到 2.3.9 必须删除新图谱并用旧版重新 `build`，不能让旧版直接读取新数据库。VS Code 扩展也要升级到支持 schema 15 的版本。
 
-2.4.0 新增 HTML、XSLT、Liquid、JSON、普通 YAML、`.cjs` 和 `.kts` 索引，补充继承方法、workspace package、Java/Ruby/PHP 测试关系和调用边置信度；影响分析可以使用 `detail_level="compact"`。
+2.4.0.1 保持 schema 15，并新增 `doctor`。影响分析可以使用 `detail_level="compact"`；`get_affected_flows_tool` 需要步骤时传 `detail_level="standard"`。
 
 升级后运行一次 `code-review-graph build --repo .`，使未改动的源码也获得新版解析结果。若已安装 Codex MCP 和 hook，再运行 `code-review-graph install --platform codex --repo . --dry-run` 检查变更，随后按项目授权重新安装。升级 Python 包不会更新扩展。
 

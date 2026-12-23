@@ -2,7 +2,7 @@
 
 pstack 上游仓库：https://github.com/cursor/plugins/tree/main/pstack
 
-当前中央源默认 preset 会包含 `skill-pstack`。该模块锁定 cursor/plugins 提交 `43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9`（插件版本 0.15.50），把 Lauren Tan 的 pstack 技能树生成到 `skills/pstack/` 和 `.agents/skills/pstack/`。家族正文在 `pstack/skills/<name>/`，Codex 可见入口是 `pstack/poteto-mode/SKILL.md`。该入口目录只放 `SKILL.md`：Codex 0.172 会把同级带 `agents/` 的目录当成插件包，从而不列出这份 `SKILL.md`。隐式调用策略写在入口 frontmatter 的 `disable-model-invocation`；嵌套正文仍保留各自的 `agents/openai.yaml`。兄弟技能仍按 `../<name>/SKILL.md` 相对路径加载。模块不复制 `plugin.json`，避免宿主把技能名注册成 `pstack:poteto-mode`。
+当前中央源默认 preset 会包含 `skill-pstack`。该模块锁定 cursor/plugins 提交 `48669ee2546d78385e7ef9373fa389050f03b910`（插件版本 0.15.51），把 Lauren Tan 的 pstack 技能树生成到 `skills/pstack/` 和 `.agents/skills/pstack/`。家族正文在 `pstack/skills/<name>/`，Codex 可见入口是 `pstack/poteto-mode/SKILL.md`。该入口目录只放 `SKILL.md`：Codex 0.172 会把同级带 `agents/` 的目录当成插件包，从而不列出这份 `SKILL.md`。隐式调用策略写在入口 frontmatter 的 `disable-model-invocation`；嵌套正文仍保留各自的 `agents/openai.yaml`。兄弟技能仍按 `../<name>/SKILL.md` 相对路径加载。模块不复制 `plugin.json`，避免宿主把技能名注册成 `pstack:poteto-mode`。
 
 该模块是 AgentPhilosophy 的项目级快照，不安装 Cursor 插件，也不要求目标仓库接入 Cursor Automations、Bugbot 或 cloud agent。Grok 若已通过插件提供 pstack，项目级副本仍用于 Codex 和其他无插件宿主，并随中央源更新。
 

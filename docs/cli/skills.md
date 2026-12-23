@@ -107,7 +107,7 @@ find /path/to/project/skills -name SKILL.md -print
 | `skill-improve-codebase-architecture` | 全部四类 | 默认显式调用；生成评审报告后再选择实施方案 |
 | `skill-mattpocock-engineering` | 全部四类 | 26 个本地技能，与独立架构评审合计覆盖 Matt 的 27 个活跃技能 |
 | `skill-portless-local-dev` | 全部四类 | 技能可用不代表需要安装 Portless；按本地服务需求判断 |
-| `skill-pstack` | 全部四类 | 59 个技能嵌套在 `pstack/`；入口是 `$poteto-mode`；不覆盖 Matt 的 `tdd`/`teach` |
+| `skill-pstack` | 全部四类 | 60 个技能嵌套在 `pstack/`；入口是 `$poteto-mode`；不覆盖 Matt 的 `tdd`/`teach` |
 | `skill-code-review` | 不默认 | 仅需审查入口时选；与 `skill-mattpocock-engineering` 互斥 |
 | `skill-ponytail` | 不默认 | 精简编码判断；不安装上游插件或全局 hook |
 | `skill-philosophy-extraction` | 不默认 | 必须同时启用 `aphilosophy` |
@@ -206,6 +206,7 @@ find /path/to/project/skills -name SKILL.md -print
 | `$maintain-verification-skill` | `skill-pstack` | 显式 | 让项目验证 skill 与 feature map 保持诚实 | 使用 $maintain-verification-skill 让验证 skill 和 feature map 跟上应用。 |
 | `$make-bot-ui` | `skill-pstack` | 显式 | 做通过 webhook 唤醒 Grok Bot 的页面或按钮 | 使用 $make-bot-ui 做通过 webhook 唤醒 Grok Bot 的按钮页。 |
 | `$no-comments` | `skill-pstack` | 显式 | 由独立审查者清理注释并编码真正约束 | 使用 $no-comments 在审查前清掉这次 diff 里的注释。 |
+| `$no-prose` | `skill-pstack` | 显式 | 把可执行规则编码进代码、类型、lint 和测试，再盲测删减剩余散文 | 使用 $no-prose 审计这次 agent 文档里的非结构化散文。 |
 | `$poteto-help` | `skill-pstack` | 显式 | 指引 pstack 安装、poteto-mode 与技能选择 | 使用 $poteto-help 判断当前任务该走 poteto-mode 还是别的 pstack 技能。 |
 | `$poteto-mode` | `skill-pstack` | 显式 | 按 poteto 风格完成任务：少抽象、可验证、克制委派 | 使用 $poteto-mode 按该风格完成当前已说明的任务。 |
 | `$principle-attack-the-premise` | `skill-pstack` | 显式 | 共享前提的多次修复失败时，先写下并直接检验该前提 | 使用 $principle-attack-the-premise 检验这两次失败修复共享的前提。 |
