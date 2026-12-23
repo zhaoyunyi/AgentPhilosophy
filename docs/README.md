@@ -36,7 +36,7 @@
 ## 指南
 
 - [前端界面设计规范](../modules/spec-ui/templates/UISpec.md.j2)：中央模板，涵盖布局、视觉、交互、页面状态和浏览器渲染验收；启用 `spec-ui` 后，功能文档引用项目规范目录中的 `UISpec.md`。
-- [spec/TestStrategy.md](../spec/TestStrategy.md)：行为断言、BDD 场景先行、测试分层与测试套件治理。
+- [spec/TestStrategy.md](../spec/TestStrategy.md)：行为断言、BDD 场景先行、前端不写单元测试、后端领域单元测试、测试合并与测试套件治理。
 - [spec/BDDSpec.md](../spec/BDDSpec.md)：以 `user` 开头的 Given / When / Then 验收场景规范。
 - [docs/guides/aphilosophy-methodology.md](guides/aphilosophy-methodology.md)：维护或扩展 `aphilosophy/` 决策框架时使用的方法论和成果索引。
 - [docs/guides/mattpocock-engineering-flow.md](guides/mattpocock-engineering-flow.md)：Matt Pocock 27 个活跃 skills 的完整能力集、`docs/agents/` 设置目录、AgentPhilosophy 托管边界和主线/分支用法。
