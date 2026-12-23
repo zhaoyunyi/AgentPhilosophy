@@ -13,7 +13,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_SRC = Path.home() / ".grok/installed-plugins/plugins-git-pstack-87940968/pstack"
-LOCKED_REVISION = "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9"
+LOCKED_REVISION = "48669ee2546d78385e7ef9373fa389050f03b910"
 MODULE_ROOT = ROOT / "modules" / "skill-pstack"
 MODULE_FILES = MODULE_ROOT / "files"
 CODEX_OVERLAY = MODULE_ROOT / "overlays" / "codex.md"
