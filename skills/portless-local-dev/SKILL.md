@@ -7,7 +7,7 @@ description: 为 AgentPhilosophy 判断、按需安装和改造 Portless 本地�
 
 Portless 官方仓库：https://github.com/vercel-labs/portless
 
-本封装已审阅并锁定 Portless 上游 revision `6c8b988f98abfc60095d08041ffef789ef89cc83`，对应正式标签 `v0.18.1`、package version `0.18.1`：项目内安装需要 Node.js 24+。该 revision 在非 LAN 模式下只监听 `127.0.0.1` 和 `::1`，显式启用 LAN 时才监听所有网卡；同时包含 `portless doctor`、HTTP/2 Host 转发、WebSocket、IPv6 upstream、worktree 前缀、多 TLD、多段自定义 TLD、sudo 状态目录，以及 Windows/WSL 双侧 CA 信任修复。
+本封装已审阅并锁定 Portless 上游 revision `c67c4220f8e0442144f8f52470b79ed675e16d31`，对应正式标签 `v0.19.0`、package version `0.19.0`：项目内安装需要 Node.js 24+；用 Bun 跑 HTTPS 代理时还需要 Bun 1.4.4+。该 revision 在非 LAN 模式下只监听 `127.0.0.1` 和 `::1`，显式启用 LAN 时才监听所有网卡；同时包含 `portless doctor`、`portless env`、设备 CA 扫码接入、HTTP/2 Host 转发、WebSocket、IPv6 upstream、worktree 前缀、多 TLD、多段自定义 TLD、sudo 状态目录，以及 Windows/WSL 双侧 CA 信任修复。
 
 ## 何时使用
 
@@ -51,17 +51,16 @@ Portless 官方仓库：https://github.com/vercel-labs/portless
 - workspace 根目录可读 `turbo.json` 或 `turbo.jsonc` 时，复用 Turbo 编排并保留任务顺序；根 Portless 配置 `"turbo": false` 可改为直接启动。
 - `hosts sync` 对当前路由与 hosts 托管条目做对账；读取失败时拒绝写入，每次写后验证，无路由时移除失效托管条目。注册后域名仍无法解析时会提示。
 - wildcard 模式精确路由优先，多个父路由匹配时选择最长父域；端口可用性同时检查 IPv4/IPv6 的 loopback 与全网卡地址。
-- `0.18.1` 修复并发 Turbo 运行共享 manifest、命令 flags 被静默忽略、别名移除跨 TLD 误删等问题；并保持本地 CA、后端重启和版本管理器 Node 路径修复。
-
-- 0.18.1 可为以框架或已知 runner 开头的 package 服务脚本注入端口参数，包括 Vite、VitePlus、VitePress、Astro、React Router、Angular、Expo、React Native 和 Wrangler；只针对 dev/serve/preview/start 等服务命令，不给 build/test/check 注入。Turborepo 根任务由 Turbo 启动时，读取 `PORT`/`HOST` 或把根配置的 `turbo` 设为 `false`，不要重复注入 flags。
+- `0.19.0` 新增 `portless env`、可重复 `--name`、shell completion、设备 CA 扫码、`worktree.flat`/`worktree.base`、`.config/portless.json`、NetBird/`--tailscale-service`/`--tailscale-port`，以及 MagicDNS 关闭时的 Tailscale HTTP 回退；证书带 Name Constraints，`/etc/hosts` 原子写入，Linux Chrome NSS 信任库也会更新。
+- 0.19.0 可为以框架或已知 runner 开头的 package 服务脚本注入端口参数，包括 Vite、VitePlus、VitePress、Astro、React Router、Angular、Expo、React Native 和 Wrangler；只针对 dev/serve/preview/start 等服务命令，不给 build/test/check 注入。Turborepo 根任务由 Turbo 启动时，读取 `PORT`/`HOST` 或把根配置的 `turbo` 设为 `false`，不要重复注入 flags。Turbo 默认严格环境会丢掉 `PORTLESS`/`PORTLESS_*`，需要这些变量时在 `turbo.json` 加 `"globalPassThroughEnv": ["PORTLESS", "PORTLESS_*"]`。
 - 复合命令、尾部注释、自有 `--`、环境变量前缀、委托其他 script、script 前 runner flags 和未知 CLI 语法不保证自动注入；这些场景显式传递端口。Expo 的 localhost/lan/tunnel 模式仍需保留。
 - 第一次 Ctrl+C 等待服务进程树退出，后续中断继续转发；验收时检查后代进程退出和端口释放。
 - Windows startup service 无执行时限，已有 Task Scheduler 定义通过原子替换更新；执行此类系统配置前说明实际影响并沿用当前授权。
 
 ## 安装策略
 
-- 全局安装适合个人机器和多项目协作：`npm install -g portless@0.18.1`。
-- 项目内安装适合团队锁版本：使用项目包管理器添加 dev dependency，例如 `npm install -D -E portless@0.18.1`、`pnpm add -D -E portless@0.18.1`、`yarn add -D -E portless@0.18.1` 或 `bun add -d --exact portless@0.18.1`。
+- 全局安装适合个人机器和多项目协作：`npm install -g portless@0.19.0`。
+- 项目内安装适合团队锁版本：使用项目包管理器添加 dev dependency，例如 `npm install -D -E portless@0.19.0`、`pnpm add -D -E portless@0.19.0`、`yarn add -D -E portless@0.19.0` 或 `bun add -d --exact portless@0.19.0`。
 - Portless 需要 Node.js 24+，且仍是 pre-1.0；项目内安装时应锁版本并记录升级影响。
 - 不使用一次性的 `npx portless`、`pnpm dlx portless` 或类似远程临时执行方式；如果是项目依赖里的本地二进制，可通过 package script 调用。
 
@@ -127,7 +126,12 @@ portless alias --remove api.myapp
 ```bash
 portless --version
 portless doctor
+portless doctor --json
+portless doctor --lan
 portless trust
+portless trust --device
+portless env
+portless env API_URL=api
 portless list
 portless get myapp
 portless get myapp --json
@@ -145,6 +149,7 @@ PORTLESS_LAN=0 portless proxy start
 portless myapp --tailscale pnpm dev
 portless myapp --funnel pnpm dev
 portless myapp --cloudflare pnpm dev
+portless completion zsh
 portless compose up
 portless compose down
 portless mcp
@@ -152,7 +157,7 @@ portless service install
 PORTLESS=0 pnpm dev
 ```
 
-`portless run --prefix <label>` 可显式设置 worktree 前缀，`portless get/list --json` 适合脚本或 agent 读取。`compose up/down` 为 Docker Compose 服务建立和清理路由；MCP 默认只提供路由查询与 alias 管理，启动开发服务仍由 shell 命令完成。
+`portless run --prefix <label>` 可显式设置 worktree 前缀；`--no-worktree` 跳过 worktree 命名。`portless get/list --json` 适合脚本或 agent 读取，`doctor --json` 给出只读诊断（含代理 PID 与失败计数）。`compose up/down` 为 Docker Compose 服务建立和清理路由；MCP 默认只提供路由查询与 alias 管理，启动开发服务仍由 shell 命令完成。`portless env` 给兄弟进程导出 CA、LAN 和 URL。
 
 新版本会严格拒绝不属于当前命令的全局 flags；`--help` 只显示帮助，不再运行包装命令。`portless clean` 会预览清理项并要求确认，自动化场景使用 `--yes`。`prune`、`clean`、`trust`、`hosts sync` 和服务安装会先检查 state 目录所有权与写权限，检查失败时不发送信号、不修改 hosts。
 
@@ -177,7 +182,8 @@ PORTLESS=0 pnpm dev
 ## Tailscale 和 Funnel
 
 - Tailscale 分享前先确认 `tailscale` CLI 已安装并 `tailscale status` 可用。
-- `--tailscale` 需要 Tailscale HTTPS 证书已启用；`portless list` 应能看到本地 URL 和 tailnet URL。
+- `--tailscale` 在 MagicDNS 开启时需要 Tailscale HTTPS 证书；MagicDNS 关闭时回退为节点 Tailscale IP 上的 HTTP。`portless list` 应能看到本地 URL 和 tailnet URL。
+- `--tailscale-service[=<name>]` 把服务挂到 `https://<service>.<tailnet>`，不能与 `--funnel` 或 `--tailscale-port` 同用。
 - `--funnel` 会公开暴露服务，还要求 tailnet 和当前节点都启用 Funnel；不要把它作为默认分享路径。
 - 可以用 `PORTLESS_TAILSCALE=1` 或 `PORTLESS_FUNNEL=1` 设置默认行为，但只有在用户明确确认分享范围后才能写入项目或 shell 配置。
 
@@ -197,6 +203,6 @@ PORTLESS=0 pnpm dev
 
 - 不在 CI 中默认启动需要交互或提权的 Portless；CI 应使用直接端口或预先配置好的代理。
 - 默认 HTTPS 首跑会生成并信任本地 CA；绑定 443/80 在 macOS/Linux 上可能触发 `sudo`；非交互环境、无 TTY 或 `CI=1` 下 Portless 会直接失败而不是提示。
-- 提权代理仍应与发起用户共享 `~/.portless` 状态目录；不要把 route 写进 root 的 home。Windows/WSL 场景要同时验证 Linux 信任库与 Windows 当前用户 Root 信任库，并用 `portless clean` 对称清理。
+- 提权代理仍应与发起用户共享 `~/.portless` 状态目录；不要把 route 写进 root 的 home。Windows/WSL 场景要同时验证 Linux 信任库与 Windows 当前用户 Root 信任库，并用 `portless clean` 对称清理。新生成的本地 CA 带 Name Constraints，只覆盖 `localhost`、`local` 和已配置 TLD。Linux 上 `portless trust` 还会写入调用用户的 Chrome/Chromium NSS 库。
 - 不把 Portless 当线上入口或 QA 默认入口；它只解决本地开发、联调和分享。
 - 涉及 sudo、信任本地 CA、`/etc/hosts`、OS startup service、Tailscale Funnel 时，先说明影响范围，并给出 `portless clean` 或对应卸载命令。

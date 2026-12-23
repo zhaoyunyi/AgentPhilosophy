@@ -24,3 +24,5 @@ Pull requests 默认不进入 triage；若本项目明确把外部 PR 当需求�
 - 阻塞优先使用 native issue dependencies；不可用时用 `Blocked by:`。
 - claim 通过 assignee 表示；frontier 是 map 下未关闭、无开放 blocker、无 assignee 的子票。
 - 解析依赖 API 时使用 issue database id，不把 issue number 或 node id 混用。
+- frontier 查询优先列出 map 下未关闭、无 assignee、无开放 blocker 的 sub-issues，按 map 顺序取第一张：`gh api --paginate repos/{owner}/{repo}/issues/<map>/sub_issues --jq '.[] | select(.state == "open" and (.assignees | length) == 0 and .issue_dependencies_summary.blocked_by == 0) | "#\\(.number) \\(.title)"'`。没有 sub-issues 时从 map 的 task list 读取子票。
+- resolve 后把上下文指针写到 map 的 `## Decisions so far` 标题下。

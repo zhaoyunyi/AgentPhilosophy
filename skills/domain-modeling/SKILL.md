@@ -13,7 +13,7 @@ description: 为 AgentPhilosophy 主动构建和修正领域语言；适用于�
 
 ## 文件约定
 
-- 单上下文项目：根目录 `GLOSSARY.md`，决策在 `docs/adr/`。
+- 单 bounded context 项目：根目录 `GLOSSARY.md`，决策在 `docs/adr/`。
 - 多上下文项目：根目录 `GLOSSARY-MAP.md` 指向各上下文自己的 `GLOSSARY.md`；系统级 ADR 仍在 `docs/adr/`。
 - 文件按需创建；没有新词或决策时不要预建空文件。
 

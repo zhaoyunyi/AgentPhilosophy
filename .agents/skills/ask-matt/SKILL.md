@@ -18,7 +18,7 @@ disable-model-invocation: true
 - 无代码库的一般计划：`/grill-me`。
 - 已讨论清楚且需要固化：`/to-spec`。
 - spec 需要拆成可认领工作：`/to-tickets`。
-- 单个明确 spec/ticket：`/implement`；内部按 `/tdd`，完成后 `/code-review`。
+- 单个明确 spec/ticket：`/implement`，只携带该 ticket 和对应 spec；内部按 `/tdd`，完成后 `/code-review`。
 - 完整 spec 与 ticket 依赖图需要一次编排：`/implement-spec`，在集成分支或 jj change 链上实现与验收。
 
 ## 分流

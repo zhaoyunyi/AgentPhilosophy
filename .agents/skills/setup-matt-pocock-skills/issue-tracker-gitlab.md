@@ -11,7 +11,7 @@
 - 标签：`glab issue update <number> --label "..."`
 - 关闭：先 note 说明，再 `glab issue close <number>`。
 
-Merge requests 默认不进入 triage；需要时在这里记录外部贡献者筛选规则。
+Merge requests 默认不进入 triage；需要时在这里记录外部贡献者筛选规则。评论 MR 使用 `glab mr note create --message "..."`。
 
 ## Wayfinder
 

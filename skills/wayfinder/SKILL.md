@@ -38,7 +38,7 @@ map 不复制票内细节。面向用户时始终用票名并包裹链接，不�
 ## 决策票
 
 - 每票只解决一个可在一个会话内回答的问题。
-- 类型为 `research`、`prototype`、`grilling` 或 `task`。
+- 类型为 `research`、`prototype`、`grilling` 或 `task`。research 票始终阻塞讨论其结果的 grilling 票。
 - 票只携带 `wayfinder:<type>` 标签，不混用 `ready-for-agent` 等 triage 标签；它们代表决策，而不是实现工作。
 - 使用 tracker 原生依赖；不可用时才用正文约定。
 - frontier 是所有开放、未阻塞、未认领的子票。
@@ -57,9 +57,9 @@ map 不复制票内细节。面向用户时始终用票名并包裹链接，不�
 ## 推进地图
 
 1. 加载 map，只按需展开相关票。
-2. 选择用户点名的票，否则取 frontier 最前；先 claim。
+2. 选择用户点名的票，否则取 frontier 最前；若 frontier 已空而 `Not yet specified` 仍有内容，先问用户如何把迷雾变成票，地图完成前这一节必须清空。先 claim。
 3. 调用 Notes 指定的 skill 解决问题。
-4. 把答案写入该票，关闭它，在 `Decisions so far` 增加上下文指针。
+4. 把答案写入该票，关闭它，在 `## Decisions so far` 标题下增加上下文指针。
 5. 根据新事实创建并连接新票、把已清晰的迷雾毕业成票、关闭已越过范围的票。
 
 frontier 清空且 `Not yet specified` 为空时，把地图交给 `/to-spec`，再进入 `/to-tickets` 与 `/implement`。

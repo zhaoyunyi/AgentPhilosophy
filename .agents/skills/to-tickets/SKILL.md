@@ -37,6 +37,10 @@ description: 把 AgentPhilosophy 的 spec、计划或当前对话拆成可独立
 ```markdown
 **Status:** ready-for-agent
 
+## Parent（可选）
+
+父 issue 的标题，后接 tracker 引用。
+
 ## <Ticket title>
 
 **What to build:** 描述端到端行为，不按层分配任务。

@@ -1,7 +1,7 @@
 schema_version: 1
 source: central-source
-source_revision: jj:rnympzqsrlpzunqysvunqpyyrtwvzyxw
-source_tree_hash: sha256:b27702ab95f51177317147eceb462a79b89322e738e71ccbdce75b67ac246dd9
+source_revision: jj:rssmkswsxyzokmtwsrmulykltsznrwpv
+source_tree_hash: sha256:95884e484dad71bb366900e4f659370c12b5144fee4cb7c9933413d5a92763a9
 modules:
   openspec-skills: 1.1.0
   jj-conventions: 1.1.1
@@ -21,15 +21,15 @@ modules:
   skill-coding-standards: 1.1.0
   skill-repo-management: 1.3.0
   skill-loop-check: 1.0.1
-  skill-code-review-graph: 2.0.0
+  skill-code-review-graph: 2.1.0
   skill-optimize-build-pipeline: 1.1.0
   skill-test-suite-pruning: 1.0.0
   skill-orchestrate-grok-cli: 1.0.0
   skill-reverse-skill: 1.2.0
-  skill-improve-codebase-architecture: 2.1.0
-  skill-mattpocock-engineering: 2.1.0
-  skill-portless-local-dev: 1.7.0
-  skill-pstack: 1.0.3
+  skill-improve-codebase-architecture: 2.2.0
+  skill-mattpocock-engineering: 2.2.0
+  skill-portless-local-dev: 1.8.0
+  skill-pstack: 1.1.0
   aphilosophy: 1.7.0
   skill-philosophy-extraction: 1.1.1
   skill-restate-goal: 1.0.0
@@ -59,9 +59,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:ask-matt/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:908f42506d17efd617dc34e455ffd8e49e1392cad73d07b0cb4812a0764b6820
-  rendered_hash: sha256:908f42506d17efd617dc34e455ffd8e49e1392cad73d07b0cb4812a0764b6820
-  last_written_hash: sha256:908f42506d17efd617dc34e455ffd8e49e1392cad73d07b0cb4812a0764b6820
+  source_hash: sha256:68681fd907ed5ac6f366c9199530728a79f8e26aeb9ba4620e871b9fa8f8aa3a
+  rendered_hash: sha256:68681fd907ed5ac6f366c9199530728a79f8e26aeb9ba4620e871b9fa8f8aa3a
+  last_written_hash: sha256:68681fd907ed5ac6f366c9199530728a79f8e26aeb9ba4620e871b9fa8f8aa3a
 - path: .agents/skills/ask-matt/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:ask-matt/agents/openai.yaml
@@ -80,9 +80,9 @@ files:
   module: skill-code-review-graph
   output_id: code-review-graph-codex-skill
   strategy: managed_replace
-  source_hash: sha256:bce59161558a109f86d9acc70ef6d2b77bb5067c7128eaffa27937eda3a1037f
-  rendered_hash: sha256:7bce71ef2449679f58472abef3774a3e7b561202e3fa7458b19425913649711f
-  last_written_hash: sha256:7bce71ef2449679f58472abef3774a3e7b561202e3fa7458b19425913649711f
+  source_hash: sha256:67fb2f8b7d621c58557181598736d587d8b709c304d493f3720846877757c4e9
+  rendered_hash: sha256:225e749d949152fcb9a16419644d09123c2b240e8a1f28240933ebf89b40f16c
+  last_written_hash: sha256:225e749d949152fcb9a16419644d09123c2b240e8a1f28240933ebf89b40f16c
 - path: .agents/skills/code-review-graph/agents/openai.yaml
   module: skill-code-review-graph
   output_id: code-review-graph-codex-files:agents/openai.yaml
@@ -94,9 +94,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: code-review-codex-skill
   strategy: managed_replace
-  source_hash: sha256:6033ecdbae83b2e19d931a642c6de0a6eb1c8b7e0311614e31b715bf765f33ff
-  rendered_hash: sha256:25c9df779503534500e0e41cbd012f6842e886d04645f7e1dc6b5f8cc11a1f5d
-  last_written_hash: sha256:25c9df779503534500e0e41cbd012f6842e886d04645f7e1dc6b5f8cc11a1f5d
+  source_hash: sha256:37b44bae4540ce46aee6c9f7b59ba44d7e019d65bc6675b12d5c2cdc3807b239
+  rendered_hash: sha256:67161e0539ab41055471bc4067e679c676146d054c115dfd4574d3b755c606ab
+  last_written_hash: sha256:67161e0539ab41055471bc4067e679c676146d054c115dfd4574d3b755c606ab
 - path: .agents/skills/code-review/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:code-review/agents/openai.yaml
@@ -164,23 +164,23 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:domain-modeling/ADR-FORMAT.md
   strategy: managed_replace
-  source_hash: sha256:e1928291cbe5d75c099aa55cc3e1347245acc050c81b16ddd5cf133dbe7babee
-  rendered_hash: sha256:e1928291cbe5d75c099aa55cc3e1347245acc050c81b16ddd5cf133dbe7babee
-  last_written_hash: sha256:e1928291cbe5d75c099aa55cc3e1347245acc050c81b16ddd5cf133dbe7babee
+  source_hash: sha256:b8bf5d9e541401d42029962ee918ba023e24d800e9bfd460b57f6899ff8c6bd8
+  rendered_hash: sha256:b8bf5d9e541401d42029962ee918ba023e24d800e9bfd460b57f6899ff8c6bd8
+  last_written_hash: sha256:b8bf5d9e541401d42029962ee918ba023e24d800e9bfd460b57f6899ff8c6bd8
 - path: .agents/skills/domain-modeling/GLOSSARY-FORMAT.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:domain-modeling/GLOSSARY-FORMAT.md
   strategy: managed_replace
-  source_hash: sha256:d3b13d4b0e929d3b6c9a553269a3ab17d598e6cebd813edad5ee30478d801e98
-  rendered_hash: sha256:d3b13d4b0e929d3b6c9a553269a3ab17d598e6cebd813edad5ee30478d801e98
-  last_written_hash: sha256:d3b13d4b0e929d3b6c9a553269a3ab17d598e6cebd813edad5ee30478d801e98
+  source_hash: sha256:e534147e884949f05a4c8cd2c1df3ee32af1d407f0262345160135165196f992
+  rendered_hash: sha256:e534147e884949f05a4c8cd2c1df3ee32af1d407f0262345160135165196f992
+  last_written_hash: sha256:e534147e884949f05a4c8cd2c1df3ee32af1d407f0262345160135165196f992
 - path: .agents/skills/domain-modeling/SKILL.md
   module: skill-mattpocock-engineering
   output_id: domain-modeling-codex-skill
   strategy: managed_replace
-  source_hash: sha256:27744ffa4b74964cc3c02d16f95af2125da16f863a7f572c2a793dd4da436840
-  rendered_hash: sha256:c51b5cf6be788f5e51269d1ce43e70e0e88f448ceb57abd6c062de660f7b9b37
-  last_written_hash: sha256:c51b5cf6be788f5e51269d1ce43e70e0e88f448ceb57abd6c062de660f7b9b37
+  source_hash: sha256:ee7f92aeaac8eb730e2e8f0685e0fce80913ae5faf617f3d1924efd883e7ae76
+  rendered_hash: sha256:5dc7b5f0ce39ab36f08c8fb2634210b06b1128575a0464a5e46ec1d2ddd3cba4
+  last_written_hash: sha256:5dc7b5f0ce39ab36f08c8fb2634210b06b1128575a0464a5e46ec1d2ddd3cba4
 - path: .agents/skills/domain-modeling/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:domain-modeling/agents/openai.yaml
@@ -220,9 +220,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: grilling-codex-skill
   strategy: managed_replace
-  source_hash: sha256:19bac4203ff6b9a1ed3b27777499049df72c1a677971f6e977d45dbb62dfe2d8
-  rendered_hash: sha256:07692ef4c146e36d6bb3b275c6c61cb91c52061d4c8dc8f431079904e0c02f91
-  last_written_hash: sha256:07692ef4c146e36d6bb3b275c6c61cb91c52061d4c8dc8f431079904e0c02f91
+  source_hash: sha256:4b74acc06ddd15351ef5ded720b54b93af025ece3e425d4589e93201df85d363
+  rendered_hash: sha256:5e2ba651e5f5c4d51643645939e0e531251172b82407642c0e2a5c12c21a8e1c
+  last_written_hash: sha256:5e2ba651e5f5c4d51643645939e0e531251172b82407642c0e2a5c12c21a8e1c
 - path: .agents/skills/grilling/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:grilling/agents/openai.yaml
@@ -234,9 +234,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:handoff/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:cbe4286e93d5753d10515a206aebd89cd2d4c92130ac9112b2040bf5bef1bdf1
-  rendered_hash: sha256:cbe4286e93d5753d10515a206aebd89cd2d4c92130ac9112b2040bf5bef1bdf1
-  last_written_hash: sha256:cbe4286e93d5753d10515a206aebd89cd2d4c92130ac9112b2040bf5bef1bdf1
+  source_hash: sha256:7fe76fadcedf97ea0f5a48cee0529604005285d9acec440dbe36bf4ffb968278
+  rendered_hash: sha256:7fe76fadcedf97ea0f5a48cee0529604005285d9acec440dbe36bf4ffb968278
+  last_written_hash: sha256:7fe76fadcedf97ea0f5a48cee0529604005285d9acec440dbe36bf4ffb968278
 - path: .agents/skills/handoff/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:handoff/agents/openai.yaml
@@ -248,9 +248,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:implement-spec/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:17d13d4c57e8b1ecafdbaa43df862f90a973911a6dcf8e047f3dfa070785603c
-  rendered_hash: sha256:17d13d4c57e8b1ecafdbaa43df862f90a973911a6dcf8e047f3dfa070785603c
-  last_written_hash: sha256:17d13d4c57e8b1ecafdbaa43df862f90a973911a6dcf8e047f3dfa070785603c
+  source_hash: sha256:812d333e224d4ff30d7374ee7215a1f9d7744b59b5f37f1fda82f4316053456a
+  rendered_hash: sha256:812d333e224d4ff30d7374ee7215a1f9d7744b59b5f37f1fda82f4316053456a
+  last_written_hash: sha256:812d333e224d4ff30d7374ee7215a1f9d7744b59b5f37f1fda82f4316053456a
 - path: .agents/skills/implement-spec/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:implement-spec/agents/openai.yaml
@@ -262,9 +262,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: implement-codex-skill
   strategy: managed_replace
-  source_hash: sha256:0f2b1b665be3d9b9e2e0e9b39aa4512e1a030ecd3e2483f960caba7ec6166a58
-  rendered_hash: sha256:2f133dd7963ec80ed03eeebb519f58acc9254981d7675784162500238bbe865a
-  last_written_hash: sha256:2f133dd7963ec80ed03eeebb519f58acc9254981d7675784162500238bbe865a
+  source_hash: sha256:802b9032b9aeb12053d49e72c41476bc9c574863f5007efde8b3afb826215af1
+  rendered_hash: sha256:273626289bc343bcc7a3a416dd2f678c3ab73c3ab7306ab1dadc6dccd01032c9
+  last_written_hash: sha256:273626289bc343bcc7a3a416dd2f678c3ab73c3ab7306ab1dadc6dccd01032c9
 - path: .agents/skills/implement/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: implement-codex-openai-metadata
@@ -276,9 +276,9 @@ files:
   module: skill-improve-codebase-architecture
   output_id: improve-codebase-architecture-codex-files:HTML-REPORT.md
   strategy: managed_replace
-  source_hash: sha256:1c61c536122ff294bb02328c0a44476d511c0b6c8c550160bfe99fc9ae26a8c8
-  rendered_hash: sha256:1c61c536122ff294bb02328c0a44476d511c0b6c8c550160bfe99fc9ae26a8c8
-  last_written_hash: sha256:1c61c536122ff294bb02328c0a44476d511c0b6c8c550160bfe99fc9ae26a8c8
+  source_hash: sha256:9ddb68414ac52da96794403d8c722340d45ee5cecdd0a4c3b609cd3ebe5190db
+  rendered_hash: sha256:9ddb68414ac52da96794403d8c722340d45ee5cecdd0a4c3b609cd3ebe5190db
+  last_written_hash: sha256:9ddb68414ac52da96794403d8c722340d45ee5cecdd0a4c3b609cd3ebe5190db
 - path: .agents/skills/improve-codebase-architecture/MATTPOCOCK-SKILLS-LICENSE.txt
   module: skill-improve-codebase-architecture
   output_id: improve-codebase-architecture-codex-files:MATTPOCOCK-SKILLS-LICENSE.txt
@@ -290,9 +290,9 @@ files:
   module: skill-improve-codebase-architecture
   output_id: improve-codebase-architecture-codex-skill
   strategy: managed_replace
-  source_hash: sha256:f1409e4aeded66a7d90751b525e356ada27330843a40466063ca17f85699f895
-  rendered_hash: sha256:d61ceadf3eaa7c490a8b45a55e0d81c696246714c807751ff6b5169e0b2fa884
-  last_written_hash: sha256:d61ceadf3eaa7c490a8b45a55e0d81c696246714c807751ff6b5169e0b2fa884
+  source_hash: sha256:2676ae6076a2027740a43de4022e60708c167a39291fd8f01fdb114ed5155cf8
+  rendered_hash: sha256:b8a2a2c68895551fcab194bba69bea7ddbe6085d813e0ea51f3abcf6e81dd059
+  last_written_hash: sha256:b8a2a2c68895551fcab194bba69bea7ddbe6085d813e0ea51f3abcf6e81dd059
 - path: .agents/skills/improve-codebase-architecture/agents/openai.yaml
   module: skill-improve-codebase-architecture
   output_id: improve-codebase-architecture-codex-files:agents/openai.yaml
@@ -472,9 +472,9 @@ files:
   module: skill-portless-local-dev
   output_id: portless-local-dev-codex-skill
   strategy: managed_replace
-  source_hash: sha256:819836c479c7674620def61b465e632440002e4db66e95bb01a95f1feaf76ea9
-  rendered_hash: sha256:688be2d571b3913771bc638f0d851dee7752f7b3f4da89131c310731e4422742
-  last_written_hash: sha256:688be2d571b3913771bc638f0d851dee7752f7b3f4da89131c310731e4422742
+  source_hash: sha256:24fd56aff924d77ad5c377cc1bc3585c253435d900c3a2c58d095a293ce3b8cd
+  rendered_hash: sha256:0eb9b8cd4c2672ad09ded892fe42f52d2d789f5e1ba875a172e4bc3ac2362166
+  last_written_hash: sha256:0eb9b8cd4c2672ad09ded892fe42f52d2d789f5e1ba875a172e4bc3ac2362166
 - path: .agents/skills/portless-local-dev/agents/openai.yaml
   module: skill-portless-local-dev
   output_id: portless-local-dev-codex-files:agents/openai.yaml
@@ -542,9 +542,9 @@ files:
   module: skill-pstack
   output_id: pstack-codex-files:README.md
   strategy: managed_replace
-  source_hash: sha256:c35f543c96e970360a7a57ef08af7dc4d123b02b93d91cb94b5f463052ba9b38
-  rendered_hash: sha256:c35f543c96e970360a7a57ef08af7dc4d123b02b93d91cb94b5f463052ba9b38
-  last_written_hash: sha256:c35f543c96e970360a7a57ef08af7dc4d123b02b93d91cb94b5f463052ba9b38
+  source_hash: sha256:d748ce1975d7055beb10d8c50af9801cd7c5867c94b597b51cce6650ef7fe688
+  rendered_hash: sha256:d748ce1975d7055beb10d8c50af9801cd7c5867c94b597b51cce6650ef7fe688
+  last_written_hash: sha256:d748ce1975d7055beb10d8c50af9801cd7c5867c94b597b51cce6650ef7fe688
 - path: .agents/skills/pstack/agents/comment-sicko.md
   module: skill-pstack
   output_id: pstack-codex-files:agents/comment-sicko.md
@@ -619,9 +619,9 @@ files:
   module: skill-pstack
   output_id: pstack-codex-files:docs/guide/09-make-it-yours.md
   strategy: managed_replace
-  source_hash: sha256:4df83ef7dc44364921a9663c7d426a1b4d0acab6a0490ef1769257b51b74e65a
-  rendered_hash: sha256:4df83ef7dc44364921a9663c7d426a1b4d0acab6a0490ef1769257b51b74e65a
-  last_written_hash: sha256:4df83ef7dc44364921a9663c7d426a1b4d0acab6a0490ef1769257b51b74e65a
+  source_hash: sha256:13b1a5d079d5d493f9e9ab97bf3461b7eacd882bdc848bcb75bfd3ae810ddd51
+  rendered_hash: sha256:13b1a5d079d5d493f9e9ab97bf3461b7eacd882bdc848bcb75bfd3ae810ddd51
+  last_written_hash: sha256:13b1a5d079d5d493f9e9ab97bf3461b7eacd882bdc848bcb75bfd3ae810ddd51
 - path: .agents/skills/pstack/docs/guide/10-recipes-and-pitfalls.md
   module: skill-pstack
   output_id: pstack-codex-files:docs/guide/10-recipes-and-pitfalls.md
@@ -944,13 +944,27 @@ files:
   source_hash: sha256:3472eb4f73f92d401746b37e96e67b1d5ec3266dd2f2738a434dcae72a68e381
   rendered_hash: sha256:3472eb4f73f92d401746b37e96e67b1d5ec3266dd2f2738a434dcae72a68e381
   last_written_hash: sha256:3472eb4f73f92d401746b37e96e67b1d5ec3266dd2f2738a434dcae72a68e381
+- path: .agents/skills/pstack/skills/no-prose/SKILL.md
+  module: skill-pstack
+  output_id: pstack-codex-files:skills/no-prose/SKILL.md
+  strategy: managed_replace
+  source_hash: sha256:95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070
+  rendered_hash: sha256:95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070
+  last_written_hash: sha256:95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070
+- path: .agents/skills/pstack/skills/no-prose/agents/openai.yaml
+  module: skill-pstack
+  output_id: pstack-codex-files:skills/no-prose/agents/openai.yaml
+  strategy: managed_replace
+  source_hash: sha256:41f0e3faf7afce519e4506b58a90fc19668d6f4aae235f305273170516b8cba2
+  rendered_hash: sha256:41f0e3faf7afce519e4506b58a90fc19668d6f4aae235f305273170516b8cba2
+  last_written_hash: sha256:41f0e3faf7afce519e4506b58a90fc19668d6f4aae235f305273170516b8cba2
 - path: .agents/skills/pstack/skills/poteto-help/SKILL.md
   module: skill-pstack
   output_id: pstack-codex-files:skills/poteto-help/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b
-  rendered_hash: sha256:44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b
-  last_written_hash: sha256:44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b
+  source_hash: sha256:6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412
+  rendered_hash: sha256:6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412
+  last_written_hash: sha256:6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412
 - path: .agents/skills/pstack/skills/poteto-help/agents/openai.yaml
   module: skill-pstack
   output_id: pstack-codex-files:skills/poteto-help/agents/openai.yaml
@@ -969,9 +983,9 @@ files:
   module: skill-pstack
   output_id: pstack-codex-files:skills/poteto-help/references/recipes.md
   strategy: managed_replace
-  source_hash: sha256:5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702
-  rendered_hash: sha256:5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702
-  last_written_hash: sha256:5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702
+  source_hash: sha256:2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce
+  rendered_hash: sha256:2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce
+  last_written_hash: sha256:2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce
 - path: .agents/skills/pstack/skills/poteto-mode/SKILL.md
   module: skill-pstack
   output_id: pstack-codex-files:skills/poteto-mode/SKILL.md
@@ -1032,9 +1046,9 @@ files:
   module: skill-pstack
   output_id: pstack-codex-files:skills/poteto-mode/playbooks/eval.md
   strategy: managed_replace
-  source_hash: sha256:369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68
-  rendered_hash: sha256:369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68
-  last_written_hash: sha256:369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68
+  source_hash: sha256:196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f
+  rendered_hash: sha256:196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f
+  last_written_hash: sha256:196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f
 - path: .agents/skills/pstack/skills/poteto-mode/playbooks/feature.md
   module: skill-pstack
   output_id: pstack-codex-files:skills/poteto-mode/playbooks/feature.md
@@ -2236,9 +2250,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:retro/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:2e3188f4ef7c53a21d82df20c9b59207a4a40c193a019a5c5a6cfd32d85b115d
-  rendered_hash: sha256:2e3188f4ef7c53a21d82df20c9b59207a4a40c193a019a5c5a6cfd32d85b115d
-  last_written_hash: sha256:2e3188f4ef7c53a21d82df20c9b59207a4a40c193a019a5c5a6cfd32d85b115d
+  source_hash: sha256:a7d2eb8eb9d2385d532aa1c550d9e5eafae0682bb578db32c4060e8d29797599
+  rendered_hash: sha256:a7d2eb8eb9d2385d532aa1c550d9e5eafae0682bb578db32c4060e8d29797599
+  last_written_hash: sha256:a7d2eb8eb9d2385d532aa1c550d9e5eafae0682bb578db32c4060e8d29797599
 - path: .agents/skills/retro/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:retro/agents/openai.yaml
@@ -2271,9 +2285,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:setup-matt-pocock-skills/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:9ea5c2766cb25b351d0886fa16d5063fd822d4e00b9f840fd231c5e6579650df
-  rendered_hash: sha256:9ea5c2766cb25b351d0886fa16d5063fd822d4e00b9f840fd231c5e6579650df
-  last_written_hash: sha256:9ea5c2766cb25b351d0886fa16d5063fd822d4e00b9f840fd231c5e6579650df
+  source_hash: sha256:8d9e565b6941d4862b86d85dda2c527badbe35f712ea6cb91863240276b30ce5
+  rendered_hash: sha256:8d9e565b6941d4862b86d85dda2c527badbe35f712ea6cb91863240276b30ce5
+  last_written_hash: sha256:8d9e565b6941d4862b86d85dda2c527badbe35f712ea6cb91863240276b30ce5
 - path: .agents/skills/setup-matt-pocock-skills/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:setup-matt-pocock-skills/agents/openai.yaml
@@ -2292,23 +2306,23 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:setup-matt-pocock-skills/issue-tracker-github.md
   strategy: managed_replace
-  source_hash: sha256:466b3bc90a65faf5cc0a60f35fe8fba2d86ae910ff47f21e1585b319b891169f
-  rendered_hash: sha256:466b3bc90a65faf5cc0a60f35fe8fba2d86ae910ff47f21e1585b319b891169f
-  last_written_hash: sha256:466b3bc90a65faf5cc0a60f35fe8fba2d86ae910ff47f21e1585b319b891169f
+  source_hash: sha256:5492aeda5b86308dab92f88f9b3751b75fc686fd4ee0269deff3422f61c8db1f
+  rendered_hash: sha256:5492aeda5b86308dab92f88f9b3751b75fc686fd4ee0269deff3422f61c8db1f
+  last_written_hash: sha256:5492aeda5b86308dab92f88f9b3751b75fc686fd4ee0269deff3422f61c8db1f
 - path: .agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:setup-matt-pocock-skills/issue-tracker-gitlab.md
   strategy: managed_replace
-  source_hash: sha256:22134608c55e3686b2c11071ef7fa98a7b3120998f06b52b7048c271f9610475
-  rendered_hash: sha256:22134608c55e3686b2c11071ef7fa98a7b3120998f06b52b7048c271f9610475
-  last_written_hash: sha256:22134608c55e3686b2c11071ef7fa98a7b3120998f06b52b7048c271f9610475
+  source_hash: sha256:6b103a51637d9e4cc79a15e90a084d708d675e2c27105aca231dbca1db1708ea
+  rendered_hash: sha256:6b103a51637d9e4cc79a15e90a084d708d675e2c27105aca231dbca1db1708ea
+  last_written_hash: sha256:6b103a51637d9e4cc79a15e90a084d708d675e2c27105aca231dbca1db1708ea
 - path: .agents/skills/setup-matt-pocock-skills/issue-tracker-local.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:setup-matt-pocock-skills/issue-tracker-local.md
   strategy: managed_replace
-  source_hash: sha256:8837603bbe04bb6394ffa28551da29fdf44d8b60f73917e34f3c9a37d8b08e2f
-  rendered_hash: sha256:8837603bbe04bb6394ffa28551da29fdf44d8b60f73917e34f3c9a37d8b08e2f
-  last_written_hash: sha256:8837603bbe04bb6394ffa28551da29fdf44d8b60f73917e34f3c9a37d8b08e2f
+  source_hash: sha256:0a4c80a8fa8016f19066b2eb5aa74c96aa1c20573c0648fbf0835208932f5acd
+  rendered_hash: sha256:0a4c80a8fa8016f19066b2eb5aa74c96aa1c20573c0648fbf0835208932f5acd
+  last_written_hash: sha256:0a4c80a8fa8016f19066b2eb5aa74c96aa1c20573c0648fbf0835208932f5acd
 - path: .agents/skills/setup-matt-pocock-skills/triage-labels.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:setup-matt-pocock-skills/triage-labels.md
@@ -2327,9 +2341,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: tdd-codex-skill
   strategy: managed_replace
-  source_hash: sha256:248085f48a26188b1f51e3aaf3c5faea6e871562d99d998777659b6eb74358fe
-  rendered_hash: sha256:9c491ce2f86edddac710491a269408f3e2ec5b540d6801a6a29b4baa8a27703b
-  last_written_hash: sha256:9c491ce2f86edddac710491a269408f3e2ec5b540d6801a6a29b4baa8a27703b
+  source_hash: sha256:0d8e1d080a47afd87a8ebaaae9983fc8e3e023e79c3fe363fbf5dc4fd0632eaa
+  rendered_hash: sha256:1b2671f6be948e6c1de1207f108d9ad199c1c23d85afe72db27fb787b588bb3c
+  last_written_hash: sha256:1b2671f6be948e6c1de1207f108d9ad199c1c23d85afe72db27fb787b588bb3c
 - path: .agents/skills/tdd/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:tdd/agents/openai.yaml
@@ -2351,13 +2365,6 @@ files:
   source_hash: sha256:27d6b48e90fffb193484b2a1c1a0b13acb798a7a6f241290ec617a9a938f263f
   rendered_hash: sha256:27d6b48e90fffb193484b2a1c1a0b13acb798a7a6f241290ec617a9a938f263f
   last_written_hash: sha256:27d6b48e90fffb193484b2a1c1a0b13acb798a7a6f241290ec617a9a938f263f
-- path: .agents/skills/teach/GLOSSARY-FORMAT.md
-  module: skill-mattpocock-engineering
-  output_id: mattpocock-codex-skill-files:teach/GLOSSARY-FORMAT.md
-  strategy: managed_replace
-  source_hash: sha256:1c989e84d599b457b8392d976bf0ae4998965627e4edfa3690109f10a5a7cacf
-  rendered_hash: sha256:1c989e84d599b457b8392d976bf0ae4998965627e4edfa3690109f10a5a7cacf
-  last_written_hash: sha256:1c989e84d599b457b8392d976bf0ae4998965627e4edfa3690109f10a5a7cacf
 - path: .agents/skills/teach/LEARNING-RECORD-FORMAT.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:teach/LEARNING-RECORD-FORMAT.md
@@ -2383,9 +2390,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:teach/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:f077262460bbc2fb03d1955ba6a03532d644d51722f9feea9074ee100eaa6486
-  rendered_hash: sha256:f077262460bbc2fb03d1955ba6a03532d644d51722f9feea9074ee100eaa6486
-  last_written_hash: sha256:f077262460bbc2fb03d1955ba6a03532d644d51722f9feea9074ee100eaa6486
+  source_hash: sha256:a9737d2e001781847aa957d3c35e651f483a9aa6ac9918b5f7fc60f16328b723
+  rendered_hash: sha256:a9737d2e001781847aa957d3c35e651f483a9aa6ac9918b5f7fc60f16328b723
+  last_written_hash: sha256:a9737d2e001781847aa957d3c35e651f483a9aa6ac9918b5f7fc60f16328b723
 - path: .agents/skills/teach/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:teach/agents/openai.yaml
@@ -2453,9 +2460,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: to-tickets-codex-skill
   strategy: managed_replace
-  source_hash: sha256:c72bdd5a74eee4a6d89e4b5e93beba56e366078eada5ff9d89c041b686441a12
-  rendered_hash: sha256:dc3adaa88ac8ff888651ae4a9276209ca11d8e94637623dc06033e36135bb560
-  last_written_hash: sha256:dc3adaa88ac8ff888651ae4a9276209ca11d8e94637623dc06033e36135bb560
+  source_hash: sha256:759f7262b24d764bd3be74184144244050981fab864971dc6e6f4ce3cc890052
+  rendered_hash: sha256:112ac6ff812ba79d4f28ade78d9353174f6c971eec70f35a9eed71c289022311
+  last_written_hash: sha256:112ac6ff812ba79d4f28ade78d9353174f6c971eec70f35a9eed71c289022311
 - path: .agents/skills/to-tickets/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: to-tickets-codex-openai-metadata
@@ -2509,9 +2516,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:wayfinder/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:e5342618220108d938c8df4265ea7cd1846fd08b8c995548d4a4a7b97c68bef8
-  rendered_hash: sha256:e5342618220108d938c8df4265ea7cd1846fd08b8c995548d4a4a7b97c68bef8
-  last_written_hash: sha256:e5342618220108d938c8df4265ea7cd1846fd08b8c995548d4a4a7b97c68bef8
+  source_hash: sha256:3530764cd73573343c60b306cc391246640d27b1b4881d59a830db18c5a8aeea
+  rendered_hash: sha256:3530764cd73573343c60b306cc391246640d27b1b4881d59a830db18c5a8aeea
+  last_written_hash: sha256:3530764cd73573343c60b306cc391246640d27b1b4881d59a830db18c5a8aeea
 - path: .agents/skills/wayfinder/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:wayfinder/agents/openai.yaml
@@ -2537,9 +2544,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:wizard/template.sh
   strategy: managed_replace
-  source_hash: sha256:32e8f2bd8c60bdd02ca6dc9f02c3675e8c68a0a440a04894c764fedc7eb787ea
-  rendered_hash: sha256:32e8f2bd8c60bdd02ca6dc9f02c3675e8c68a0a440a04894c764fedc7eb787ea
-  last_written_hash: sha256:32e8f2bd8c60bdd02ca6dc9f02c3675e8c68a0a440a04894c764fedc7eb787ea
+  source_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
+  rendered_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
+  last_written_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
 - path: .agents/skills/writing-for-agents/SKILL-MECHANICS.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:writing-for-agents/SKILL-MECHANICS.md
@@ -2656,9 +2663,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:ask-matt/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:908f42506d17efd617dc34e455ffd8e49e1392cad73d07b0cb4812a0764b6820
-  rendered_hash: sha256:908f42506d17efd617dc34e455ffd8e49e1392cad73d07b0cb4812a0764b6820
-  last_written_hash: sha256:908f42506d17efd617dc34e455ffd8e49e1392cad73d07b0cb4812a0764b6820
+  source_hash: sha256:68681fd907ed5ac6f366c9199530728a79f8e26aeb9ba4620e871b9fa8f8aa3a
+  rendered_hash: sha256:68681fd907ed5ac6f366c9199530728a79f8e26aeb9ba4620e871b9fa8f8aa3a
+  last_written_hash: sha256:68681fd907ed5ac6f366c9199530728a79f8e26aeb9ba4620e871b9fa8f8aa3a
 - path: skills/ask-matt/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:ask-matt/agents/openai.yaml
@@ -2677,9 +2684,9 @@ files:
   module: skill-code-review-graph
   output_id: code-review-graph-skill
   strategy: managed_replace
-  source_hash: sha256:bce59161558a109f86d9acc70ef6d2b77bb5067c7128eaffa27937eda3a1037f
-  rendered_hash: sha256:7bce71ef2449679f58472abef3774a3e7b561202e3fa7458b19425913649711f
-  last_written_hash: sha256:7bce71ef2449679f58472abef3774a3e7b561202e3fa7458b19425913649711f
+  source_hash: sha256:67fb2f8b7d621c58557181598736d587d8b709c304d493f3720846877757c4e9
+  rendered_hash: sha256:225e749d949152fcb9a16419644d09123c2b240e8a1f28240933ebf89b40f16c
+  last_written_hash: sha256:225e749d949152fcb9a16419644d09123c2b240e8a1f28240933ebf89b40f16c
 - path: skills/code-review-graph/agents/openai.yaml
   module: skill-code-review-graph
   output_id: code-review-graph-files:agents/openai.yaml
@@ -2691,9 +2698,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: code-review-skill
   strategy: managed_replace
-  source_hash: sha256:6033ecdbae83b2e19d931a642c6de0a6eb1c8b7e0311614e31b715bf765f33ff
-  rendered_hash: sha256:25c9df779503534500e0e41cbd012f6842e886d04645f7e1dc6b5f8cc11a1f5d
-  last_written_hash: sha256:25c9df779503534500e0e41cbd012f6842e886d04645f7e1dc6b5f8cc11a1f5d
+  source_hash: sha256:37b44bae4540ce46aee6c9f7b59ba44d7e019d65bc6675b12d5c2cdc3807b239
+  rendered_hash: sha256:67161e0539ab41055471bc4067e679c676146d054c115dfd4574d3b755c606ab
+  last_written_hash: sha256:67161e0539ab41055471bc4067e679c676146d054c115dfd4574d3b755c606ab
 - path: skills/code-review/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:code-review/agents/openai.yaml
@@ -2761,23 +2768,23 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:domain-modeling/ADR-FORMAT.md
   strategy: managed_replace
-  source_hash: sha256:e1928291cbe5d75c099aa55cc3e1347245acc050c81b16ddd5cf133dbe7babee
-  rendered_hash: sha256:e1928291cbe5d75c099aa55cc3e1347245acc050c81b16ddd5cf133dbe7babee
-  last_written_hash: sha256:e1928291cbe5d75c099aa55cc3e1347245acc050c81b16ddd5cf133dbe7babee
+  source_hash: sha256:b8bf5d9e541401d42029962ee918ba023e24d800e9bfd460b57f6899ff8c6bd8
+  rendered_hash: sha256:b8bf5d9e541401d42029962ee918ba023e24d800e9bfd460b57f6899ff8c6bd8
+  last_written_hash: sha256:b8bf5d9e541401d42029962ee918ba023e24d800e9bfd460b57f6899ff8c6bd8
 - path: skills/domain-modeling/GLOSSARY-FORMAT.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:domain-modeling/GLOSSARY-FORMAT.md
   strategy: managed_replace
-  source_hash: sha256:d3b13d4b0e929d3b6c9a553269a3ab17d598e6cebd813edad5ee30478d801e98
-  rendered_hash: sha256:d3b13d4b0e929d3b6c9a553269a3ab17d598e6cebd813edad5ee30478d801e98
-  last_written_hash: sha256:d3b13d4b0e929d3b6c9a553269a3ab17d598e6cebd813edad5ee30478d801e98
+  source_hash: sha256:e534147e884949f05a4c8cd2c1df3ee32af1d407f0262345160135165196f992
+  rendered_hash: sha256:e534147e884949f05a4c8cd2c1df3ee32af1d407f0262345160135165196f992
+  last_written_hash: sha256:e534147e884949f05a4c8cd2c1df3ee32af1d407f0262345160135165196f992
 - path: skills/domain-modeling/SKILL.md
   module: skill-mattpocock-engineering
   output_id: domain-modeling-skill
   strategy: managed_replace
-  source_hash: sha256:27744ffa4b74964cc3c02d16f95af2125da16f863a7f572c2a793dd4da436840
-  rendered_hash: sha256:c51b5cf6be788f5e51269d1ce43e70e0e88f448ceb57abd6c062de660f7b9b37
-  last_written_hash: sha256:c51b5cf6be788f5e51269d1ce43e70e0e88f448ceb57abd6c062de660f7b9b37
+  source_hash: sha256:ee7f92aeaac8eb730e2e8f0685e0fce80913ae5faf617f3d1924efd883e7ae76
+  rendered_hash: sha256:5dc7b5f0ce39ab36f08c8fb2634210b06b1128575a0464a5e46ec1d2ddd3cba4
+  last_written_hash: sha256:5dc7b5f0ce39ab36f08c8fb2634210b06b1128575a0464a5e46ec1d2ddd3cba4
 - path: skills/domain-modeling/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:domain-modeling/agents/openai.yaml
@@ -2817,9 +2824,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: grilling-skill
   strategy: managed_replace
-  source_hash: sha256:19bac4203ff6b9a1ed3b27777499049df72c1a677971f6e977d45dbb62dfe2d8
-  rendered_hash: sha256:07692ef4c146e36d6bb3b275c6c61cb91c52061d4c8dc8f431079904e0c02f91
-  last_written_hash: sha256:07692ef4c146e36d6bb3b275c6c61cb91c52061d4c8dc8f431079904e0c02f91
+  source_hash: sha256:4b74acc06ddd15351ef5ded720b54b93af025ece3e425d4589e93201df85d363
+  rendered_hash: sha256:5e2ba651e5f5c4d51643645939e0e531251172b82407642c0e2a5c12c21a8e1c
+  last_written_hash: sha256:5e2ba651e5f5c4d51643645939e0e531251172b82407642c0e2a5c12c21a8e1c
 - path: skills/grilling/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:grilling/agents/openai.yaml
@@ -2831,9 +2838,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:handoff/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:cbe4286e93d5753d10515a206aebd89cd2d4c92130ac9112b2040bf5bef1bdf1
-  rendered_hash: sha256:cbe4286e93d5753d10515a206aebd89cd2d4c92130ac9112b2040bf5bef1bdf1
-  last_written_hash: sha256:cbe4286e93d5753d10515a206aebd89cd2d4c92130ac9112b2040bf5bef1bdf1
+  source_hash: sha256:7fe76fadcedf97ea0f5a48cee0529604005285d9acec440dbe36bf4ffb968278
+  rendered_hash: sha256:7fe76fadcedf97ea0f5a48cee0529604005285d9acec440dbe36bf4ffb968278
+  last_written_hash: sha256:7fe76fadcedf97ea0f5a48cee0529604005285d9acec440dbe36bf4ffb968278
 - path: skills/handoff/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:handoff/agents/openai.yaml
@@ -2845,9 +2852,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:implement-spec/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:17d13d4c57e8b1ecafdbaa43df862f90a973911a6dcf8e047f3dfa070785603c
-  rendered_hash: sha256:17d13d4c57e8b1ecafdbaa43df862f90a973911a6dcf8e047f3dfa070785603c
-  last_written_hash: sha256:17d13d4c57e8b1ecafdbaa43df862f90a973911a6dcf8e047f3dfa070785603c
+  source_hash: sha256:812d333e224d4ff30d7374ee7215a1f9d7744b59b5f37f1fda82f4316053456a
+  rendered_hash: sha256:812d333e224d4ff30d7374ee7215a1f9d7744b59b5f37f1fda82f4316053456a
+  last_written_hash: sha256:812d333e224d4ff30d7374ee7215a1f9d7744b59b5f37f1fda82f4316053456a
 - path: skills/implement-spec/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:implement-spec/agents/openai.yaml
@@ -2859,9 +2866,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: implement-skill
   strategy: managed_replace
-  source_hash: sha256:0f2b1b665be3d9b9e2e0e9b39aa4512e1a030ecd3e2483f960caba7ec6166a58
-  rendered_hash: sha256:2f133dd7963ec80ed03eeebb519f58acc9254981d7675784162500238bbe865a
-  last_written_hash: sha256:2f133dd7963ec80ed03eeebb519f58acc9254981d7675784162500238bbe865a
+  source_hash: sha256:802b9032b9aeb12053d49e72c41476bc9c574863f5007efde8b3afb826215af1
+  rendered_hash: sha256:273626289bc343bcc7a3a416dd2f678c3ab73c3ab7306ab1dadc6dccd01032c9
+  last_written_hash: sha256:273626289bc343bcc7a3a416dd2f678c3ab73c3ab7306ab1dadc6dccd01032c9
 - path: skills/implement/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: implement-openai-metadata
@@ -2873,9 +2880,9 @@ files:
   module: skill-improve-codebase-architecture
   output_id: improve-codebase-architecture-files:HTML-REPORT.md
   strategy: managed_replace
-  source_hash: sha256:1c61c536122ff294bb02328c0a44476d511c0b6c8c550160bfe99fc9ae26a8c8
-  rendered_hash: sha256:1c61c536122ff294bb02328c0a44476d511c0b6c8c550160bfe99fc9ae26a8c8
-  last_written_hash: sha256:1c61c536122ff294bb02328c0a44476d511c0b6c8c550160bfe99fc9ae26a8c8
+  source_hash: sha256:9ddb68414ac52da96794403d8c722340d45ee5cecdd0a4c3b609cd3ebe5190db
+  rendered_hash: sha256:9ddb68414ac52da96794403d8c722340d45ee5cecdd0a4c3b609cd3ebe5190db
+  last_written_hash: sha256:9ddb68414ac52da96794403d8c722340d45ee5cecdd0a4c3b609cd3ebe5190db
 - path: skills/improve-codebase-architecture/MATTPOCOCK-SKILLS-LICENSE.txt
   module: skill-improve-codebase-architecture
   output_id: improve-codebase-architecture-files:MATTPOCOCK-SKILLS-LICENSE.txt
@@ -2887,9 +2894,9 @@ files:
   module: skill-improve-codebase-architecture
   output_id: improve-codebase-architecture-skill
   strategy: managed_replace
-  source_hash: sha256:f1409e4aeded66a7d90751b525e356ada27330843a40466063ca17f85699f895
-  rendered_hash: sha256:d61ceadf3eaa7c490a8b45a55e0d81c696246714c807751ff6b5169e0b2fa884
-  last_written_hash: sha256:d61ceadf3eaa7c490a8b45a55e0d81c696246714c807751ff6b5169e0b2fa884
+  source_hash: sha256:2676ae6076a2027740a43de4022e60708c167a39291fd8f01fdb114ed5155cf8
+  rendered_hash: sha256:b8a2a2c68895551fcab194bba69bea7ddbe6085d813e0ea51f3abcf6e81dd059
+  last_written_hash: sha256:b8a2a2c68895551fcab194bba69bea7ddbe6085d813e0ea51f3abcf6e81dd059
 - path: skills/improve-codebase-architecture/agents/openai.yaml
   module: skill-improve-codebase-architecture
   output_id: improve-codebase-architecture-files:agents/openai.yaml
@@ -3069,9 +3076,9 @@ files:
   module: skill-portless-local-dev
   output_id: portless-local-dev-skill
   strategy: managed_replace
-  source_hash: sha256:819836c479c7674620def61b465e632440002e4db66e95bb01a95f1feaf76ea9
-  rendered_hash: sha256:688be2d571b3913771bc638f0d851dee7752f7b3f4da89131c310731e4422742
-  last_written_hash: sha256:688be2d571b3913771bc638f0d851dee7752f7b3f4da89131c310731e4422742
+  source_hash: sha256:24fd56aff924d77ad5c377cc1bc3585c253435d900c3a2c58d095a293ce3b8cd
+  rendered_hash: sha256:0eb9b8cd4c2672ad09ded892fe42f52d2d789f5e1ba875a172e4bc3ac2362166
+  last_written_hash: sha256:0eb9b8cd4c2672ad09ded892fe42f52d2d789f5e1ba875a172e4bc3ac2362166
 - path: skills/portless-local-dev/agents/openai.yaml
   module: skill-portless-local-dev
   output_id: portless-local-dev-files:agents/openai.yaml
@@ -3139,9 +3146,9 @@ files:
   module: skill-pstack
   output_id: pstack-files:README.md
   strategy: managed_replace
-  source_hash: sha256:c35f543c96e970360a7a57ef08af7dc4d123b02b93d91cb94b5f463052ba9b38
-  rendered_hash: sha256:c35f543c96e970360a7a57ef08af7dc4d123b02b93d91cb94b5f463052ba9b38
-  last_written_hash: sha256:c35f543c96e970360a7a57ef08af7dc4d123b02b93d91cb94b5f463052ba9b38
+  source_hash: sha256:d748ce1975d7055beb10d8c50af9801cd7c5867c94b597b51cce6650ef7fe688
+  rendered_hash: sha256:d748ce1975d7055beb10d8c50af9801cd7c5867c94b597b51cce6650ef7fe688
+  last_written_hash: sha256:d748ce1975d7055beb10d8c50af9801cd7c5867c94b597b51cce6650ef7fe688
 - path: skills/pstack/agents/comment-sicko.md
   module: skill-pstack
   output_id: pstack-files:agents/comment-sicko.md
@@ -3216,9 +3223,9 @@ files:
   module: skill-pstack
   output_id: pstack-files:docs/guide/09-make-it-yours.md
   strategy: managed_replace
-  source_hash: sha256:4df83ef7dc44364921a9663c7d426a1b4d0acab6a0490ef1769257b51b74e65a
-  rendered_hash: sha256:4df83ef7dc44364921a9663c7d426a1b4d0acab6a0490ef1769257b51b74e65a
-  last_written_hash: sha256:4df83ef7dc44364921a9663c7d426a1b4d0acab6a0490ef1769257b51b74e65a
+  source_hash: sha256:13b1a5d079d5d493f9e9ab97bf3461b7eacd882bdc848bcb75bfd3ae810ddd51
+  rendered_hash: sha256:13b1a5d079d5d493f9e9ab97bf3461b7eacd882bdc848bcb75bfd3ae810ddd51
+  last_written_hash: sha256:13b1a5d079d5d493f9e9ab97bf3461b7eacd882bdc848bcb75bfd3ae810ddd51
 - path: skills/pstack/docs/guide/10-recipes-and-pitfalls.md
   module: skill-pstack
   output_id: pstack-files:docs/guide/10-recipes-and-pitfalls.md
@@ -3541,13 +3548,27 @@ files:
   source_hash: sha256:3472eb4f73f92d401746b37e96e67b1d5ec3266dd2f2738a434dcae72a68e381
   rendered_hash: sha256:3472eb4f73f92d401746b37e96e67b1d5ec3266dd2f2738a434dcae72a68e381
   last_written_hash: sha256:3472eb4f73f92d401746b37e96e67b1d5ec3266dd2f2738a434dcae72a68e381
+- path: skills/pstack/skills/no-prose/SKILL.md
+  module: skill-pstack
+  output_id: pstack-files:skills/no-prose/SKILL.md
+  strategy: managed_replace
+  source_hash: sha256:95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070
+  rendered_hash: sha256:95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070
+  last_written_hash: sha256:95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070
+- path: skills/pstack/skills/no-prose/agents/openai.yaml
+  module: skill-pstack
+  output_id: pstack-files:skills/no-prose/agents/openai.yaml
+  strategy: managed_replace
+  source_hash: sha256:41f0e3faf7afce519e4506b58a90fc19668d6f4aae235f305273170516b8cba2
+  rendered_hash: sha256:41f0e3faf7afce519e4506b58a90fc19668d6f4aae235f305273170516b8cba2
+  last_written_hash: sha256:41f0e3faf7afce519e4506b58a90fc19668d6f4aae235f305273170516b8cba2
 - path: skills/pstack/skills/poteto-help/SKILL.md
   module: skill-pstack
   output_id: pstack-files:skills/poteto-help/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b
-  rendered_hash: sha256:44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b
-  last_written_hash: sha256:44de18df5fd7ff21673e9ea83cd00f20059c0c0248a0cfbdcbd8f469a50e145b
+  source_hash: sha256:6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412
+  rendered_hash: sha256:6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412
+  last_written_hash: sha256:6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412
 - path: skills/pstack/skills/poteto-help/agents/openai.yaml
   module: skill-pstack
   output_id: pstack-files:skills/poteto-help/agents/openai.yaml
@@ -3566,9 +3587,9 @@ files:
   module: skill-pstack
   output_id: pstack-files:skills/poteto-help/references/recipes.md
   strategy: managed_replace
-  source_hash: sha256:5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702
-  rendered_hash: sha256:5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702
-  last_written_hash: sha256:5323aca73a39a3b607c2bb22cd33551fe893563dfd4b104df838da010e9fc702
+  source_hash: sha256:2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce
+  rendered_hash: sha256:2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce
+  last_written_hash: sha256:2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce
 - path: skills/pstack/skills/poteto-mode/SKILL.md
   module: skill-pstack
   output_id: pstack-files:skills/poteto-mode/SKILL.md
@@ -3629,9 +3650,9 @@ files:
   module: skill-pstack
   output_id: pstack-files:skills/poteto-mode/playbooks/eval.md
   strategy: managed_replace
-  source_hash: sha256:369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68
-  rendered_hash: sha256:369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68
-  last_written_hash: sha256:369bfda8bf305fb57bf4cabada7862c41dc21f1dc0ad7993cfcd29d0a4d99a68
+  source_hash: sha256:196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f
+  rendered_hash: sha256:196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f
+  last_written_hash: sha256:196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f
 - path: skills/pstack/skills/poteto-mode/playbooks/feature.md
   module: skill-pstack
   output_id: pstack-files:skills/poteto-mode/playbooks/feature.md
@@ -4833,9 +4854,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:retro/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:2e3188f4ef7c53a21d82df20c9b59207a4a40c193a019a5c5a6cfd32d85b115d
-  rendered_hash: sha256:2e3188f4ef7c53a21d82df20c9b59207a4a40c193a019a5c5a6cfd32d85b115d
-  last_written_hash: sha256:2e3188f4ef7c53a21d82df20c9b59207a4a40c193a019a5c5a6cfd32d85b115d
+  source_hash: sha256:a7d2eb8eb9d2385d532aa1c550d9e5eafae0682bb578db32c4060e8d29797599
+  rendered_hash: sha256:a7d2eb8eb9d2385d532aa1c550d9e5eafae0682bb578db32c4060e8d29797599
+  last_written_hash: sha256:a7d2eb8eb9d2385d532aa1c550d9e5eafae0682bb578db32c4060e8d29797599
 - path: skills/retro/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:retro/agents/openai.yaml
@@ -4868,9 +4889,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:setup-matt-pocock-skills/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:9ea5c2766cb25b351d0886fa16d5063fd822d4e00b9f840fd231c5e6579650df
-  rendered_hash: sha256:9ea5c2766cb25b351d0886fa16d5063fd822d4e00b9f840fd231c5e6579650df
-  last_written_hash: sha256:9ea5c2766cb25b351d0886fa16d5063fd822d4e00b9f840fd231c5e6579650df
+  source_hash: sha256:8d9e565b6941d4862b86d85dda2c527badbe35f712ea6cb91863240276b30ce5
+  rendered_hash: sha256:8d9e565b6941d4862b86d85dda2c527badbe35f712ea6cb91863240276b30ce5
+  last_written_hash: sha256:8d9e565b6941d4862b86d85dda2c527badbe35f712ea6cb91863240276b30ce5
 - path: skills/setup-matt-pocock-skills/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:setup-matt-pocock-skills/agents/openai.yaml
@@ -4889,23 +4910,23 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:setup-matt-pocock-skills/issue-tracker-github.md
   strategy: managed_replace
-  source_hash: sha256:466b3bc90a65faf5cc0a60f35fe8fba2d86ae910ff47f21e1585b319b891169f
-  rendered_hash: sha256:466b3bc90a65faf5cc0a60f35fe8fba2d86ae910ff47f21e1585b319b891169f
-  last_written_hash: sha256:466b3bc90a65faf5cc0a60f35fe8fba2d86ae910ff47f21e1585b319b891169f
+  source_hash: sha256:5492aeda5b86308dab92f88f9b3751b75fc686fd4ee0269deff3422f61c8db1f
+  rendered_hash: sha256:5492aeda5b86308dab92f88f9b3751b75fc686fd4ee0269deff3422f61c8db1f
+  last_written_hash: sha256:5492aeda5b86308dab92f88f9b3751b75fc686fd4ee0269deff3422f61c8db1f
 - path: skills/setup-matt-pocock-skills/issue-tracker-gitlab.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:setup-matt-pocock-skills/issue-tracker-gitlab.md
   strategy: managed_replace
-  source_hash: sha256:22134608c55e3686b2c11071ef7fa98a7b3120998f06b52b7048c271f9610475
-  rendered_hash: sha256:22134608c55e3686b2c11071ef7fa98a7b3120998f06b52b7048c271f9610475
-  last_written_hash: sha256:22134608c55e3686b2c11071ef7fa98a7b3120998f06b52b7048c271f9610475
+  source_hash: sha256:6b103a51637d9e4cc79a15e90a084d708d675e2c27105aca231dbca1db1708ea
+  rendered_hash: sha256:6b103a51637d9e4cc79a15e90a084d708d675e2c27105aca231dbca1db1708ea
+  last_written_hash: sha256:6b103a51637d9e4cc79a15e90a084d708d675e2c27105aca231dbca1db1708ea
 - path: skills/setup-matt-pocock-skills/issue-tracker-local.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:setup-matt-pocock-skills/issue-tracker-local.md
   strategy: managed_replace
-  source_hash: sha256:8837603bbe04bb6394ffa28551da29fdf44d8b60f73917e34f3c9a37d8b08e2f
-  rendered_hash: sha256:8837603bbe04bb6394ffa28551da29fdf44d8b60f73917e34f3c9a37d8b08e2f
-  last_written_hash: sha256:8837603bbe04bb6394ffa28551da29fdf44d8b60f73917e34f3c9a37d8b08e2f
+  source_hash: sha256:0a4c80a8fa8016f19066b2eb5aa74c96aa1c20573c0648fbf0835208932f5acd
+  rendered_hash: sha256:0a4c80a8fa8016f19066b2eb5aa74c96aa1c20573c0648fbf0835208932f5acd
+  last_written_hash: sha256:0a4c80a8fa8016f19066b2eb5aa74c96aa1c20573c0648fbf0835208932f5acd
 - path: skills/setup-matt-pocock-skills/triage-labels.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:setup-matt-pocock-skills/triage-labels.md
@@ -4924,9 +4945,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: tdd-skill
   strategy: managed_replace
-  source_hash: sha256:248085f48a26188b1f51e3aaf3c5faea6e871562d99d998777659b6eb74358fe
-  rendered_hash: sha256:9c491ce2f86edddac710491a269408f3e2ec5b540d6801a6a29b4baa8a27703b
-  last_written_hash: sha256:9c491ce2f86edddac710491a269408f3e2ec5b540d6801a6a29b4baa8a27703b
+  source_hash: sha256:0d8e1d080a47afd87a8ebaaae9983fc8e3e023e79c3fe363fbf5dc4fd0632eaa
+  rendered_hash: sha256:1b2671f6be948e6c1de1207f108d9ad199c1c23d85afe72db27fb787b588bb3c
+  last_written_hash: sha256:1b2671f6be948e6c1de1207f108d9ad199c1c23d85afe72db27fb787b588bb3c
 - path: skills/tdd/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:tdd/agents/openai.yaml
@@ -4948,13 +4969,6 @@ files:
   source_hash: sha256:27d6b48e90fffb193484b2a1c1a0b13acb798a7a6f241290ec617a9a938f263f
   rendered_hash: sha256:27d6b48e90fffb193484b2a1c1a0b13acb798a7a6f241290ec617a9a938f263f
   last_written_hash: sha256:27d6b48e90fffb193484b2a1c1a0b13acb798a7a6f241290ec617a9a938f263f
-- path: skills/teach/GLOSSARY-FORMAT.md
-  module: skill-mattpocock-engineering
-  output_id: mattpocock-skill-files:teach/GLOSSARY-FORMAT.md
-  strategy: managed_replace
-  source_hash: sha256:1c989e84d599b457b8392d976bf0ae4998965627e4edfa3690109f10a5a7cacf
-  rendered_hash: sha256:1c989e84d599b457b8392d976bf0ae4998965627e4edfa3690109f10a5a7cacf
-  last_written_hash: sha256:1c989e84d599b457b8392d976bf0ae4998965627e4edfa3690109f10a5a7cacf
 - path: skills/teach/LEARNING-RECORD-FORMAT.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:teach/LEARNING-RECORD-FORMAT.md
@@ -4980,9 +4994,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:teach/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:f077262460bbc2fb03d1955ba6a03532d644d51722f9feea9074ee100eaa6486
-  rendered_hash: sha256:f077262460bbc2fb03d1955ba6a03532d644d51722f9feea9074ee100eaa6486
-  last_written_hash: sha256:f077262460bbc2fb03d1955ba6a03532d644d51722f9feea9074ee100eaa6486
+  source_hash: sha256:a9737d2e001781847aa957d3c35e651f483a9aa6ac9918b5f7fc60f16328b723
+  rendered_hash: sha256:a9737d2e001781847aa957d3c35e651f483a9aa6ac9918b5f7fc60f16328b723
+  last_written_hash: sha256:a9737d2e001781847aa957d3c35e651f483a9aa6ac9918b5f7fc60f16328b723
 - path: skills/teach/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:teach/agents/openai.yaml
@@ -5050,9 +5064,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: to-tickets-skill
   strategy: managed_replace
-  source_hash: sha256:c72bdd5a74eee4a6d89e4b5e93beba56e366078eada5ff9d89c041b686441a12
-  rendered_hash: sha256:dc3adaa88ac8ff888651ae4a9276209ca11d8e94637623dc06033e36135bb560
-  last_written_hash: sha256:dc3adaa88ac8ff888651ae4a9276209ca11d8e94637623dc06033e36135bb560
+  source_hash: sha256:759f7262b24d764bd3be74184144244050981fab864971dc6e6f4ce3cc890052
+  rendered_hash: sha256:112ac6ff812ba79d4f28ade78d9353174f6c971eec70f35a9eed71c289022311
+  last_written_hash: sha256:112ac6ff812ba79d4f28ade78d9353174f6c971eec70f35a9eed71c289022311
 - path: skills/to-tickets/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: to-tickets-openai-metadata
@@ -5106,9 +5120,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:wayfinder/SKILL.md
   strategy: managed_replace
-  source_hash: sha256:e5342618220108d938c8df4265ea7cd1846fd08b8c995548d4a4a7b97c68bef8
-  rendered_hash: sha256:e5342618220108d938c8df4265ea7cd1846fd08b8c995548d4a4a7b97c68bef8
-  last_written_hash: sha256:e5342618220108d938c8df4265ea7cd1846fd08b8c995548d4a4a7b97c68bef8
+  source_hash: sha256:3530764cd73573343c60b306cc391246640d27b1b4881d59a830db18c5a8aeea
+  rendered_hash: sha256:3530764cd73573343c60b306cc391246640d27b1b4881d59a830db18c5a8aeea
+  last_written_hash: sha256:3530764cd73573343c60b306cc391246640d27b1b4881d59a830db18c5a8aeea
 - path: skills/wayfinder/agents/openai.yaml
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:wayfinder/agents/openai.yaml
@@ -5134,9 +5148,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:wizard/template.sh
   strategy: managed_replace
-  source_hash: sha256:32e8f2bd8c60bdd02ca6dc9f02c3675e8c68a0a440a04894c764fedc7eb787ea
-  rendered_hash: sha256:32e8f2bd8c60bdd02ca6dc9f02c3675e8c68a0a440a04894c764fedc7eb787ea
-  last_written_hash: sha256:32e8f2bd8c60bdd02ca6dc9f02c3675e8c68a0a440a04894c764fedc7eb787ea
+  source_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
+  rendered_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
+  last_written_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
 - path: skills/writing-for-agents/SKILL-MECHANICS.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:writing-for-agents/SKILL-MECHANICS.md
@@ -5200,6 +5214,6 @@ files:
   source_hash: sha256:652195dc9dba9733d0632920ee69e34fb2c2083a9bae6b56f5fbbc5bbe864d46
   rendered_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
   last_written_hash: sha256:d807cec4c011f312c7da03fd2599f1a1173ddfcf54359e958329f87b48ee2089
-last_synced: '2026-12-16T10:07:57.802731+00:00'
+last_synced: '2026-12-23T04:13:35.183166+00:00'
 source_content_version: 2.3.2
 agentphilosophy_version: 2.3.2
