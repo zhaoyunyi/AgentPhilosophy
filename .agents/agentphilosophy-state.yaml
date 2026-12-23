@@ -1,7 +1,7 @@
 schema_version: 1
 source: central-source
-source_revision: jj:ywkxntszvwklzrsmosynxxyumzvtwmrx
-source_tree_hash: sha256:a4022bfaa1384032ee7f9297240d433a9011cade5956421788af1ed4a57fc2e3
+source_revision: jj:kqlqrrymtlmmnwporoounpspxzuykzqw
+source_tree_hash: sha256:0f91b54b3c2fa9b6586eacb94dc076a2ca09d5318b994004338eff191576bdf0
 modules:
   openspec-skills: 1.1.0
   jj-conventions: 1.1.1
@@ -158,9 +158,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:diagnosing-bugs/scripts/hitl-loop.template.sh
   strategy: managed_replace
-  source_hash: sha256:0b857d5fb2b240c6f123c9632054d1d2504901faafe67412d960389749713107
-  rendered_hash: sha256:0b857d5fb2b240c6f123c9632054d1d2504901faafe67412d960389749713107
-  last_written_hash: sha256:0b857d5fb2b240c6f123c9632054d1d2504901faafe67412d960389749713107
+  source_hash: sha256:68e469e41098e72f3c365c571b8c84f96ab5c8ed973d7740b5be0a02c613cde6
+  rendered_hash: sha256:68e469e41098e72f3c365c571b8c84f96ab5c8ed973d7740b5be0a02c613cde6
+  last_written_hash: sha256:68e469e41098e72f3c365c571b8c84f96ab5c8ed973d7740b5be0a02c613cde6
 - path: .agents/skills/domain-modeling/ADR-FORMAT.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:domain-modeling/ADR-FORMAT.md
@@ -417,9 +417,9 @@ files:
   module: skill-optimize-build-pipeline
   output_id: optimize-build-pipeline-codex-files:scripts/analyze_timeline.py
   strategy: managed_replace
-  source_hash: sha256:2f0e7ec63a834c480e32277354722af6edc4250d8c9a933cdd7f24d6361bb324
-  rendered_hash: sha256:2f0e7ec63a834c480e32277354722af6edc4250d8c9a933cdd7f24d6361bb324
-  last_written_hash: sha256:2f0e7ec63a834c480e32277354722af6edc4250d8c9a933cdd7f24d6361bb324
+  source_hash: sha256:76461b51d9ab5380ffc1222ae9e24a5df0b2f6aa104b4af0306c0ea7c3075561
+  rendered_hash: sha256:76461b51d9ab5380ffc1222ae9e24a5df0b2f6aa104b4af0306c0ea7c3075561
+  last_written_hash: sha256:76461b51d9ab5380ffc1222ae9e24a5df0b2f6aa104b4af0306c0ea7c3075561
 - path: .agents/skills/optimize-build-pipeline/scripts/compare_test_runs.py
   module: skill-optimize-build-pipeline
   output_id: optimize-build-pipeline-codex-files:scripts/compare_test_runs.py
@@ -452,9 +452,9 @@ files:
   module: skill-orchestrate-grok-cli
   output_id: orchestrate-grok-cli-codex-files:scripts/grok-stop-hook.sh
   strategy: managed_replace
-  source_hash: sha256:f51c0223241c1c997f1fc5d125bce8b4919275e5ce60eaf354ac15b832e94110
-  rendered_hash: sha256:f51c0223241c1c997f1fc5d125bce8b4919275e5ce60eaf354ac15b832e94110
-  last_written_hash: sha256:f51c0223241c1c997f1fc5d125bce8b4919275e5ce60eaf354ac15b832e94110
+  source_hash: sha256:cb367290aad9d33d4c9452ca829277a819e653dffc8dc5e561e9d399103ab87e
+  rendered_hash: sha256:cb367290aad9d33d4c9452ca829277a819e653dffc8dc5e561e9d399103ab87e
+  last_written_hash: sha256:cb367290aad9d33d4c9452ca829277a819e653dffc8dc5e561e9d399103ab87e
 - path: .agents/skills/philosophy-extraction/SKILL.md
   module: skill-philosophy-extraction
   output_id: philosophy-extraction-codex-skill
@@ -2517,9 +2517,9 @@ files:
   module: skill-verify-agentphilosophy-sync
   output_id: verify-agentphilosophy-sync-codex-files:control-sync
   strategy: managed_replace
-  source_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
-  rendered_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
-  last_written_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
+  source_hash: sha256:bd7413aa9b07537880e36e7d034909658881523a0b13d18a37dc7972ab613684
+  rendered_hash: sha256:bd7413aa9b07537880e36e7d034909658881523a0b13d18a37dc7972ab613684
+  last_written_hash: sha256:bd7413aa9b07537880e36e7d034909658881523a0b13d18a37dc7972ab613684
 - path: .agents/skills/verify-agentphilosophy-sync/features/README.md
   module: skill-verify-agentphilosophy-sync
   output_id: verify-agentphilosophy-sync-codex-files:features/README.md
@@ -2608,9 +2608,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:wizard/template.sh
   strategy: managed_replace
-  source_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
-  rendered_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
-  last_written_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
+  source_hash: sha256:4b3b2f206a7620decc3a4743d5bd02fa2067af2be93cdd46857285f0abf6296a
+  rendered_hash: sha256:4b3b2f206a7620decc3a4743d5bd02fa2067af2be93cdd46857285f0abf6296a
+  last_written_hash: sha256:4b3b2f206a7620decc3a4743d5bd02fa2067af2be93cdd46857285f0abf6296a
 - path: .agents/skills/writing-for-agents/SKILL-MECHANICS.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-codex-skill-files:writing-for-agents/SKILL-MECHANICS.md
@@ -2825,9 +2825,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:diagnosing-bugs/scripts/hitl-loop.template.sh
   strategy: managed_replace
-  source_hash: sha256:0b857d5fb2b240c6f123c9632054d1d2504901faafe67412d960389749713107
-  rendered_hash: sha256:0b857d5fb2b240c6f123c9632054d1d2504901faafe67412d960389749713107
-  last_written_hash: sha256:0b857d5fb2b240c6f123c9632054d1d2504901faafe67412d960389749713107
+  source_hash: sha256:68e469e41098e72f3c365c571b8c84f96ab5c8ed973d7740b5be0a02c613cde6
+  rendered_hash: sha256:68e469e41098e72f3c365c571b8c84f96ab5c8ed973d7740b5be0a02c613cde6
+  last_written_hash: sha256:68e469e41098e72f3c365c571b8c84f96ab5c8ed973d7740b5be0a02c613cde6
 - path: skills/domain-modeling/ADR-FORMAT.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:domain-modeling/ADR-FORMAT.md
@@ -3084,9 +3084,9 @@ files:
   module: skill-optimize-build-pipeline
   output_id: optimize-build-pipeline-files:scripts/analyze_timeline.py
   strategy: managed_replace
-  source_hash: sha256:2f0e7ec63a834c480e32277354722af6edc4250d8c9a933cdd7f24d6361bb324
-  rendered_hash: sha256:2f0e7ec63a834c480e32277354722af6edc4250d8c9a933cdd7f24d6361bb324
-  last_written_hash: sha256:2f0e7ec63a834c480e32277354722af6edc4250d8c9a933cdd7f24d6361bb324
+  source_hash: sha256:76461b51d9ab5380ffc1222ae9e24a5df0b2f6aa104b4af0306c0ea7c3075561
+  rendered_hash: sha256:76461b51d9ab5380ffc1222ae9e24a5df0b2f6aa104b4af0306c0ea7c3075561
+  last_written_hash: sha256:76461b51d9ab5380ffc1222ae9e24a5df0b2f6aa104b4af0306c0ea7c3075561
 - path: skills/optimize-build-pipeline/scripts/compare_test_runs.py
   module: skill-optimize-build-pipeline
   output_id: optimize-build-pipeline-files:scripts/compare_test_runs.py
@@ -3119,9 +3119,9 @@ files:
   module: skill-orchestrate-grok-cli
   output_id: orchestrate-grok-cli-files:scripts/grok-stop-hook.sh
   strategy: managed_replace
-  source_hash: sha256:f51c0223241c1c997f1fc5d125bce8b4919275e5ce60eaf354ac15b832e94110
-  rendered_hash: sha256:f51c0223241c1c997f1fc5d125bce8b4919275e5ce60eaf354ac15b832e94110
-  last_written_hash: sha256:f51c0223241c1c997f1fc5d125bce8b4919275e5ce60eaf354ac15b832e94110
+  source_hash: sha256:cb367290aad9d33d4c9452ca829277a819e653dffc8dc5e561e9d399103ab87e
+  rendered_hash: sha256:cb367290aad9d33d4c9452ca829277a819e653dffc8dc5e561e9d399103ab87e
+  last_written_hash: sha256:cb367290aad9d33d4c9452ca829277a819e653dffc8dc5e561e9d399103ab87e
 - path: skills/philosophy-extraction/SKILL.md
   module: skill-philosophy-extraction
   output_id: philosophy-extraction-skill
@@ -5184,9 +5184,9 @@ files:
   module: skill-verify-agentphilosophy-sync
   output_id: verify-agentphilosophy-sync-files:control-sync
   strategy: managed_replace
-  source_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
-  rendered_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
-  last_written_hash: sha256:e7ad5ede613292be095349c8c2f53c11cf8956744bfbba636df2d0cad2575656
+  source_hash: sha256:bd7413aa9b07537880e36e7d034909658881523a0b13d18a37dc7972ab613684
+  rendered_hash: sha256:bd7413aa9b07537880e36e7d034909658881523a0b13d18a37dc7972ab613684
+  last_written_hash: sha256:bd7413aa9b07537880e36e7d034909658881523a0b13d18a37dc7972ab613684
 - path: skills/verify-agentphilosophy-sync/features/README.md
   module: skill-verify-agentphilosophy-sync
   output_id: verify-agentphilosophy-sync-files:features/README.md
@@ -5275,9 +5275,9 @@ files:
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:wizard/template.sh
   strategy: managed_replace
-  source_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
-  rendered_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
-  last_written_hash: sha256:d8464b580362ca32fc88d7f23960b4845c321ac2598c0b1770b2cf05abf608da
+  source_hash: sha256:4b3b2f206a7620decc3a4743d5bd02fa2067af2be93cdd46857285f0abf6296a
+  rendered_hash: sha256:4b3b2f206a7620decc3a4743d5bd02fa2067af2be93cdd46857285f0abf6296a
+  last_written_hash: sha256:4b3b2f206a7620decc3a4743d5bd02fa2067af2be93cdd46857285f0abf6296a
 - path: skills/writing-for-agents/SKILL-MECHANICS.md
   module: skill-mattpocock-engineering
   output_id: mattpocock-skill-files:writing-for-agents/SKILL-MECHANICS.md
@@ -5341,6 +5341,6 @@ files:
   source_hash: sha256:efb9b45b1761ecdb4b3ac6a371ae11b862fade5d0e6ead9a0167a1be123854e6
   rendered_hash: sha256:af66c1f9240d9a06fcc1e80a62c7c405dd6840dbfff1d663c91e1f9318ff1cb9
   last_written_hash: sha256:af66c1f9240d9a06fcc1e80a62c7c405dd6840dbfff1d663c91e1f9318ff1cb9
-last_synced: '2026-12-23T09:41:43.888810+00:00'
+last_synced: '2026-12-23T10:34:14.672316+00:00'
 source_content_version: 2.5.0
 agentphilosophy_version: 2.5.0

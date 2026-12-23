@@ -90,7 +90,9 @@ verify_owned() {
   jq -e --arg command "$hook_command" \
     '.hooks.Stop[0].hooks[0].type == "command" and .hooks.Stop[0].hooks[0].command == $command' \
     "$config_path" >/dev/null || fail "hook 配置不属于本次安装或内容已漂移"
-  grep -Fq "# $owner_marker" "$handler_path" || fail "hook handler 不属于本次安装或内容已漂移"
+  grep -Fq "owner_marker='$owner_marker'" "$handler_path" \
+    || grep -Fq "# $owner_marker" "$handler_path" \
+    || fail "hook handler 不属于本次安装或内容已漂移"
 }
 
 case "$action" in
@@ -101,8 +103,8 @@ case "$action" in
 
     apply_handler_patch="$(cat <<EOF
 #!/usr/bin/env bash
-# $owner_marker
 set -euo pipefail
+owner_marker='$owner_marker'
 
 [[ \$# -eq 1 ]] || exit 2
 event_log="\$1"

@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Wizard 固定库。复制模板后只修改 STAGES 标记以下区域。
 set -euo pipefail
 
 if [[ -t 1 ]] && command -v tput >/dev/null 2>&1 && [[ "$(tput colors 2>/dev/null || echo 0)" -ge 8 ]]; then
@@ -162,8 +161,7 @@ finish() {
   printf '\n'
 }
 
-# STAGES：复制模板后，只修改本标记以下区域，并使 TOTAL_STAGES 与 stage 数量一致。
-# 所有 stage 都放入 run_wizard；bash 会先解析完整文件，再开始第一次询问。
+# STAGES
 run_wizard() {
   TOTAL_STAGES=1
   banner "示例配置向导"

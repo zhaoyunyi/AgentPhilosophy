@@ -132,7 +132,7 @@ def escape_markdown(value: object) -> str:
     return str(value).replace("|", "\\|").replace("\n", " ")
 
 
-def render_markdown(summary: dict[str, object]) -> str:
+def render_markdown(summary: dict[str, object], stages: list[Stage]) -> str:
     lines = [
         "# 构建时间线摘要",
         "",
@@ -147,11 +147,11 @@ def render_markdown(summary: dict[str, object]) -> str:
         "| 阶段 | lane | category | start | end | 耗时 | status |",
         "|---|---|---|---:|---:|---:|---|",
     ]
-    for stage in summary["stages"]:  # type: ignore[index]
+    for stage in stages:
         lines.append(
-            "| {stage} | {lane} | {category} | {start_epoch} | {end_epoch} | {duration_seconds} | {status} |".format(
-                **{key: escape_markdown(value) for key, value in stage.items()}
-            )
+            f"| {escape_markdown(stage.stage)} | {escape_markdown(stage.lane)} | "
+            f"{escape_markdown(stage.category)} | {stage.start_epoch} | {stage.end_epoch} | "
+            f"{stage.duration_seconds} | {escape_markdown(stage.status)} |"
         )
     return "\n".join(lines) + "\n"
 
@@ -173,7 +173,7 @@ def main() -> int:
     if args.format == "json":
         print(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True))
     else:
-        print(render_markdown(summary), end="")
+        print(render_markdown(summary, stages), end="")
 
     if args.require_passed and any(stage.status != "passed" for stage in stages):
         return 1

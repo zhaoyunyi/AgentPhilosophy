@@ -1,5 +1,4 @@
 #!/usr/bin/env bash
-# Drive agentphilosophy-sync against an isolated temp project.
 set -euo pipefail
 
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
