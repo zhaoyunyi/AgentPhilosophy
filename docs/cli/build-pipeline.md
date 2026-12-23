@@ -1,6 +1,6 @@
 ## 十四、构建流水线调优 skill
 
-当前中央源默认 preset 包含 `skill-optimize-build-pipeline`（模块版本1.1.0）。它会把完整 Skill、测量合同、优化决策手册和
+当前中央源默认 preset 包含 `skill-optimize-build-pipeline`（模块版本 1.1.1）。它会把完整 Skill、测量合同、优化决策手册和
 时间线/测试清单比较器，以及集成测试、Runner缓存和完整案例参考同步到：
 
 ```text

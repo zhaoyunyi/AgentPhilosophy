@@ -129,7 +129,7 @@ def test_updated_external_skill_modules_lock_reviewed_upstream_revisions() -> No
             "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         ),
         "skill-mattpocock-engineering": (
-            "2.2.0",
+            "2.2.1",
             "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         ),
         "skill-ponytail": ("2.0.1", "4b36f09c2754e7663f93afe1ee8b79b684e59356"),

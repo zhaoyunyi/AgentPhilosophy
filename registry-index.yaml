@@ -294,17 +294,35 @@ packages:
   treeDigest: sha256:7db1dd916cf0604c77b4795dbc0ad3baaaef6dfb7f88517afdb4d9250b3b4761
   artifact: artifacts/agentphilosophy/skill-mattpocock-engineering/2.2.0.tar.gz
   visibility: public
+- id: agentphilosophy/skill-mattpocock-engineering
+  version: 2.2.1
+  kind: package
+  treeDigest: sha256:8e671cc0fed37967c0cc7242d16aad8f3177026d38ed410edc4090c61d469d80
+  artifact: artifacts/agentphilosophy/skill-mattpocock-engineering/2.2.1.tar.gz
+  visibility: public
 - id: agentphilosophy/skill-optimize-build-pipeline
   version: 1.1.0
   kind: package
   treeDigest: sha256:8026e99ff729b21ebd54111ba5f7c1dfa62adc559c771e7ca775d93b5bfa92b1
   artifact: artifacts/agentphilosophy/skill-optimize-build-pipeline/1.1.0.tar.gz
   visibility: public
+- id: agentphilosophy/skill-optimize-build-pipeline
+  version: 1.1.1
+  kind: package
+  treeDigest: sha256:5a0184b4479aad7d3df82fa74349fde15ff8b276d6b5703f30c531d69c3458ce
+  artifact: artifacts/agentphilosophy/skill-optimize-build-pipeline/1.1.1.tar.gz
+  visibility: public
 - id: agentphilosophy/skill-orchestrate-grok-cli
   version: 1.0.0
   kind: package
   treeDigest: sha256:3f96a359f32477878448971d900a488025ea5ffd26ac1a949f909f9222f117b4
   artifact: artifacts/agentphilosophy/skill-orchestrate-grok-cli/1.0.0.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-orchestrate-grok-cli
+  version: 1.0.1
+  kind: package
+  treeDigest: sha256:d23241f040506622f9a3ef245472008f772e38f10519435579494801115c472f
+  artifact: artifacts/agentphilosophy/skill-orchestrate-grok-cli/1.0.1.tar.gz
   visibility: public
 - id: agentphilosophy/skill-philosophy-extraction
   version: 1.1.0
@@ -419,6 +437,12 @@ packages:
   kind: package
   treeDigest: sha256:265974fa02d7151c86501c85b6705c3e31507dc140bc61d3770159871de4329d
   artifact: artifacts/agentphilosophy/skill-verify-agentphilosophy-sync/1.0.0.tar.gz
+  visibility: public
+- id: agentphilosophy/skill-verify-agentphilosophy-sync
+  version: 1.0.1
+  kind: package
+  treeDigest: sha256:df544afd4fcf98f35a97540411271c53d3d5a773b1274ab26ecca6da15c05bca
+  artifact: artifacts/agentphilosophy/skill-verify-agentphilosophy-sync/1.0.1.tar.gz
   visibility: public
 - id: agentphilosophy/spec-architecture
   version: 1.0.0

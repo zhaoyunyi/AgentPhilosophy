@@ -73,19 +73,19 @@ def test_user_keeps_central_source_verify_skill_on_the_orchestrator_checkout() -
     """user Given AgentPhilosophy 中央源，When 查看本仓配置与模块，Then 已选择验证同步 CLI 的技能。"""
     module = read_yaml(SOURCE / "modules" / MODULE_NAME / "module.yaml")
     assert module["name"] == MODULE_NAME
-    assert module["version"] == "1.0.0"
+    assert module["version"] == "1.0.1"
     assert module["provides"] == [f"skill:{SKILL_NAME}"]
     catalog = read_yaml(SOURCE / "catalog.yaml")
     assert MODULE_NAME in {item["name"] for item in catalog["modules"]}
     root_config = read_yaml(SOURCE / ".agentphilosophy.yaml")
     assert MODULE_NAME in root_config["modules"]
     published = read_yaml(
-        SOURCE / "packages" / "agentphilosophy" / MODULE_NAME / "1.0.0" / "package.yaml"
+        SOURCE / "packages" / "agentphilosophy" / MODULE_NAME / "1.0.1" / "package.yaml"
     )
     assert published["id"] == f"agentphilosophy/{MODULE_NAME}"
-    assert published["version"] == "1.0.0"
+    assert published["version"] == "1.0.1"
     index = read_yaml(SOURCE / "registry-index.yaml")
     assert any(
-        item["id"] == f"agentphilosophy/{MODULE_NAME}" and item["version"] == "1.0.0"
+        item["id"] == f"agentphilosophy/{MODULE_NAME}" and item["version"] == "1.0.1"
         for item in index["packages"]
     )

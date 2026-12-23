@@ -1,7 +1,7 @@
 schema_version: 1
 source: central-source
-source_revision: jj:kqlqrrymtlmmnwporoounpspxzuykzqw
-source_tree_hash: sha256:0f91b54b3c2fa9b6586eacb94dc076a2ca09d5318b994004338eff191576bdf0
+source_revision: jj:vzpwpxkowswurkwvvyxpurxnqqlrruoo
+source_tree_hash: sha256:cde789de629b59205253c10fab22d926809ed3dfb58066b267a28bf2aa292d73
 modules:
   openspec-skills: 1.1.0
   jj-conventions: 1.1.1
@@ -16,19 +16,19 @@ modules:
   spec-product-copy: 1.4.0
   spec-architecture: 1.0.0
   skill-agentphilosophy-sync: 1.2.0
-  skill-verify-agentphilosophy-sync: 1.0.0
+  skill-verify-agentphilosophy-sync: 1.0.1
   skill-jj-management: 1.2.0
   skill-target-jj: 1.1.0
   skill-coding-standards: 1.2.1
   skill-repo-management: 1.3.1
   skill-loop-check: 1.0.2
   skill-code-review-graph: 2.1.0
-  skill-optimize-build-pipeline: 1.1.0
+  skill-optimize-build-pipeline: 1.1.1
   skill-test-suite-pruning: 1.1.0
-  skill-orchestrate-grok-cli: 1.0.0
+  skill-orchestrate-grok-cli: 1.0.1
   skill-reverse-skill: 1.2.0
   skill-improve-codebase-architecture: 2.2.0
-  skill-mattpocock-engineering: 2.2.0
+  skill-mattpocock-engineering: 2.2.1
   skill-portless-local-dev: 1.8.0
   skill-pstack: 1.1.0
   aphilosophy: 1.7.0
@@ -5341,6 +5341,6 @@ files:
   source_hash: sha256:efb9b45b1761ecdb4b3ac6a371ae11b862fade5d0e6ead9a0167a1be123854e6
   rendered_hash: sha256:af66c1f9240d9a06fcc1e80a62c7c405dd6840dbfff1d663c91e1f9318ff1cb9
   last_written_hash: sha256:af66c1f9240d9a06fcc1e80a62c7c405dd6840dbfff1d663c91e1f9318ff1cb9
-last_synced: '2026-12-23T10:34:14.672316+00:00'
+last_synced: '2026-12-23T11:34:17.529351+00:00'
 source_content_version: 2.5.0
 agentphilosophy_version: 2.5.0
