@@ -54,7 +54,7 @@ def test_release_smoke_script_checks_installed_cli_and_state_versions() -> None:
     assert '! grep -q "skill-ponytail" "$target/.agentphilosophy.yaml"' in content
     assert 'grep -q "选择合适的模型与推理强度" "$target/AGENTS.md"' in content
     assert 'superpowers_target="$smoke_root/project-with-superpowers"' in content
-    assert "当前项目参考 Superpowers \\`7.0.2\\`" in content
+    assert "当前项目参考 Superpowers \\`7.1.0\\`" in content
     assert "~/.agents/skills/superpowers" in content
     assert 'ponytail_target="$smoke_root/project-with-ponytail"' in content
     assert "skill-ponytail" in content

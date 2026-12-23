@@ -120,23 +120,23 @@ def test_updated_external_skill_modules_lock_reviewed_upstream_revisions() -> No
     root = Path(__file__).resolve().parents[1]
     expected = {
         "skill-code-review-graph": (
-            "2.0.0",
-            "b3f1285965a1337b3821e4423da03b65d70ee423",
-        ),
-        "skill-code-review": ("1.3.0", "5863806dd4e15c63174bee4e7515a4256792ecfa"),
-        "skill-improve-codebase-architecture": (
             "2.1.0",
-            "5863806dd4e15c63174bee4e7515a4256792ecfa",
+            "e44a4ac48cf35e18bf71fc1efb2837f675b182e5",
+        ),
+        "skill-code-review": ("1.4.0", "6634aff3416b6cd9cc6ac825ab68349096ff35eb"),
+        "skill-improve-codebase-architecture": (
+            "2.2.0",
+            "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         ),
         "skill-mattpocock-engineering": (
-            "2.1.0",
-            "5863806dd4e15c63174bee4e7515a4256792ecfa",
+            "2.2.0",
+            "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
         ),
-        "skill-ponytail": ("2.0.0", "7801d061243d7b753bad0e0b3c057cd250b11755"),
-        "skill-portless-local-dev": ("1.7.0", "6c8b988f98abfc60095d08041ffef789ef89cc83"),
-        "skill-pstack": ("1.0.3", "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9"),
+        "skill-ponytail": ("2.0.1", "4b36f09c2754e7663f93afe1ee8b79b684e59356"),
+        "skill-portless-local-dev": ("1.8.0", "c67c4220f8e0442144f8f52470b79ed675e16d31"),
+        "skill-pstack": ("1.1.0", "48669ee2546d78385e7ef9373fa389050f03b910"),
         "skill-reverse-skill": ("1.2.0", "9c28c6ca1062a1a076e28baf40f241dbb4cf5dc2"),
-        "superpowers-system": ("7.0.3", "22f0b463e7a5e579904dd6211a520321035526f7"),
+        "superpowers-system": ("7.1.0", "522986dabe61efd8bee711a6ffe30df679cf6195"),
     }
 
     for module_name, (version, revision) in expected.items():

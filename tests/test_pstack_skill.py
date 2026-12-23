@@ -11,7 +11,7 @@ MODULE_NAME = "skill-pstack"
 MODULE_ROOT = ROOT / "modules" / MODULE_NAME
 FILES_ROOT = MODULE_ROOT / "files"
 SKILLS_ROOT = FILES_ROOT / "skills"
-UPSTREAM_REVISION = "43fc4fd50d73f4f32cca95cf8563a4c7b24b80c9"
+UPSTREAM_REVISION = "48669ee2546d78385e7ef9373fa389050f03b910"
 ENTRY_SKILL = "poteto-mode"
 
 
@@ -22,7 +22,7 @@ def _skill_dirs() -> list[Path]:
 def test_pstack_skills_pass_skill_contract_validation(validate_skill_contract) -> None:
     """user Given 中央源分发 pstack，When 检查每个技能合同，Then 名称、描述和显式调用策略都有效。"""
     dirs = _skill_dirs()
-    assert len(dirs) == 59
+    assert len(dirs) == 60
     for skill_dir in dirs:
         validate_skill_contract(skill_dir, skill_dir.name)
         text = (skill_dir / "SKILL.md").read_text(encoding="utf-8")
@@ -43,12 +43,12 @@ def test_pstack_skills_pass_skill_contract_validation(validate_skill_contract) -
 def test_pstack_module_is_available_in_all_default_presets() -> None:
     module = read_yaml(MODULE_ROOT / "module.yaml")
     assert module["name"] == MODULE_NAME
-    assert module["version"] == "1.0.3"
+    assert module["version"] == "1.1.0"
     assert module["upstream"]["repository"] == "https://github.com/cursor/plugins"
     assert module["upstream"]["revision"] == UPSTREAM_REVISION
     assert "pstack/LICENSE" in module["upstream"]["tracked_paths"]
     assert f"skill:{ENTRY_SKILL}" in module["provides"]
-    assert len(module["provides"]) == 59
+    assert len(module["provides"]) == 60
     assert len(module["outputs"]) == 4
     overlay = (MODULE_ROOT / "overlays" / "codex-entry.md").read_text(encoding="utf-8")
     assert "disable-model-invocation: true" in overlay
@@ -92,14 +92,14 @@ def test_published_skill_pstack_package_keeps_nested_namespace() -> None:
     """user Given 中央 registry 发布 skill-pstack，When 读取包导出，Then 技能仍在 pstack 命名空间。"""
     from agentphilosophy.package_resolver import directory_tree_hash
 
-    published = ROOT / "packages" / "agentphilosophy" / "skill-pstack" / "1.0.3"
+    published = ROOT / "packages" / "agentphilosophy" / "skill-pstack" / "1.1.0"
     manifest = read_yaml(published / "package.yaml")
     targets = {item["target"] for item in manifest["exports"]}
     index = read_yaml(ROOT / "registry-index.yaml")
     indexed = {(item["id"], item["version"]): item for item in index["packages"]}
 
     assert manifest["id"] == "agentphilosophy/skill-pstack"
-    assert manifest["version"] == "1.0.3"
+    assert manifest["version"] == "1.1.0"
     assert "pstack/poteto-mode/SKILL.md" in targets
     assert "pstack/poteto-mode/agents/openai.yaml" not in targets
     assert "pstack/skills/poteto-mode/SKILL.md" in targets
@@ -108,17 +108,17 @@ def test_published_skill_pstack_package_keeps_nested_namespace() -> None:
     assert "poteto-mode/SKILL.md" not in targets
     assert "tdd/SKILL.md" not in targets
     assert not any(target.endswith("plugin.json") for target in targets)
-    assert sum(1 for target in targets if target.endswith("SKILL.md")) == 60
-    assert indexed[("agentphilosophy/skill-pstack", "1.0.3")]["treeDigest"] == directory_tree_hash(published)
+    assert sum(1 for target in targets if target.endswith("SKILL.md")) == 61
+    assert indexed[("agentphilosophy/skill-pstack", "1.1.0")]["treeDigest"] == directory_tree_hash(published)
 
 
 def test_skill_pstack_package_registry_build_matches_published(tmp_path: Path) -> None:
-    """user Given 从当前模块构建 skill-pstack 包，When 生成导出，Then 与已发布 1.0.3 摘要一致。"""
+    """user Given 从当前模块构建 skill-pstack 包，When 生成导出，Then 与已发布 1.1.0 摘要一致。"""
     from agentphilosophy.package_registry import _build_module_package
     from agentphilosophy.package_resolver import directory_tree_hash
 
     modules = load_modules(ROOT)
     destination = tmp_path / "package"
     _build_module_package(ROOT, modules[MODULE_NAME], modules, destination)
-    published = ROOT / "packages" / "agentphilosophy" / "skill-pstack" / "1.0.3"
+    published = ROOT / "packages" / "agentphilosophy" / "skill-pstack" / "1.1.0"
     assert directory_tree_hash(destination) == directory_tree_hash(published)
