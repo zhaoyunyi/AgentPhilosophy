@@ -107,7 +107,7 @@ def test_bdd_default_harness_renders_release_notes_and_version_rules(tmp_path: P
     strategy = (target / "spec" / "TestStrategy.md").read_text(encoding="utf-8")
     assert "前端不写单元测试" in strategy
     assert "后端单元测试限于功能领域范围" in strategy
-    assert "禁止实现后再补测试" in strategy
+    assert "禁止实现代码和功能后再补测试" in strategy
     assert "相同合同必须合并" in strategy
     assert "前端不写单元测试" in agents_text
     assert "后端单元测试限于功能领域范围" in agents_text
