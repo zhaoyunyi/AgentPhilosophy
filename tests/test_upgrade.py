@@ -128,11 +128,7 @@ def prepared_project(tmp_path: Path, capsys):
     state["agentphilosophy_version"] = __version__
     state_path.write_text(yaml.safe_dump(state))
     before = {p.relative_to(project).as_posix(): p.read_bytes() for p in project.rglob("*") if p.is_file()}
-    # Use a fixed compatible target so these tests continue to exercise the
-    # upgrade journal and rollback contract when the real package crosses a
-    # major version.
-    fixture_version = __version__
-    write(source / "catalog.yaml", f"content_version: {fixture_version}\nmodules:\n  - name: docs\n  - name: extra\n")
+    write(source / "catalog.yaml", f"content_version: {__version__}\nmodules:\n  - name: docs\n  - name: extra\n")
     write(source / "modules/docs/templates/agents.j2", "新版规则\n")
     module["version"] = "1.0.1"
     module["outputs"].append({
@@ -144,10 +140,10 @@ def prepared_project(tmp_path: Path, capsys):
     target = {
         "format_version": 1, "status": "update_available",
         "target": {
-            "version": fixture_version, "tag": f"v{fixture_version}", "content_version": fixture_version,
+            "version": __version__, "tag": f"v{__version__}", "content_version": __version__,
             "source_revision": "a" * 40, "source_tree_hash": source_tree_hash(source),
             "wheel_sha256": "sha256:" + "b" * 64,
-            "release_url": f"https://github.com/zhaoyunyi/AgentPhilosophy/releases/tag/v{fixture_version}",
+            "release_url": f"https://github.com/zhaoyunyi/AgentPhilosophy/releases/tag/v{__version__}",
         },
     }
     target_file = tmp_path / "target.json"

@@ -32,7 +32,6 @@ def test_user_gets_target_options_matching_installed_outputs(source: Path, tmp_p
     assert advertised == expected
     for path in expected:
         assert (project / path / "loop-check/SKILL.md").is_file()
-    # 设置保留字段不会凭空产生第三路，条件选项必须向用户说明所需能力。
     assert not (project / ".claude/skills").exists()
     for option_id in ("repo-only", "repo-codex-claude"):
         assert "自定义模块" in options[option_id]["label"] + options[option_id]["impact"]

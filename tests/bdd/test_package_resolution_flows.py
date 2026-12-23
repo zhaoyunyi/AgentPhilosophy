@@ -451,7 +451,6 @@ packages:
     assert main(["--registry", str(registry), "resolve", str(project)]) == 0
     capsys.readouterr()
 
-    # 模拟 v2.3.0 旧版文件级软链接投影与旧 resolverVersion
     projection = project / ".agents/skills/base/SKILL.md"
     cache_files = list((project / ".agents/package-cache").rglob("SKILL.md"))
     assert len(cache_files) == 1

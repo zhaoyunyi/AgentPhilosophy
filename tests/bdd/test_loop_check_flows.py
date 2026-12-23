@@ -29,7 +29,6 @@ def test_user_installs_loop_check_with_complete_resources(
     repo_files = {p.relative_to(repo_skill): p.read_bytes() for p in repo_skill.rglob("*") if p.is_file()}
     host_files = {p.relative_to(host_skill): p.read_bytes() for p in host_skill.rglob("*") if p.is_file()}
     assert repo_files == host_files
-    # 安装技能不冒充仓库事实，也不自动创建计划、退役记录或定时任务。
     assert not (target / ".agents/custom/loop-check.md").exists()
     assert not (target / "docs/retirements.md").exists()
 

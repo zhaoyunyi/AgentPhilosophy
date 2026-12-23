@@ -7,7 +7,6 @@ import yaml
 
 @pytest.fixture
 def validate_skill_contract():
-    """在干净 CI 环境中验证技能元数据，不依赖维护者的个人 Codex 安装。"""
     def validate(folder: Path, name: str) -> None:
         text = (folder / "SKILL.md").read_text(encoding="utf-8")
         assert text.startswith("---\n")
